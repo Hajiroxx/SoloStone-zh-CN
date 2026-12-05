@@ -90,13 +90,21 @@
    - `%LOCALAPPDATA%\SoloStone\install.json` → `payload.pluginSha256`
    - `%LOCALAPPDATA%\SoloStone\app\payload.json` → `pluginSha256`
 
-   **一键同步（推荐）**：用本目录的脚本自动完成：
-   ```bash
-   python sync_hash.py              # 自动从 install.json 的 clientPath 定位 DLL 并同步
-   python sync_hash.py <DLL路径>     # 手动指定 DLL 路径
-   python sync_hash.py --dry-run    # 只计算显示，不写入
+   **一键同步（推荐，Windows 免依赖）**：双击运行本目录的批处理文件即可，无需安装 Python：
+   ```bat
+   sync_hash.bat
    ```
-   脚本会自动定位 DLL、计算 SHA-256 并写入上述 4 处字段。
+   或者直接运行 PowerShell 脚本：
+   ```powershell
+   .\sync_hash.ps1              # 自动从 install.json 的 clientPath 定位 DLL 并同步
+   .\sync_hash.ps1 -DllPath "D:\路径\SoloStone.Plugin.dll"   # 手动指定 DLL 路径
+   .\sync_hash.ps1 -DryRun      # 只计算显示，不写入
+   ```
+   如果装了 Python，也可运行等价脚本：
+   ```bash
+   python sync_hash.py
+   ```
+   脚本会自动定位 DLL、计算 SHA-256 并写入上述 4 处字段（用字符串精确替换，不改动原文件格式）。
 
 5. 启动 SoloStone，验证界面为中文。
 
@@ -166,7 +174,9 @@ zh_CN_translation/
 ├── translate.py                  数据文件汉化脚本
 ├── translate_archetype.py        卡组名（archetype 字段）汉化脚本
 ├── translate_achievements.py     成就系统汉化脚本
-├── sync_hash.py                  哈希一键同步脚本（替换 DLL 后运行）
+├── sync_hash.bat                 哈希一键同步（Windows 双击运行，免依赖）
+├── sync_hash.ps1                 哈希同步 PowerShell 脚本
+├── sync_hash.py                  哈希同步 Python 脚本（等价实现）
 └── backup_original/              原始文件备份（原始 DLL、原始 install.json、原始 JSON）
 ```
 

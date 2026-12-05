@@ -14,11 +14,16 @@ SoloStone 的界面文字大量硬编码在 C# 源码里，数据文件也在编
    ```
 4. **同步哈希**（重要，否则启动器报 `File check failed`）：把新 DLL 的 SHA-256 写入 `install.json` 和 `app/payload.json` 里的 `pluginSha256` 字段及 `files` 对应条目。
 
-   **一键同步（推荐）**：用补丁自带的脚本自动完成：
+   **一键同步（推荐，Windows 免依赖）**：双击运行补丁自带的批处理文件即可，无需安装 Python：
+   ```
+   zh_CN_translation\sync_hash.bat
+   ```
+   脚本会从 `install.json` 的 `clientPath` 自动定位 DLL、计算哈希并写入 4 处，无需手动操作。
+
+   如果装了 Python，也可以运行等价脚本：
    ```bash
    python zh_CN_translation/sync_hash.py
    ```
-   脚本会从 `install.json` 的 `clientPath` 自动定位 DLL、计算哈希并写入 4 处，无需手动操作。
 
    也可以手动计算哈希（PowerShell）：
    ```powershell
@@ -47,7 +52,9 @@ SoloStone-zh-CN/
     ├── README.md                 汉化补丁详细说明
     ├── data/                     已汉化的数据文件
     ├── translate*.py             汉化脚本
-    ├── sync_hash.py              哈希一键同步脚本
+    ├── sync_hash.bat             哈希一键同步（Windows 双击运行，免依赖）
+    ├── sync_hash.ps1             哈希同步 PowerShell 脚本
+    ├── sync_hash.py              哈希同步 Python 脚本（等价实现）
     └── dict_zh.py                暴雪内容官方中文译名词典
 ```
 
