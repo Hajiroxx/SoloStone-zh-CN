@@ -89,6 +89,15 @@
    `BepInEx/plugins/SoloStone.Plugin.dll` 的对应条目：
    - `%LOCALAPPDATA%\SoloStone\install.json` → `payload.pluginSha256`
    - `%LOCALAPPDATA%\SoloStone\app\payload.json` → `pluginSha256`
+
+   **一键同步（推荐）**：用本目录的脚本自动完成：
+   ```bash
+   python sync_hash.py              # 自动从 install.json 的 clientPath 定位 DLL 并同步
+   python sync_hash.py <DLL路径>     # 手动指定 DLL 路径
+   python sync_hash.py --dry-run    # 只计算显示，不写入
+   ```
+   脚本会自动定位 DLL、计算 SHA-256 并写入上述 4 处字段。
+
 5. 启动 SoloStone，验证界面为中文。
 
 > ⚠️ **卡组名汉化需要开新存档才生效**：商店里的 72 个配方卡组名（`archetype` 字段）和 11 套借用
@@ -157,6 +166,7 @@ zh_CN_translation/
 ├── translate.py                  数据文件汉化脚本
 ├── translate_archetype.py        卡组名（archetype 字段）汉化脚本
 ├── translate_achievements.py     成就系统汉化脚本
+├── sync_hash.py                  哈希一键同步脚本（替换 DLL 后运行）
 └── backup_original/              原始文件备份（原始 DLL、原始 install.json、原始 JSON）
 ```
 

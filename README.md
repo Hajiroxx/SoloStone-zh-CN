@@ -12,14 +12,19 @@ SoloStone 的界面文字大量硬编码在 C# 源码里，数据文件也在编
    ```
    <clientPath>\BepInEx\plugins\SoloStone.Plugin.dll
    ```
-4. **同步哈希**（重要，否则启动器报 `File check failed`）：把新 DLL 的 SHA-256 写入以下两个文件里的 `pluginSha256` 字段，以及 `files` 里 `BepInEx/plugins/SoloStone.Plugin.dll` 的对应条目：
-   - `%LOCALAPPDATA%\SoloStone\install.json` → `payload.pluginSha256`
-   - `%LOCALAPPDATA%\SoloStone\app\payload.json` → `pluginSha256`
+4. **同步哈希**（重要，否则启动器报 `File check failed`）：把新 DLL 的 SHA-256 写入 `install.json` 和 `app/payload.json` 里的 `pluginSha256` 字段及 `files` 对应条目。
 
-   计算哈希（PowerShell）：
+   **一键同步（推荐）**：用补丁自带的脚本自动完成：
+   ```bash
+   python zh_CN_translation/sync_hash.py
+   ```
+   脚本会从 `install.json` 的 `clientPath` 自动定位 DLL、计算哈希并写入 4 处，无需手动操作。
+
+   也可以手动计算哈希（PowerShell）：
    ```powershell
    Get-FileHash "<clientPath>\BepInEx\plugins\SoloStone.Plugin.dll" -Algorithm SHA256
    ```
+   然后写入 `install.json` 的 `payload.pluginSha256` 和 `app/payload.json` 的 `pluginSha256`。
 5. 启动 SoloStone，验证界面为中文。
 
 > ⚠️ **卡组名汉化需要开新存档才生效**：商店里的 72 个配方卡组名和 11 套借用套牌名在**新建存档时**才写入存档数据。用已有存档的话，替换 DLL 后卡组名仍是英文。要看到中文卡组名，请新建一个存档。
@@ -42,6 +47,7 @@ SoloStone-zh-CN/
     ├── README.md                 汉化补丁详细说明
     ├── data/                     已汉化的数据文件
     ├── translate*.py             汉化脚本
+    ├── sync_hash.py              哈希一键同步脚本
     └── dict_zh.py                暴雪内容官方中文译名词典
 ```
 
