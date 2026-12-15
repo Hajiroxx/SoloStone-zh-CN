@@ -18,7 +18,16 @@
 
 ## 安装
 
-请先用 SoloStone 启动器将游戏更新到 **0.7.0**，然后退出游戏和启动器。已有存档可先备份 `%LOCALAPPDATA%\SoloStone\saves`。
+1. 确认 SoloStone 已更新到 **0.7.0**，退出游戏和启动器。
+2. [下载一键安装包（Windows）](https://github.com/Hajiroxx/SoloStone-zh-CN/releases/download/v0.7.0/SoloStone-zh-CN-v0.7.0-easy.zip)，完整解压到任意文件夹。
+3. 双击 **`安装汉化.bat`**。看到「汉化安装成功」后，从 SoloStone 启动器进入游戏。
+
+脚本自动查找游戏目录、备份插件和清单、替换两份插件并同步校验值，不修改存档。已安装本版汉化的玩家无需重复安装。
+
+<details>
+<summary>手动安装（可选）</summary>
+
+请先退出游戏和启动器。
 
 1. 下载 [SoloStone-zh-CN-v0.7.0.zip](https://github.com/Hajiroxx/SoloStone-zh-CN/releases/download/v0.7.0/SoloStone-zh-CN-v0.7.0.zip)，解压后保留完整目录。
 2. 在资源管理器地址栏输入 `%LOCALAPPDATA%\SoloStone`，打开 `install.json`，找到 `clientPath`。这个值就是下表中的「游戏目录」。
@@ -32,6 +41,8 @@
 | 启动器插件 | `%LOCALAPPDATA%\SoloStone\app\payload\BepInEx\plugins\SoloStone.Plugin.dll` |
 | 安装清单 | `%LOCALAPPDATA%\SoloStone\install.json` |
 | 启动器清单 | `%LOCALAPPDATA%\SoloStone\app\payload.json` |
+
+</details>
 
 <details>
 <summary>查看本版 SoloStone.Plugin.dll 的 SHA-256</summary>
@@ -58,7 +69,10 @@
 
 **如何还原？**
 
-退出游戏和启动器，将安装时备份的两份 DLL 和两份清单分别放回原位。如果此后升级过 SoloStone，请勿用旧版本的备份覆盖新版文件。
+先退出游戏和启动器。如果已升级到其他版本，请勿用 0.7.0 的备份覆盖新版文件。
+
+- **从官方原版一键安装**：双击解压目录中的 `还原原版.bat`。自动备份保存在 `%LOCALAPPDATA%\SoloStone\backups\zh-CN-0.7.0`。
+- **此前手动安装**：使用当时自行备份的两份 DLL 和两份清单，分别放回原位。
 
 ## 反馈与开发
 
