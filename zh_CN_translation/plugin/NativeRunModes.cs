@@ -65,11 +65,11 @@ internal static class NativeRunModes
     internal static void Install(Harmony harmony, ManualLogSource logger)
     {
         log = logger;
-        // Single ready mode opens straight onto its screen ("地下城冒险"); multiple ready modes open the chooser ("Solo Adventures").
+        // Single ready mode opens straight onto its screen ("地下城冒险"); multiple ready modes open the chooser ("单人冒险").
         NativeModesMenu.Add(new NativeModesMenu.Entry("ADVENTURE",
-            () => UseChooser ? "Solo Adventures" : (VisibleDefinitions().FirstOrDefault()?.Name ?? "地下城冒险"),
+            () => UseChooser ? "单人冒险" : (VisibleDefinitions().FirstOrDefault()?.Name ?? "地下城冒险"),
             () => UseChooser
-                ? "Play Dungeon Run, Monster Hunt, and more offline solo adventures."
+                ? "离线体验地下城冒险、怪物狩猎等单人冒险。"
                 : "选择一个职业并连续击败八个首领。每次获胜后，用战利品和宝藏强化你的卡组。",
             () => Enabled, Open));
         harmony.Patch(AccessTools.Method(typeof(GameMgr), "FindGameWithHero"), prefix: new HarmonyMethod(typeof(NativeRunModes), nameof(FindGameWithHero)));
@@ -466,7 +466,7 @@ internal static class NativeRunModes
     private static void Notice(string text, Action dismissed = null)
     {
         var info = new AlertPopup.PopupInfo {
-            m_id = "solostone.run.notice", m_headerText = Shown?.Name ?? fightEngine?.Definition.Name ?? "Solo Adventures",
+            m_id = "solostone.run.notice", m_headerText = Shown?.Name ?? fightEngine?.Definition.Name ?? "单人冒险",
             m_text = text, m_responseDisplay = AlertPopup.ResponseDisplay.OK };
         if (dismissed != null) info.m_responseCallback = (response, data) => dismissed();
         DialogManager.Get()?.ShowPopup(info);
