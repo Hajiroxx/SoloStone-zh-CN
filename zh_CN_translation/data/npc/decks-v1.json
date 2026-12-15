@@ -8,7 +8,7 @@
   {
    "id": "npc-pure-paladin",
    "version": 1,
-   "name": "纯光环圣骑士",
+   "name": "光环骑",
    "class": "PALADIN",
    "hero": "HERO_04",
    "origin": "golden",
@@ -121,7 +121,7 @@
   {
    "id": "npc-zee-shaman",
    "version": 1,
-   "name": "泽萨满",
+   "name": "纯随从萨",
    "class": "SHAMAN",
    "hero": "HERO_02",
    "origin": "golden",
@@ -228,7 +228,7 @@
   {
    "id": "npc-dragon-warrior",
    "version": 1,
-   "name": "龙战士",
+   "name": "龙战",
    "class": "WARRIOR",
    "hero": "HERO_01",
    "origin": "golden",
@@ -323,7 +323,7 @@
   {
    "id": "npc-recipe-egg-death-knight",
    "version": 2,
-   "name": "蛋死骑",
+   "name": "蛋DK",
    "class": "DEATHKNIGHT",
    "hero": "HERO_11",
    "origin": "recipe:egg-death-knight",
@@ -527,7 +527,7 @@
   {
    "id": "npc-recipe-herald-death-knight",
    "version": 1,
-   "name": "信使死亡骑士",
+   "name": "兆示DK",
    "class": "DEATHKNIGHT",
    "hero": "HERO_11",
    "origin": "recipe:herald-death-knight",
@@ -653,7 +653,7 @@
   {
    "id": "npc-recipe-deathrattle-herald-demon-hunter",
    "version": 1,
-   "name": "亡语信使恶魔猎手",
+   "name": "亡语兆示瞎",
    "class": "DEMONHUNTER",
    "hero": "HERO_10",
    "origin": "recipe:deathrattle-herald-demon-hunter",
@@ -787,7 +787,7 @@
   {
    "id": "npc-recipe-void-demon-hunter",
    "version": 1,
-   "name": "虚空恶魔猎手",
+   "name": "虚空瞎",
    "class": "DEMONHUNTER",
    "hero": "HERO_10",
    "origin": "recipe:void-demon-hunter",
@@ -910,7 +910,7 @@
   {
    "id": "npc-recipe-attack-druid",
    "version": 1,
-   "name": "攻击德鲁伊",
+   "name": "口德",
    "class": "DRUID",
    "hero": "HERO_06",
    "origin": "recipe:attack-druid",
@@ -1045,7 +1045,7 @@
   {
    "id": "npc-recipe-merithra-druid",
    "version": 1,
-   "name": "梅莉瑟拉德鲁伊",
+   "name": "跳费龙德",
    "class": "DRUID",
    "hero": "HERO_06",
    "origin": "recipe:merithra-druid",
@@ -1416,7 +1416,7 @@
   {
    "id": "npc-recipe-burn-mage",
    "version": 1,
-   "name": "直伤法师",
+   "name": "直伤法",
    "class": "MAGE",
    "hero": "HERO_08",
    "origin": "recipe:burn-mage",
@@ -1539,7 +1539,7 @@
   {
    "id": "npc-recipe-manastorm-mage",
    "version": 2,
-   "name": "法力风暴法师",
+   "name": "法力风暴法",
    "class": "MAGE",
    "hero": "HERO_08",
    "origin": "recipe:manastorm-mage",
@@ -1739,7 +1739,7 @@
   {
    "id": "npc-recipe-infinity-paladin",
    "version": 1,
-   "name": "无限圣骑士",
+   "name": "无限骑",
    "class": "PALADIN",
    "hero": "HERO_04",
    "origin": "recipe:infinity-paladin",
@@ -1853,7 +1853,7 @@
   {
    "id": "npc-recipe-equilibrium-quest-priest",
    "version": 1,
-   "name": "均衡任务牧师",
+   "name": "任务牧",
    "class": "PRIEST",
    "hero": "HERO_09",
    "origin": "recipe:equilibrium-quest-priest",
@@ -1972,7 +1972,7 @@
   {
    "id": "npc-recipe-medivh-imbue-priest",
    "version": 1,
-   "name": "麦迪文灌注牧师",
+   "name": "灌注控制牧",
    "class": "PRIEST",
    "hero": "HERO_09",
    "origin": "recipe:medivh-imbue-priest",
@@ -2102,7 +2102,7 @@
   {
    "id": "npc-recipe-aya-coin-rogue",
    "version": 2,
-   "name": "阿雅硬币盗贼",
+   "name": "艾雅贼",
    "class": "ROGUE",
    "hero": "HERO_03",
    "origin": "recipe:aya-coin-rogue",
@@ -2231,7 +2231,7 @@
   {
    "id": "npc-recipe-sneaky-herald-rogue",
    "version": 1,
-   "name": "潜行信使盗贼",
+   "name": "潜行兆示贼",
    "class": "ROGUE",
    "hero": "HERO_03",
    "origin": "recipe:sneaky-herald-rogue",
@@ -2365,7 +2365,7 @@
   {
    "id": "npc-recipe-mug-shaman",
    "version": 2,
-   "name": "大杯萨满",
+   "name": "法术萨",
    "class": "SHAMAN",
    "hero": "HERO_02",
    "origin": "recipe:mug-shaman",
@@ -2482,7 +2482,7 @@
   {
    "id": "npc-recipe-zee-herald-shaman",
    "version": 1,
-   "name": "泽信使萨满",
+   "name": "随从萨",
    "class": "SHAMAN",
    "hero": "HERO_02",
    "origin": "recipe:zee-herald-shaman",
@@ -2612,7 +2612,7 @@
   {
    "id": "npc-recipe-egg-warlock",
    "version": 1,
-   "name": "蛋术士",
+   "name": "蛋术",
    "class": "WARLOCK",
    "hero": "HERO_07",
    "origin": "recipe:egg-warlock",
@@ -2725,7 +2725,7 @@
   {
    "id": "npc-recipe-herald-warlock",
    "version": 1,
-   "name": "信使术士",
+   "name": "兆示术",
    "class": "WARLOCK",
    "hero": "HERO_07",
    "origin": "recipe:herald-warlock",
@@ -2848,7 +2848,7 @@
   {
    "id": "npc-recipe-rafaam-warlock",
    "version": 1,
-   "name": "盗时者拉法姆",
+   "name": "拉法姆术",
    "class": "WARLOCK",
    "hero": "HERO_07",
    "origin": "recipe:rafaam-warlock",
@@ -3000,7 +3000,7 @@
   {
    "id": "npc-recipe-cannon-pirate-warrior",
    "version": 1,
-   "name": "大炮海盗战",
+   "name": "炮手战",
    "class": "WARRIOR",
    "hero": "HERO_01",
    "origin": "recipe:cannon-pirate-warrior",
@@ -3118,7 +3118,7 @@
   {
    "id": "npc-recipe-drake-warlock",
    "version": 1,
-   "name": "幼龙术士",
+   "name": "土龙OTK术",
    "class": "WARLOCK",
    "hero": "HERO_07",
    "origin": "recipe:drake-warlock",
@@ -3221,7 +3221,7 @@
   {
    "id": "npc-unholy-death-knight",
    "version": 1,
-   "name": "邪派死亡骑士",
+   "name": "邪DK",
    "class": "DEATHKNIGHT",
    "hero": "HERO_11",
    "origin": "candidate:cand-doc-unholy-death-knight",
@@ -3340,7 +3340,7 @@
   {
    "id": "npc-void-soul-demon-hunter",
    "version": 1,
-   "name": "虚空之魂恶魔猎手",
+   "name": "虚空瞎",
    "class": "DEMONHUNTER",
    "hero": "HERO_10",
    "origin": "candidate:cand-doc-void-soul-demon-hunter",
@@ -3459,7 +3459,7 @@
   {
    "id": "npc-chef-druid",
    "version": 1,
-   "name": "厨师德鲁伊",
+   "name": "主厨德",
    "class": "DRUID",
    "hero": "HERO_06",
    "origin": "candidate:cand-doc-chef-druid",
@@ -3574,7 +3574,7 @@
   {
    "id": "npc-token-druid",
    "version": 1,
-   "name": "铺场德鲁伊",
+   "name": "铺场德",
    "class": "DRUID",
    "hero": "HERO_06",
    "origin": "candidate:cand-doc-token-druid",
@@ -3961,7 +3961,7 @@
   {
    "id": "npc-two-bit-rogue",
    "version": 1,
-   "name": "两费盗贼",
+   "name": "二费贼",
    "class": "ROGUE",
    "hero": "HERO_03",
    "origin": "candidate:cand-doc-two-bit-rogue",
@@ -4088,7 +4088,7 @@
   {
    "id": "npc-death-knight-aggro",
    "version": 1,
-   "name": "迅猛龙尸体快攻",
+   "name": "快攻DK",
    "class": "DEATHKNIGHT",
    "hero": "HERO_11",
    "origin": "batch-3:npc-death-knight-aggro",
@@ -4192,7 +4192,7 @@
   {
    "id": "npc-death-knight-bwonsamdi",
    "version": 1,
-   "name": "邦桑迪亡语死骑",
+   "name": "亡语DK",
    "class": "DEATHKNIGHT",
    "hero": "HERO_11",
    "origin": "batch-3:npc-death-knight-bwonsamdi",
@@ -4312,7 +4312,7 @@
   {
    "id": "npc-death-knight-thalena",
    "version": 1,
-   "name": "萨莱娜尸体价值死骑",
+   "name": "残骸DK",
    "class": "DEATHKNIGHT",
    "hero": "HERO_11",
    "origin": "batch-3:npc-death-knight-thalena",
@@ -4420,7 +4420,7 @@
   {
    "id": "npc-demon-hunter-quest",
    "version": 1,
-   "name": "巨像任务恶魔猎手",
+   "name": "任务瞎",
    "class": "DEMONHUNTER",
    "hero": "HERO_10",
    "origin": "batch-3:npc-demon-hunter-quest",
@@ -4536,7 +4536,7 @@
   {
    "id": "npc-demon-hunter-raza",
    "version": 1,
-   "name": "布洛克斯拉扎恶魔猎手",
+   "name": "布洛克斯瞎",
    "class": "DEMONHUNTER",
    "hero": "HERO_10",
    "origin": "batch-3:npc-demon-hunter-raza",
@@ -4776,7 +4776,7 @@
   {
    "id": "npc-hunter-face",
    "version": 1,
-   "name": "绊索打脸猎",
+   "name": "打脸猎",
    "class": "HUNTER",
    "hero": "HERO_05",
    "origin": "batch-3:npc-hunter-face",
@@ -4888,7 +4888,7 @@
   {
    "id": "npc-hunter-magmaw",
    "version": 1,
-   "name": "巨型玛格玛猎",
+   "name": "熔喉猎",
    "class": "HUNTER",
    "hero": "HERO_05",
    "origin": "batch-3:npc-hunter-magmaw",
@@ -5124,7 +5124,7 @@
   {
    "id": "npc-mage-imbue",
    "version": 1,
-   "name": "泰坦测绘灌注法",
+   "name": "灌注法",
    "class": "MAGE",
    "hero": "HERO_08",
    "origin": "batch-3:npc-mage-imbue",
@@ -5241,7 +5241,7 @@
   {
    "id": "npc-mage-leyline",
    "version": 1,
-   "name": "地脉法术法",
+   "name": "灵脉法",
    "class": "MAGE",
    "hero": "HERO_08",
    "origin": "batch-3:npc-mage-leyline",
@@ -5362,7 +5362,7 @@
   {
    "id": "npc-mage-quest",
    "version": 1,
-   "name": "禁忌序列任务法",
+   "name": "任务法",
    "class": "MAGE",
    "hero": "HERO_08",
    "origin": "batch-3:npc-mage-quest",
@@ -5478,7 +5478,7 @@
   {
    "id": "npc-paladin-egg",
    "version": 1,
-   "name": "凯罗斯之卵圣骑士",
+   "name": "蛋骑",
    "class": "PALADIN",
    "hero": "HERO_04",
    "origin": "batch-3:npc-paladin-egg",
@@ -5594,7 +5594,7 @@
   {
    "id": "npc-priest-egg",
    "version": 1,
-   "name": "凯罗斯之卵牧师",
+   "name": "蛋牧",
    "class": "PRIEST",
    "hero": "HERO_09",
    "origin": "batch-3:npc-priest-egg",
@@ -5710,7 +5710,7 @@
   {
    "id": "npc-priest-reborn",
    "version": 1,
-   "name": "复生雷思牧师",
+   "name": "复生牧",
    "class": "PRIEST",
    "hero": "HERO_09",
    "origin": "batch-3:npc-priest-reborn",
@@ -5826,7 +5826,7 @@
   {
    "id": "npc-priest-thief",
    "version": 1,
-   "name": "阿扎琳娜偷牌牧师",
+   "name": "剽窃牧",
    "class": "PRIEST",
    "hero": "HERO_09",
    "origin": "batch-3:npc-priest-thief",
@@ -5905,7 +5905,7 @@
   {
    "id": "npc-rogue-burn",
    "version": 1,
-   "name": "刀扇直伤盗贼",
+   "name": "刀扇贼",
    "class": "ROGUE",
    "hero": "HERO_03",
    "origin": "batch-3:npc-rogue-burn",
@@ -6025,7 +6025,7 @@
   {
    "id": "npc-rogue-mill",
    "version": 1,
-   "name": "伊瑟拉疲劳盗贼",
+   "name": "伊瑟拉疲劳贼",
    "class": "ROGUE",
    "hero": "HERO_03",
    "origin": "batch-3:npc-rogue-mill",
@@ -6161,7 +6161,7 @@
   {
    "id": "npc-rogue-quest",
    "version": 1,
-   "name": "静候其变任务盗贼",
+   "name": "任务贼",
    "class": "ROGUE",
    "hero": "HERO_03",
    "origin": "batch-3:npc-rogue-quest",
@@ -6277,7 +6277,7 @@
   {
    "id": "npc-shaman-herald",
    "version": 1,
-   "name": "穆拉丁信使萨满",
+   "name": "兆示萨",
    "class": "SHAMAN",
    "hero": "HERO_02",
    "origin": "batch-3:npc-shaman-herald",
@@ -6401,7 +6401,7 @@
   {
    "id": "npc-shaman-masochist",
    "version": 1,
-   "name": "穆拉丁自虐萨满",
+   "name": "自残萨",
    "class": "SHAMAN",
    "hero": "HERO_02",
    "origin": "batch-3:npc-shaman-masochist",
@@ -6521,7 +6521,7 @@
   {
    "id": "npc-warlock-godfrey",
    "version": 1,
-   "name": "戈弗雷超抽术士",
+   "name": "过牌术",
    "class": "WARLOCK",
    "hero": "HERO_07",
    "origin": "batch-3:npc-warlock-godfrey",
@@ -6633,7 +6633,7 @@
   {
    "id": "npc-warlock-pig",
    "version": 1,
-   "name": "阿伽玛甘猪术士",
+   "name": "猪术",
    "class": "WARLOCK",
    "hero": "HERO_07",
    "origin": "batch-3:npc-warlock-pig",
@@ -6749,7 +6749,7 @@
   {
    "id": "npc-warlock-wallow",
    "version": 1,
-   "name": "暗影赠礼沃尔术士",
+   "name": "黑暗之赐术",
    "class": "WARLOCK",
    "hero": "HERO_07",
    "origin": "batch-3:npc-warlock-wallow",
@@ -6865,7 +6865,7 @@
   {
    "id": "npc-warrior-egg",
    "version": 1,
-   "name": "凯罗斯之卵战士",
+   "name": "蛋战",
    "class": "WARRIOR",
    "hero": "HERO_01",
    "origin": "batch-3:npc-warrior-egg",
@@ -6977,7 +6977,7 @@
   {
    "id": "npc-warrior-logosh",
    "version": 1,
-   "name": "鲜血斗士洛戈什战",
+   "name": "洛戈什战",
    "class": "WARRIOR",
    "hero": "HERO_01",
    "origin": "batch-3:npc-warrior-logosh",
@@ -7097,7 +7097,7 @@
   {
    "id": "npc-warrior-quest",
    "version": 1,
-   "name": "求生任务战",
+   "name": "任务战",
    "class": "WARRIOR",
    "hero": "HERO_01",
    "origin": "batch-3:npc-warrior-quest",
