@@ -307,12 +307,13 @@ internal static class NativeStatsScreen
     }
 
     private static readonly Dictionary<string,string> zhCards = new Dictionary<string,string>();
-    private static string StatsCardName(string id,string fallback)
+    internal static string StatsCardName(string id,string fallback)
     {
         if (zhCards.TryGetValue(id,out var name)) return name;
         try { name = DefLoader.Get()?.GetEntityDef(NativeMatch.TransportCardId(id))?.GetName(); }
         catch (Exception) { name = null; }
-        return zhCards[id] = string.IsNullOrEmpty(name) ? fallback ?? id : name;
+        if (string.IsNullOrEmpty(name)) return fallback ?? id;
+        return zhCards[id] = name;
     }
     private struct CardRow { internal string Id, Name; internal int Cost, Copies; internal bool Legendary; }
 

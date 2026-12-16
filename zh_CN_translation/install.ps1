@@ -12,9 +12,9 @@ try {
     $key = 'BepInEx/plugins/SoloStone.Plugin.dll'
     $files = @("$client/$key","$root/app/payload/$key",$install,$payload)
     $official = 'AFC1E55089857594E43622F069419BD0DA544AA5BE3EE65F16454BC57FF6E172'
-    $patch = '252E9E1BAFB0B89EDF168A3AB52133D9FC26EF7B3F5E84669DC4B91A68A8CF9A'
+    $patch = '787A02D0255418B2691DFA46F9DBD404A252331F9428EF59C5B0C2A9479D7890'
     $old = $info.payload.pluginSha256
-    if ($old -notin @($official,$patch,'C059A36233EE0F34556D7909AEA96F58562AD7D85A178646299F69C48F3E6BDF')) {
+    if ($old -notin @($official,$patch,'252E9E1BAFB0B89EDF168A3AB52133D9FC26EF7B3F5E84669DC4B91A68A8CF9A','C059A36233EE0F34556D7909AEA96F58562AD7D85A178646299F69C48F3E6BDF')) {
         throw '检测到未知插件版本，为避免覆盖其他修改，已停止。'
     }
     $backup = "$root/backups/zh-CN-0.7.0"
