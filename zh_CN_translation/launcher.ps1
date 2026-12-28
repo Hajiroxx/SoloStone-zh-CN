@@ -1,16 +1,27 @@
 ﻿param([switch]$Restore,[string]$Root="$env:LOCALAPPDATA/SoloStone")
 $ErrorActionPreference='Stop'
 $exe="$Root/app/SoloStone.exe"
-$backup="$Root/backups/zh-CN-0.7.0/launcher.exe"
+$backup="$Root/backups/zh-CN-0.8.1/launcher.exe"
 $lib="$Root/app/payload/BepInEx/core/Mono.Cecil.dll"
-$official='F73EC30E4C8396D5195F2AD9A1B0A4948F1EC16E37D57449B140200317E726C5'
+$official='08725EB1BBF028169F859D057316327EADDC866231597379E0E3AB57B96C2B48'
 function FileHash($path){ (Get-FileHash -LiteralPath $path).Hash }
 if(Get-Process SoloStone,Hearthstone -ErrorAction SilentlyContinue){throw '请先退出 SoloStone 和炉石传说。'}
 $original=$exe
 if((FileHash $exe) -ne $official){ $original=$backup }
-if((FileHash $original) -ne $official -or (FileHash $lib) -ne '7AE470288FFF4A402899C254D0A76CEFEF55877F5C54F96E83C797CC5BB6E2F6'){throw '仅支持官方 0.7.0 文件。'}
+if((FileHash $original) -ne $official -or (FileHash $lib) -ne '7AE470288FFF4A402899C254D0A76CEFEF55877F5C54F96E83C797CC5BB6E2F6'){throw '仅支持官方 0.8.1 文件。'}
 Add-Type -Path $lib
 $labels=@{
+'Back up saves…'='备份存档…'
+'Back up saves'='备份存档'
+'Restore saves…'='恢复存档…'
+'Restore saves'='恢复存档'
+'Backing up your saves…'='正在备份存档…'
+'Restoring your saves…'='正在恢复存档…'
+'Restoring this backup will replace your current saves and SoloStone settings. SoloStone will keep the replaced saves and settings in a separate folder next to the backups.'='恢复此备份会替换当前存档和 SoloStone 设置。原存档和设置将另存到备份旁的独立文件夹。'
+'Restoring this profile will replace your current saves. SoloStone will keep your replaced saves in a separate folder next to the backups.'='恢复此档案会替换当前存档。原存档将另存到备份旁的独立文件夹。'
+'SoloStone save backup (*.zip)|*.zip'='SoloStone 存档备份 (*.zip)|*.zip'
+'SoloStone backups and saves (*.zip;*.xml)|*.zip;*.xml|SoloStone save backup (*.zip)|*.zip|SoloStone profile (*.xml)|*.xml'='SoloStone 备份和存档 (*.zip;*.xml)|*.zip;*.xml|SoloStone 存档备份 (*.zip)|*.zip|SoloStone 玩家档案 (*.xml)|*.xml'
+'Your saves were already backed up for this update.'='本次更新前已备份存档。'
 'Checking Windows Firewall…'='正在检查 Windows 防火墙…'
 'Checking AppContainer protection…'='正在检查 AppContainer 保护…'
 'Windows Firewall protection verified.'='已确认 Windows 防火墙保护生效。'
@@ -105,8 +116,8 @@ try {
  try {TranslateModule $module $labels; $module.Write($tmp)} finally {$module.Dispose()}
  $labels.Values | Where-Object {!$seen[$_]} | ForEach-Object {Write-Warning $_}
  $hash=FileHash $tmp
- if($hash -ne '1547062294E4FDE9837A4790A9A2518FA1E4C01CF873753EDBBCD685A1029545'){throw '汉化结果校验失败。'}
- if((FileHash $exe) -notin @($official,$hash,'D6F16FF81E12463047BD7F446FB9A16F71F0A986537935AA85248816ECB5DE99','AD04B3B204DB9F92AB9EBF53D071DDC8B361A8999E8905439C5243620155F20B')){throw '启动器版本不匹配。'}
+ if($hash -ne '97841BA682917DA4AFAB822A1B424469276941B9FC2321D6CC38CB73632EC51F'){throw '汉化结果校验失败。'}
+ if((FileHash $exe) -notin @($official,$hash)){throw '启动器版本不匹配。'}
  if($Restore){[IO.File]::Copy($original,$tmp,$true)}
  if((FileHash $tmp) -eq (FileHash $exe)){return}
  if(!$Restore){

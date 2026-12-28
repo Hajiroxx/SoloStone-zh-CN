@@ -6,18 +6,18 @@ try {
     $install = Join-Path $root 'install.json'
     $payload = Join-Path $root 'app\payload.json'
     $info = Get-Content -LiteralPath $install -Raw -Encoding UTF8 | ConvertFrom-Json
-    if ($info.releaseVersion -ne '0.7.0') { throw '仅支持 SoloStone 0.7.0，请核对启动器版本。' }
+    if ($info.releaseVersion -ne '0.8.1') { throw '仅支持 SoloStone 0.8.1，请核对启动器版本。' }
     if (Get-Process -Name Hearthstone,SoloStone -ErrorAction SilentlyContinue) { throw '请先退出游戏和 SoloStone 启动器，再试一次。' }
     $client = $info.clientPath
     $key = 'BepInEx/plugins/SoloStone.Plugin.dll'
     $files = @("$client/$key","$root/app/payload/$key",$install,$payload)
-    $official = 'AFC1E55089857594E43622F069419BD0DA544AA5BE3EE65F16454BC57FF6E172'
-    $patch = '787A02D0255418B2691DFA46F9DBD404A252331F9428EF59C5B0C2A9479D7890'
+    $official = '64390D7ABA3DFDBD6EF84E2FA726C27DAE5BB20C8102080EFE9FA408763403F0'
+    $patch = 'E006503DD0ADFDA92D53F7E8B778CAD8CAB4C5498ED282DF2E092B9F225EC6F4'
     $old = $info.payload.pluginSha256
-    if ($old -notin @($official,$patch,'252E9E1BAFB0B89EDF168A3AB52133D9FC26EF7B3F5E84669DC4B91A68A8CF9A','C059A36233EE0F34556D7909AEA96F58562AD7D85A178646299F69C48F3E6BDF')) {
+    if ($old -notin @($official,$patch,'FCD6EE29460223FF29EF0F759AE382EBC39C9988DE1C534B90A7FF8C472AEAC8')) {
         throw '检测到未知插件版本，为避免覆盖其他修改，已停止。'
     }
-    $backup = "$root/backups/zh-CN-0.7.0"
+    $backup = "$root/backups/zh-CN-0.8.1"
     $original = "$backup/original.dll"
     $source = Join-Path (Split-Path $PSScriptRoot) 'SoloStone.Plugin.dll'
     $target = $patch

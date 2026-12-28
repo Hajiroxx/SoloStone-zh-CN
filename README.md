@@ -1,8 +1,8 @@
 # SoloStone 简体中文补丁
 
-**汉化补丁 v0.7.1** · 适用于 [SoloStone 0.7.0 Windows 版](https://github.com/KeyStarr/SoloStone/releases/tag/v0.7.0)
+**汉化补丁 v0.8.1 测试版** · 适用于 [SoloStone 0.8.1 Windows 版](https://github.com/KeyStarr/SoloStone/releases/tag/v0.8.1)
 
-[下载中文补丁](https://github.com/Hajiroxx/SoloStone-zh-CN/releases/download/v0.7.1/SoloStone-zh-CN-v0.7.1-easy.zip) · [浏览 121 套中文指南](GUIDES.md) · [查看发布记录](https://github.com/Hajiroxx/SoloStone-zh-CN/releases)
+[浏览 141 套中文指南](GUIDES.md) · [查看发布记录](https://github.com/Hajiroxx/SoloStone-zh-CN/releases)
 
 ## 相比原版，哪些内容有了中文？
 
@@ -10,23 +10,23 @@
 
 | 区域 | 汉化范围 |
 | --- | --- |
-| 启动器 | 版本信息、常用按钮、启动状态、离线保护说明，以及切换 AppContainer 和 Windows 防火墙时的检查与确认提示 |
+| 启动器 | 存档备份与恢复、版本信息、常用按钮、启动状态、离线保护说明，以及切换 AppContainer 和 Windows 防火墙时的检查与确认提示 |
 | 游戏界面 | 欢迎页、主菜单、设置、玩家档案、商店、奖励、事迹和成就提示 |
-| 游戏模式 | 竞技场、单人冒险等模式的入口、介绍和相关操作提示 |
+| 游戏模式 | 竞技场、达拉然大劫案、古墓惊魂、单人乱斗、同屏合作和天梯宝箱领取提示 |
 | 套牌与统计 | 套牌选择和编辑界面、社区常用套牌简称、套牌战绩和职业对阵统计 |
-| 套牌指南 | 121 套牌的「套牌打法」和「起手留牌」，共 242 页 |
+| 套牌指南 | 141 套牌的「套牌打法」和「起手留牌」，共 282 页 |
 | 对局记牌器 | 己方与对手卡牌、手牌和牌库数量、起手留牌与胜率、攻击力、奥秘助手、手牌来源和卡牌历史 |
 
 部分弹窗和错误信息仍为英文。客户端无法提供本地化卡名时，记牌器会显示原名或卡牌 ID。
 
 ## 安装或升级
 
-1. 确认原版 SoloStone 为 **0.7.0**，退出游戏和启动器。
-2. [下载 v0.7.1 安装包](https://github.com/Hajiroxx/SoloStone-zh-CN/releases/download/v0.7.1/SoloStone-zh-CN-v0.7.1-easy.zip)，完整解压后再运行脚本。
+1. 确认原版 SoloStone 为 **0.8.1**，退出游戏和启动器。
+2. [下载当前分支的汉化包](https://github.com/Hajiroxx/SoloStone-zh-CN/archive/refs/heads/main.zip)，完整解压后打开包含 `安装汉化.bat` 的文件夹。
 3. 双击 **`安装汉化.bat`** 安装游戏内汉化。脚本会备份插件和清单并同步校验值，不修改存档。
 4. 如需中文启动器，再双击 **`汉化启动器.bat`**。完成后通过 SoloStone 启动游戏。
 
-两项汉化可以单独安装。已安装上一版补丁的玩家可直接运行对应脚本升级。
+两项汉化可以单独安装。旧版汉化用户请先升级至官方原版 0.8.1。请勿混用不同版本的 DLL、脚本或备份。
 
 <details>
 <summary>手动安装（可选）</summary>
@@ -52,7 +52,7 @@
 <summary>查看本版 SoloStone.Plugin.dll 的 SHA-256</summary>
 
 ```text
-787A02D0255418B2691DFA46F9DBD404A252331F9428EF59C5B0C2A9479D7890
+E006503DD0ADFDA92D53F7E8B778CAD8CAB4C5498ED282DF2E092B9F225EC6F4
 ```
 
 </details>
@@ -73,10 +73,10 @@
 
 **如何还原？**
 
-先退出游戏和启动器。如果已升级到其他版本，请勿用 0.7.0 的备份覆盖新版文件。
+先退出游戏和启动器。如果已升级到其他版本，请勿用 0.8.1 的备份覆盖新版文件。
 
 - **启动器**：双击 `还原启动器.bat`。
-- **从官方原版一键安装**：双击解压目录中的 `还原原版.bat`。自动备份保存在 `%LOCALAPPDATA%\SoloStone\backups\zh-CN-0.7.0`。
+- **从官方原版一键安装**：双击解压目录中的 `还原原版.bat`。自动备份保存在 `%LOCALAPPDATA%\SoloStone\backups\zh-CN-0.8.1`。
 - **此前手动安装**：使用当时自行备份的两份 DLL 和两份清单，分别放回原位。
 
 ## 反馈与开发

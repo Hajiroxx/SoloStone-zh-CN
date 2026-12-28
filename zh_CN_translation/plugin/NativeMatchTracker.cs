@@ -4,8 +4,13 @@ using System.Linq;
 using BepInEx.Logging;
 using UnityEngine;
 using static MatchOverlay;
+#if ENGINE_SOURCE
+using SabberStoneCore.Model;
+using EngineController = SabberStoneCore.Model.Entities.Controller;
+using EngineGame = SabberStoneCore.Model.Game;
+#endif
 
-// The match tracker, IMGUI overlays during a match. The deck tracker: one panel down the right edge, under the brand label,
+// The match tracker, IMGUI overlays during a match. The deck tracker defaults to the right on desktop and left on Phone UI,
 // listing the cards still in the player's deck (DeckTrackerRows), each row over the card's art from the game's own deck lists
 // (CardArt). It reads only what the player has seen: OwnDeckLedger's observations of the player's own side. With Deck Stats on,
 // the deck's record from the profile sits under the title, and the stats key adds each card's win rates (DeckStats); during the
@@ -13,9 +18,11 @@ using static MatchOverlay;
 // The attack counters (off by default): a number beside each hero (AttackCounter), from the public board. The list and the
 // counters refresh only when the native board has settled (ClientBridge.BoardSettled), so a draw never leaves the list, and an
 // attack never changes a counter, before its animation shows it. Before the first refresh the deck tracker shows the chosen
-// decklist. None takes input or changes game state; the toggle key (MatchOverlay) only hides them. Every path fails closed: an
+// decklist. The overlays only read: the toggle key (MatchOverlay) hides them. The deck tracker alone takes input, on its own panel: a handle
+// in its upper inside corner resizes it, the outside button collapses it to its title bar, and a list taller than the panel scrolls. Size and
+// minimized state are saved in the plugin's config (MatchTrackerSettings). Every path fails closed: an
 // error disables them for the session with one warning.
-// The opponent tracker: a panel down the left edge listing the opponent's cards the player has seen (OpponentTrackerRows), from the
+// The opponent tracker: a panel opposite the deck tracker listing the opponent's cards the player has seen (OpponentTrackerRows), from the
 // engine's history as the player's fair view shows it (HistoryFacts.ProjectForFairView, the view the NPC plays from, here for the
 // player's side): played, summoned, discarded and otherwise revealed cards from their starting deck, then the cards they created and
 // played. A Secret stays hidden until it is revealed; nothing in their hand or deck shows. Under the name: their class; the last
@@ -27,6 +34,7 @@ internal static class NativeMatchTracker
     private static ManualLogSource log;
     private static bool failed;
     private static NativeMatch tracked;
+    private static int trackedSeat;
     private static int observedHistory = -1;
     // Which trackers the last refresh filled: a tracker switched on mid-match must not wait for the next engine event.
     private static int observedTrackers;
@@ -62,21 +70,33 @@ internal static class NativeMatchTracker
             var match = ClientBridge.CurrentMatch;
             var game = match?.Game;
             if (!settings.AnyTracker || game == null || !MatchOverlay.InMatch()) { Forget(); return; }
-            if (!ReferenceEquals(match, tracked))
+            var me = match.LocalSeatController;
+            var them = match.OtherSeatController;
+            if (!ReferenceEquals(match, tracked) || trackedSeat != match.LocalSeat)
             {
                 Forget(); tracked = match;
-                deckName = string.IsNullOrWhiteSpace(match.PlayerDeckName) ? "套牌" : match.PlayerDeckName.Trim();
-                view = DeckTrackerRows.Decklist(game.Player1.DeckCards.Select(c => c.Id).ToList(), Describe);
-                friendlyHand = game.Player1.HandZone?.Count ?? 0;
+                trackedSeat = match.LocalSeat;
+                deckName = match.HotSeat ? NativeCoopMode.SeatName(trackedSeat)
+                    : string.IsNullOrWhiteSpace(match.PlayerDeckName) ? "套牌" : match.PlayerDeckName.Trim();
+                view = DeckTrackerRows.Decklist(me.DeckCards.Select(c => c.Id).ToList(), Describe);
+                friendlyHand = me.HandZone?.Count ?? 0;
 #if ENGINE_SOURCE
-                string startingClass = game.Player2?.BaseClass.ToString();
+                string startingClass = them.BaseClass.ToString();
 #else
-                string startingClass = game.Player2?.Hero?.Card?.Class.ToString();
+                string startingClass = them.Hero?.Card?.Class.ToString();
 #endif
-                LoadStats(startingClass);
-                opponentName = string.IsNullOrWhiteSpace(match.OpponentName) ? "对手" : match.OpponentName.Trim();
+                if (!match.HotSeat) LoadStats(startingClass);
+                opponentName = match.HotSeat ? NativeCoopMode.SeatName(them.PlayerId)
+                    : string.IsNullOrWhiteSpace(match.OpponentName) ? "对手" : match.OpponentName.Trim();
                 opponentClass = DeckStatsText.ClassName(startingClass);
-                opponent = OpponentTrackerRows.Build(null, null, game.Player2?.HandZone?.Count ?? 0, game.Player2?.DeckZone?.Count ?? 0, Describe);
+                opponent = OpponentTrackerRows.Build(null, null, them.HandZone?.Count ?? 0, them.DeckZone?.Count ?? 0, Describe);
+#if ENGINE_SOURCE
+                // Match start captures Player 2's entity ids. For Player 1 use the initial deck entries,
+                // before mulligan returns or any later cards entered the deck.
+                otherStartingIds = match.LocalSeat == 1 ? null : new HashSet<int>(game.HistoryFacts.Query.Events<ResidenceChangedFact>()
+                    .Where(f => f.ControllerId == them.Id && f.Entered && f.Turn == 0 && f.Zone == SabberStoneCore.Enums.Zone.DECK)
+                    .Take(them.DeckCards.Count).Select(f => f.EntityId));
+#endif
             }
 #if ENGINE_SOURCE
             if (settings.AttackCounter && Time.frameCount - heroesFrame >= 30) { heroesFrame = Time.frameCount; PlaceHeroes(); }
@@ -84,19 +104,20 @@ internal static class NativeMatchTracker
             int trackers = (settings.DeckTracker ? 1 : 0) | (settings.OpponentTracker ? 2 : 0) | (settings.CardChips ? 4 : 0) | (settings.SecretHelper ? 8 : 0) | (settings.CounterChips ? 16 : 0);
             if (trackers != observedTrackers) { observedTrackers = trackers; observedHistory = -1; }
             if (history == observedHistory || !ClientBridge.BoardSettled()) return;
-            bool friendlyTurn = game.CurrentPlayer == game.Player1;
-            friendlyAttack = AttackCounter.For(game.Player1, friendlyTurn);
-            friendlyHand = game.Player1.HandZone?.Count ?? 0;
-            opposingAttack = AttackCounter.For(game.Player2, !friendlyTurn);
+            bool friendlyTurn = game.CurrentPlayer == me;
+            friendlyAttack = AttackCounter.For(me, friendlyTurn);
+            friendlyHand = me.HandZone?.Count ?? 0;
+            opposingAttack = AttackCounter.For(them, !friendlyTurn);
             if (settings.DeckTracker)
             {
-                ledger = OwnDeckLedger.Observe(game, game.Player1, ledger, shared: false);
-                var known = ledger.Track(game, game.Player1);
-                view = DeckTrackerRows.Build(game.Player1.DeckCards.Select(c => c.Id), known.Known, known.Unknown, known.UnseenRemoved, known.Remaining, Describe);
+                ledger = OwnDeckLedger.Observe(game, me, ledger, shared: false);
+                var known = ledger.Track(game, me);
+                view = DeckTrackerRows.Build(me.DeckCards.Select(c => c.Id), known.Known, known.Unknown, known.UnseenRemoved, known.Remaining, Describe);
             }
-            if (settings.OpponentTracker && !opponentFailed) ObserveOpponent(game, match);
-            if (settings.CardChips || settings.CounterChips) NativeCardChips.Observe(game, match, settings.CardChips, settings.CounterChips); else NativeCardChips.Forget();
-            if (settings.SecretHelper) NativeSecretHelper.Observe(game); else NativeSecretHelper.Forget();
+            if (settings.OpponentTracker && !opponentFailed) ObserveOpponent(game, match, me, them);
+            // These overlays still interpret Player 1 as friendly.
+            if (trackedSeat == 1 && (settings.CardChips || settings.CounterChips)) NativeCardChips.Observe(game, match, settings.CardChips, settings.CounterChips); else NativeCardChips.Forget();
+            if (trackedSeat == 1 && settings.SecretHelper) NativeSecretHelper.Observe(game); else NativeSecretHelper.Forget();
             observedHistory = history;
             string summary = view?.Summary ?? "off";
             summary += " attack=" + friendlyAttack + "/" + opposingAttack;
@@ -110,18 +131,18 @@ internal static class NativeMatchTracker
 
 #if ENGINE_SOURCE
     private static string lastOpponent;
+    private static HashSet<int> otherStartingIds;
 
     // The opponent's cards as the player's fair view of the history shows them. The fair view keeps a fact's card only when the
     // player saw it, and hides the entity of a card now in a hidden zone; the same fact in the full history (matched by sequence)
     // gives the entity, which says whether the card was in the opponent's starting deck. Entity ids are public in the client too.
-    private static void ObserveOpponent(SabberStoneCore.Model.Game game, NativeMatch match)
+    private static void ObserveOpponent(EngineGame game, NativeMatch match, EngineController me, EngineController them)
     {
         try
         {
-            var them = game.Player2;
             var full = new Dictionary<long, SabberStoneCore.Model.HistoryCardFact>();
             foreach (var fact in game.HistoryFacts.Query.Events<SabberStoneCore.Model.HistoryCardFact>()) full[fact.Sequence] = fact;
-            var fair = game.HistoryFacts.ProjectForFairView(game, game.Player1.PlayerId);
+            var fair = game.HistoryFacts.ProjectForFairView(game, me.PlayerId);
             var revealed = new Dictionary<int, string>();
             var created = new Dictionary<int, string>(); // by entity: a created card played twice is still one card
             foreach (var fact in fair.Query.Events<SabberStoneCore.Model.HistoryCardFact>())
@@ -131,13 +152,14 @@ internal static class NativeMatchTracker
                 if (card == null || card.Id == "GAME_005" || card.Type == SabberStoneCore.Enums.CardType.HERO_POWER
                     || card.Type == SabberStoneCore.Enums.CardType.ENCHANTMENT) continue;
                 // Flare sends face-down Secrets to the graveyard without showing their identity,
-                // whereas public discards (e.g. Orb of Destruction) and steals to Player1 (e.g. Kezan Mystic) do reveal it.
+                // whereas public discards (e.g. Orb of Destruction) and steals to the local player do reveal it.
                 if (card.IsSecret && !card.IsQuest && !(fact is SabberStoneCore.Model.CardDiscardedFact)
                     && (!game.IdEntityDic.TryGetValue(source.EntityId, out var entity)
                         || entity[SabberStoneCore.Enums.GameTag.REVEALED] == 0
-                            && entity.Controller != game.Player1
-                            && !game.HistoryFacts.Query.Transfers().Any(t => t.EntityId == source.EntityId && t.ControllerId == game.Player1.Id))) continue;
-                if (match.OpponentStartedWith(source.EntityId)) { if (!revealed.ContainsKey(source.EntityId)) revealed[source.EntityId] = card.Id; }
+                            && entity.Controller != me
+                            && !game.HistoryFacts.Query.Transfers().Any(t => t.EntityId == source.EntityId && t.ControllerId == me.Id))) continue;
+                if (otherStartingIds?.Contains(source.EntityId) ?? match.OpponentStartedWith(source.EntityId))
+                { if (!revealed.ContainsKey(source.EntityId)) revealed[source.EntityId] = card.Id; }
                 else if (fact is SabberStoneCore.Model.CardPlayedFact && fact.ControllerId == them.Id && !created.ContainsKey(source.EntityId)) created[source.EntityId] = card.Id;
             }
             opponent = OpponentTrackerRows.Build(revealed.Values, created.Values, them.HandZone.Count, them.DeckZone.Count, Describe);
@@ -173,7 +195,9 @@ internal static class NativeMatchTracker
     {
         if (tracked == null) return;
         CardArt.Clear();
-        tracked = null; view = null; observedHistory = -1; lastSummary = null; measuredView = null; drawnWidth = 0f; deckName = title = "套牌";
+        NativeTrackerPreview.Clear();
+        tracked = null; trackedSeat = 0; view = null; observedHistory = -1; lastSummary = null; measuredView = null; drawnWidth = 0f; deckName = title = "套牌";
+        panelShown = resizing = scrollDragging = false; listScroll = 0f; fittedWidth = -1f;
         stats = null; recordLine = null;
         opponent = null; opponentName = opponentTitle = "对手"; opponentClass = ""; measuredOpponent = null; opponentWidth = 0f;
         NativeCardChips.Forget();
@@ -185,6 +209,7 @@ internal static class NativeMatchTracker
         friendlyAttack = opposingAttack = -1; friendlyHero = opposingHero = Rect.zero; heroesFrame = -100;
 #if ENGINE_SOURCE
         ledger = null;
+        otherStartingIds = null;
 #endif
     }
 
@@ -206,6 +231,9 @@ internal static class NativeMatchTracker
     private static DeckTrackerRows.Card Describe(string id)
     {
         var card = SabberStoneCore.Model.Cards.FromId(id);
+#if ENGINE_SOURCE
+        if (tracked?.ActiveEncounter?.Coop == true && tracked.Game != null) card = tracked.Game.MatchCard(card);
+#endif
         return new DeckTrackerRows.Card { Name = NativeStatsScreen.StatsCardName(id, card?.Name), Cost = card?.Cost ?? 0, Legendary = card?.Rarity == SabberStoneCore.Enums.Rarity.LEGENDARY };
     }
 
@@ -246,7 +274,7 @@ internal static class NativeMatchTracker
     private static DeckTrackerView measuredView;
     private static int measuredRow;
     private static float nameWidth, drawnWidth;
-    internal static float PanelWidth(int height) => drawnWidth > 0 ? drawnWidth : height * RowShare * WidthRows;
+    internal static float PanelWidth(int height) => panelShown && panelRect.width > 0 ? panelRect.width : drawnWidth > 0 ? drawnWidth : height * RowShare * WidthRows;
     // The header names the chosen deck; a name too long for the widest panel ends in an ellipsis.
     private static string deckName = "套牌", title = "套牌";
 
@@ -261,21 +289,34 @@ internal static class NativeMatchTracker
         return "…";
     }
 
-    // Called from OfflineProbe.OnGUI. Repaint only: it takes no input.
+    // Called from OfflineProbe.OnGUI. Everything is drawn on Repaint; the deck tracker also takes input (HandleInput) on the
+    // mouse and wheel events, against the rectangles its last repaint stored.
     internal static void Draw()
     {
         // Unity can repaint while the startup client check is still waiting to initialize gameplay.
-        if (settings == null || failed || MatchOverlay.Hidden || Event.current.type != EventType.Repaint) return;
+        if (settings == null || failed || tracked == null || !ReferenceEquals(ClientBridge.CurrentMatch, tracked)
+            || trackedSeat != tracked.LocalSeat) return;
+        if (MatchOverlay.Hidden) { panelShown = false; resizing = scrollDragging = false; return; }
+        var type = Event.current.type;
+        if (type != EventType.Repaint)
+        {
+            try { HandleInput(); } catch (Exception error) { Fail(error); }
+            return;
+        }
         try
         {
+            panelShown = false;
             if (settings.AttackCounter) { Counter(friendlyHero, friendlyAttack, false); Counter(opposingHero, opposingAttack, true); }
             hoveredId = null;
             if (settings.OpponentTracker && !opponentFailed) DrawOpponent();
-            if (settings.CardChips || settings.CounterChips) NativeCardChips.Draw();
-            if (settings.CardHistory) NativeCardHistory.Draw();
-            if (settings.SecretHelper) NativeSecretHelper.Draw();
+            if (trackedSeat == 1)
+            {
+                if (settings.CardChips || settings.CounterChips) NativeCardChips.Draw();
+                if (settings.CardHistory) NativeCardHistory.Draw();
+                if (settings.SecretHelper) NativeSecretHelper.Draw();
+            }
             if (settings.MulliganGuide && stats != null) MulliganGuide();
-            if (!settings.DeckTracker || view == null) return;
+            if (!settings.DeckTracker || view == null) { resizing = scrollDragging = false; return; }
             bool statsShown = settings.DeckStats && stats != null, columns = statsShown && MatchOverlay.StatsShown;
             int height = Screen.height, width = Screen.width;
             int lines = view.Rows.Count + (view.Unknown > 0 ? 1 : 0);
@@ -288,45 +329,93 @@ internal static class NativeMatchTracker
             if (row < height * TextShare * .75f) { row = available / (lines + 1.6f + extra); line = row; }
             Styles(Mathf.Max(8, Mathf.RoundToInt(line)));
             float pad = line * .35f;
+            // The header's title keeps clear of the resize handle and the minimize button.
+            float handleSize = line * .8f, buttonSize = line * 1.1f, headerRoom = handleSize + pad + buttonSize;
             if (!ReferenceEquals(measuredView, view) || measuredRow != styleRow)
             {
                 nameWidth = view.Unknown > 0 ? Measure("未知卡牌", name).x : 0f;
                 foreach (var entry in view.Rows) nameWidth = Mathf.Max(nameWidth, Measure(entry.Name, name).x);
                 // Row(): cost badge, a gap, the name, then the count column. The header: the deck's name. The last line: the counts.
                 float needed = Mathf.Max(pad * 2 + row * .86f + line * .35f + nameWidth + row * 1.2f,
-                    pad * 2 + Mathf.Max(Measure(deckName, header).x, Measure(Counts(10, 99), name).x));
+                    pad * 2 + headerRoom + Measure(deckName, header).x, pad * 2 + Measure(Counts(10, 99), name).x);
                 drawnWidth = Mathf.Clamp(needed, height * RowShare * WidthRows, height * RowShare * MaxWidthRows);
-                title = Fit(deckName, drawnWidth - pad * 2, header);
                 measuredView = view; measuredRow = styleRow;
+                fittedWidth = -1f;
             }
-            float column = line * ColumnRows, listWidth = drawnWidth - pad * 2;
-            float panelWidth = drawnWidth + (columns ? column * ColumnNames.Length : 0f);
-            float x = width - height * MarginShare - panelWidth;
-            float panelHeight = pad * 2 + line * (1.3f + extra) + lines * row;
-            GUI.DrawTexture(new Rect(x, top, panelWidth, panelHeight), panel);
-            float y = top + pad, inner = panelWidth - pad * 2;
-            Text(new Rect(x + pad, y, inner, line * 1.3f), title, header, Align.Left);
+            // The default size is the panel's full size: also its maximum. The player's size is a share of it.
+            float column = line * ColumnRows;
+            float defaultWidth = drawnWidth + (columns ? column * ColumnNames.Length : 0f);
+            float headerHeight = pad + line * (1.3f + (statsShown ? StatsLine : 0f) + (columns ? StatsLine : 0f));
+            float footerHeight = pad + line * ((view.UnseenRemoved > 0 ? 1f : 0f) + (columns ? StatsLine : 0f) + 1f);
+            float defaultHeight = headerHeight + footerHeight + lines * row;
+            float widthShare = resizing ? dragWidthShare : settings.PanelWidthShare, heightShare = resizing ? dragHeightShare : settings.PanelHeightShare;
+            bool minimized = settings.PanelMinimized;
+            float panelWidth = TrackerSizing.Size(defaultWidth, widthShare, TrackerSizing.MinWidthShare);
+            float restoredHeight = TrackerSizing.Size(defaultHeight, heightShare, TrackerSizing.MinHeightShare);
+            bool left = settings.PanelOnLeft(UniversalInputManager.UsePhoneUI);
+            float x = TrackerSizing.PanelX(width, panelWidth, height * MarginShare, left);
+            float panelTop = top + defaultHeight - restoredHeight;
+            float panelHeight = minimized ? pad * 2 + line * 1.3f : restoredHeight;
+            var panelArea = new Rect(x, panelTop, panelWidth, panelHeight);
+            float scale = panelWidth / defaultWidth;
+            float columnWidth = column * scale, listWidth = panelWidth - pad * 2 - (columns ? columnWidth * ColumnNames.Length : 0f);
+            float titleWidth = panelWidth - pad * 2 - headerRoom;
+            if (!Mathf.Approximately(fittedWidth, titleWidth)) { fittedWidth = titleWidth; title = Fit(deckName, titleWidth, header); }
+            GUI.DrawTexture(panelArea, panel);
+            float y = panelTop + pad, inner = panelWidth - pad * 2;
+            Text(new Rect(x + pad * 2 + (left ? buttonSize : handleSize), y, titleWidth, line * 1.3f), title, header, Align.Left);
+            float handleWidth = handleSize + pad * 2;
+            float handleX = TrackerSizing.CornerX(x, panelWidth, handleWidth, right: left);
+            var buttonArea = new Rect(TrackerSizing.CornerX(x + pad, inner, buttonSize, right: !left),
+                y + (line * 1.3f - buttonSize) / 2f, buttonSize, buttonSize);
+            GUI.DrawTexture(buttonArea, countBox);
+            Text(buttonArea, minimized ? "+" : "–", number, Align.Center);
+            minimizeRect = buttonArea;
+            handleRect = minimized ? Rect.zero : new Rect(handleX, panelTop, handleWidth, handleWidth);
+            if (!minimized) Grip(handleX + pad, panelTop + pad, handleSize, right: left);
+            panelOnLeft = left;
+            panelShown = true; panelRect = panelArea; shownDefaultWidth = defaultWidth; shownDefaultHeight = defaultHeight;
+            scrollStep = line * .9f; listRect = Rect.zero; listContent = 0f;
+            if (minimized) { dragScrollTrack = Rect.zero; Preview(panelArea, !left); return; }
             y += line * 1.3f;
             if (statsShown)
             {
                 Text(new Rect(x + pad, y, inner, line * StatsLine), recordLine ?? "", small, Align.Left);
                 y += line * StatsLine;
             }
-            float columnsX = x + pad + listWidth;
+            float columnsX = pad + listWidth;
             if (columns)
             {
                 for (int i = 0; i < ColumnNames.Length; i++)
-                    Text(new Rect(columnsX + column * i, y, column, line * StatsLine), ColumnNames[i], small, Align.Center);
+                    Text(new Rect(x + columnsX + columnWidth * i, y, columnWidth, line * StatsLine), ColumnNames[i], small, Align.Center);
                 y += line * StatsLine;
             }
-            foreach (var entry in view.Rows)
+            // The list scrolls between the header and the footer when the panel is shorter than it.
+            float viewHeight = Mathf.Max(0f, panelHeight - headerHeight - footerHeight);
+            listContent = lines * row;
+            listScroll = TrackerSizing.ClampScroll(listScroll, listContent, viewHeight);
+            var list = new Rect(x, y, panelWidth, viewHeight);
+            listRect = list; listViewHeight = viewHeight;
+            globalMouse = Event.current.mousePosition;
+            GUI.BeginGroup(list, new GUIContent(), emptyStyle = emptyStyle ?? new GUIStyle());
+            try
             {
-                Row(x + pad, y, listWidth, row, entry.Id, entry.Cost.ToString(), entry.Name, entry.Count, entry.Legendary);
-                Hover(entry.Id, new Rect(x + pad, y, listWidth, row));
-                if (columns) Rates(columnsX, y, column, row, stats.For(entry.Id), entry.Count > 0);
-                y += row;
+                float ly = -listScroll;
+                foreach (var entry in view.Rows)
+                {
+                    if (ly + row > 0 && ly < viewHeight)
+                    {
+                        Row(pad, ly, listWidth, row, entry.Id, entry.Cost.ToString(), entry.Name, entry.Count, entry.Legendary);
+                        HoverIn(entry.Id, new Rect(pad, ly, listWidth, row), list);
+                        if (columns) Rates(columnsX, ly, columnWidth, row, stats.For(entry.Id), entry.Count > 0);
+                    }
+                    ly += row;
+                }
+                if (view.Unknown > 0 && ly + row > 0 && ly < viewHeight) Row(pad, ly, listWidth, row, null, "?", "未知卡牌", view.Unknown, false);
             }
-            if (view.Unknown > 0) { Row(x + pad, y, listWidth, row, null, "?", "未知卡牌", view.Unknown, false); y += row; }
+            finally { GUI.EndGroup(); }
+            y += viewHeight;
+            DrawScrollbar(list, line, pad);
             if (view.UnseenRemoved > 0)
             {
                 Text(new Rect(x + pad, y, inner, line), view.UnseenRemoved + " 张牌离开牌库时未揭示", note, Align.Left);
@@ -339,9 +428,123 @@ internal static class NativeMatchTracker
                 y += line * StatsLine;
             }
             Text(new Rect(x + pad, y, inner, line), Counts(friendlyHand, view.Remaining), name, Align.Left);
-            Preview(new Rect(x, top, panelWidth, panelHeight), true);
+            Preview(panelArea, !left);
         }
         catch (Exception error) { Fail(error); }
+    }
+
+    // The deck tracker's input state and the rectangles its last repaint drew, for HandleInput.
+    private static bool panelShown, panelOnLeft, resizing, scrollDragging;
+    private static Rect panelRect, handleRect, minimizeRect, listRect, dragScrollTrack;
+    private static float shownDefaultWidth, shownDefaultHeight, listContent, listViewHeight, listScroll, scrollStep, thumbMinimum, fittedWidth = -1f;
+    private static float dragWidthShare = 1f, dragHeightShare = 1f, dragStartWidthShare, dragStartHeightShare, scrollGrab;
+    private static Vector2 dragStart, globalMouse;
+    private static GUIStyle emptyStyle;
+
+    // The vertical stroke sits against the panel's inner corner on either side.
+    private static Texture2D light;
+    private static void Grip(float x, float y, float size, bool right)
+    {
+        float thick = Mathf.Max(2f, size * .18f);
+        light = light ?? Solid(Color.white);
+        GUI.color = new Color(1f, 1f, 1f, .75f);
+        GUI.DrawTexture(new Rect(x, y, size, thick), light);
+        GUI.DrawTexture(new Rect(TrackerSizing.CornerX(x, size, thick, right), y, thick, size), light);
+        GUI.color = Color.white;
+    }
+
+    // The scrollbar's thumb, in the right padding beside the list; it only shows when the list is longer than its view.
+    private static void DrawScrollbar(Rect list, float line, float pad)
+    {
+        dragScrollTrack = Rect.zero;
+        if (listContent <= listViewHeight + 1f || listViewHeight <= 0f) return;
+        float barWidth = Mathf.Max(3f, Mathf.Min(pad * .8f, line * .25f));
+        thumbMinimum = line * 1.2f;
+        float thumb = TrackerSizing.ThumbLength(listContent, listViewHeight, thumbMinimum);
+        float offset = TrackerSizing.ThumbOffset(listScroll, listContent, listViewHeight, thumb);
+        light = light ?? Solid(Color.white);
+        GUI.color = new Color(1f, 1f, 1f, .5f);
+        GUI.DrawTexture(new Rect(list.xMax - pad + (pad - barWidth) / 2f, list.y + offset, barWidth, thumb), light);
+        GUI.color = Color.white;
+        dragScrollTrack = new Rect(list.xMax - pad, list.y, pad, listViewHeight);
+    }
+
+    // Mouse and wheel events over the deck tracker. A click or wheel turn on the panel is used here, so the rest of the IMGUI does not
+    // see it; the game reads the mouse through its own input, which a plain IMGUI overlay can't stop (see docs/TESTING.md).
+    private static void HandleInput()
+    {
+        var current = Event.current;
+        var type = current.type;
+        // A plain move (no button held) or a fresh press while a drag is open means its mouse-up was lost: finish the drag now.
+        if ((resizing || scrollDragging) && (type == EventType.MouseMove || type == EventType.MouseDown)) EndDrag();
+        if (type != EventType.MouseDown && type != EventType.MouseDrag && type != EventType.MouseUp && type != EventType.ScrollWheel) return;
+        if (!panelShown) { if (type == EventType.MouseUp) resizing = scrollDragging = false; return; }
+        Vector2 mouse = current.mousePosition;
+        if (type == EventType.ScrollWheel)
+        {
+            if (!panelRect.Contains(mouse)) return;
+            if (!settings.PanelMinimized) listScroll = TrackerSizing.ClampScroll(listScroll + current.delta.y * scrollStep, listContent, listViewHeight);
+            current.Use();
+            return;
+        }
+        if (type == EventType.MouseDown)
+        {
+            if (current.button != 0) { if (panelRect.Contains(mouse)) current.Use(); return; }
+            if (minimizeRect.Contains(mouse))
+            {
+                try { settings.PanelMinimized = !settings.PanelMinimized; }
+                catch (Exception error) { log?.LogWarning("MATCH_TRACKER can't save the minimized state: " + error.Message); }
+                current.Use();
+            }
+            else if (handleRect.width > 0f && handleRect.Contains(mouse))
+            {
+                resizing = true; dragStart = mouse;
+                dragStartWidthShare = dragWidthShare = settings.PanelWidthShare; dragStartHeightShare = dragHeightShare = settings.PanelHeightShare;
+                current.Use();
+            }
+            else if (dragScrollTrack.width > 0f && dragScrollTrack.Contains(mouse))
+            {
+                float thumb = TrackerSizing.ThumbLength(listContent, listViewHeight, thumbMinimum);
+                float offset = TrackerSizing.ThumbOffset(listScroll, listContent, listViewHeight, thumb);
+                float thumbTop = listRect.y + offset;
+                scrollGrab = mouse.y >= thumbTop && mouse.y <= thumbTop + thumb ? mouse.y - thumbTop : thumb / 2f;
+                scrollDragging = true;
+                listScroll = TrackerSizing.ScrollAtThumbOffset(mouse.y - listRect.y - scrollGrab, listContent, listViewHeight, thumb);
+                current.Use();
+            }
+            else if (panelRect.Contains(mouse)) current.Use();
+            return;
+        }
+        if (type == EventType.MouseDrag)
+        {
+            if (resizing)
+            {
+                float grow = panelOnLeft ? mouse.x - dragStart.x : dragStart.x - mouse.x;
+                dragWidthShare = TrackerSizing.ShareAfterDrag(dragStartWidthShare, shownDefaultWidth, grow, TrackerSizing.MinWidthShare);
+                dragHeightShare = TrackerSizing.ShareAfterDrag(dragStartHeightShare, shownDefaultHeight, dragStart.y - mouse.y, TrackerSizing.MinHeightShare);
+                current.Use();
+            }
+            else if (scrollDragging)
+            {
+                float thumb = TrackerSizing.ThumbLength(listContent, listViewHeight, thumbMinimum);
+                listScroll = TrackerSizing.ScrollAtThumbOffset(mouse.y - listRect.y - scrollGrab, listContent, listViewHeight, thumb);
+                current.Use();
+            }
+            return;
+        }
+        // MouseUp
+        if (resizing || scrollDragging) { EndDrag(); current.Use(); }
+    }
+
+    // Finishes an open resize or scrollbar drag: saves the dragged size and clears the drag state. Called on mouse-up, and when the
+    // mouse-up never arrives (focus lost, application paused, or a move/press with the drag still open).
+    internal static void EndDrag()
+    {
+        bool wasResizing = resizing;
+        resizing = scrollDragging = false;
+        if (!wasResizing || settings == null) return;
+        try { settings.SetPanelSize(dragWidthShare, dragHeightShare); }
+        catch (Exception error) { log?.LogWarning("MATCH_TRACKER can't save the panel size: " + error.Message); }
     }
 
     // The opponent tracker's panel, down the left edge: the opponent's name and class, the cards seen from their deck, the ones they
@@ -375,7 +578,8 @@ internal static class NativeMatchTracker
             opponentTitle = Fit(opponentName, opponentWidth - pad * 2, header);
             measuredOpponent = seen; measuredOpponentRow = styleRow;
         }
-        float x = height * MarginShare, listWidth = opponentWidth - pad * 2;
+        bool left = !settings.DeckTracker || !settings.PanelOnLeft(UniversalInputManager.UsePhoneUI);
+        float x = TrackerSizing.PanelX(Screen.width, opponentWidth, height * MarginShare, left), listWidth = opponentWidth - pad * 2;
         float panelHeight = pad * 2 + line * (1.3f + extra) + lines * row;
         GUI.DrawTexture(new Rect(x, top, opponentWidth, panelHeight), panel);
         float y = top + pad;
@@ -392,7 +596,7 @@ internal static class NativeMatchTracker
             foreach (var entry in seen.Created) { Row(x + pad, y, listWidth, row, entry.Id, entry.Cost.ToString(), entry.Name, entry.Count, entry.Legendary); Hover(entry.Id, new Rect(x + pad, y, listWidth, row)); y += row; }
         }
         Text(new Rect(x + pad, y, listWidth, line), Counts(seen.Hand, seen.Remaining), name, Align.Left);
-        Preview(new Rect(x, top, opponentWidth, panelHeight), false);
+        Preview(new Rect(x, top, opponentWidth, panelHeight), !left);
     }
 
     // A tracker's last line: "4 cards in hand  ·  25 in deck".
@@ -404,6 +608,14 @@ internal static class NativeMatchTracker
     private static void Hover(string id, Rect area)
     {
         if (id != null && area.Contains(Event.current.mousePosition)) { hoveredId = id; hoveredRow = area; }
+    }
+    // A row drawn inside the list's group (`local` is in the group's coordinates, `group` the group in screen coordinates): the
+    // mouse is tested in screen coordinates, and only where the group shows the row.
+    private static void HoverIn(string id, Rect local, Rect group)
+    {
+        if (id == null || !group.Contains(globalMouse)) return;
+        var screen = new Rect(group.x + local.x, group.y + local.y, local.width, local.height);
+        if (screen.Contains(globalMouse)) { hoveredId = id; hoveredRow = screen; }
     }
     private static void Preview(Rect panelArea, bool rightPanel)
     {

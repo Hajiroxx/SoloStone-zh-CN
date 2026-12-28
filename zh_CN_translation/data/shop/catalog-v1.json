@@ -29,6 +29,132 @@
    "Description": "包含5张狂野卡牌，至少有1张为稀有或更高品质。"
   },
   {
+   "Id": "pack-black-temple",
+   "Kind": "Pack",
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 50,
+   "PackType": "BLACK_TEMPLE",
+   "Description": "包含5张《外域的灰烬》卡牌，至少有1张稀有或更高品质的卡牌。"
+  },
+  {
+   "Id": "pack-dragons",
+   "Kind": "Pack",
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 50,
+   "PackType": "DRAGONS",
+   "Description": "包含5张《巨龙降临》卡牌，至少有1张稀有或更高品质的卡牌。"
+  },
+  {
+   "Id": "pack-uldum",
+   "Kind": "Pack",
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 50,
+   "PackType": "ULDUM",
+   "Description": "包含5张《奥丹姆奇兵》卡牌，至少有1张稀有或更高品质的卡牌。"
+  },
+  {
+   "Id": "pack-dalaran",
+   "Kind": "Pack",
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 50,
+   "PackType": "DALARAN",
+   "Description": "包含5张《暗影崛起》卡牌，至少有1张稀有或更高品质的卡牌。"
+  },
+  {
+   "Id": "pack-troll",
+   "Kind": "Pack",
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 50,
+   "PackType": "TROLL",
+   "Description": "包含5张《拉斯塔哈的大乱斗》卡牌，至少有1张稀有或更高品质的卡牌。"
+  },
+  {
+   "Id": "pack-boomsday",
+   "Kind": "Pack",
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 50,
+   "PackType": "BOOMSDAY",
+   "Description": "包含5张《砰砰计划》卡牌，至少有1张稀有或更高品质的卡牌。"
+  },
+  {
+   "Id": "pack-gilneas",
+   "Kind": "Pack",
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 50,
+   "PackType": "GILNEAS",
+   "Description": "包含5张《女巫森林》卡牌，至少有1张稀有或更高品质的卡牌。"
+  },
+  {
+   "Id": "pack-lootapalooza",
+   "Kind": "Pack",
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 50,
+   "PackType": "LOOTAPALOOZA",
+   "Description": "包含5张《狗头人与地下世界》卡牌，至少有1张稀有或更高品质的卡牌。"
+  },
+  {
+   "Id": "pack-icecrown",
+   "Kind": "Pack",
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 50,
+   "PackType": "ICECROWN",
+   "Description": "包含5张《冰封王座的骑士》卡牌，至少有1张稀有或更高品质的卡牌。"
+  },
+  {
+   "Id": "pack-ungoro",
+   "Kind": "Pack",
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 50,
+   "PackType": "UNGORO",
+   "Description": "包含5张《勇闯安戈洛》卡牌，至少有1张稀有或更高品质的卡牌。"
+  },
+  {
+   "Id": "pack-gangs",
+   "Kind": "Pack",
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 50,
+   "PackType": "GANGS",
+   "Description": "包含5张《龙争虎斗加基森》卡牌，至少有1张稀有或更高品质的卡牌。"
+  },
+  {
+   "Id": "pack-og",
+   "Kind": "Pack",
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 50,
+   "PackType": "OG",
+   "Description": "包含5张《上古之神的低语》卡牌，至少有1张稀有或更高品质的卡牌。"
+  },
+  {
+   "Id": "pack-tgt",
+   "Kind": "Pack",
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 50,
+   "PackType": "TGT",
+   "Description": "包含5张《冠军的试炼》卡牌，至少有1张稀有或更高品质的卡牌。"
+  },
+  {
+   "Id": "pack-gvg",
+   "Kind": "Pack",
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 50,
+   "PackType": "GVG",
+   "Description": "包含5张《地精大战侏儒》卡牌，至少有1张稀有或更高品质的卡牌。"
+  },
+  {
    "Id": "pack-emerald-dream",
    "Kind": "Pack",
    "Price": 100,
@@ -238,7 +364,7 @@
    "Class": "HERO_04",
    "HeroSkin": "HERO_04c",
    "Description": "安诺因爵士",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Alternate"
   },
@@ -264,6 +390,19 @@
    "Class": "HERO_09",
    "HeroSkin": "HERO_09b",
    "Description": "拉祖尔女士",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_02c",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_02",
+   "HeroSkin": "HERO_02c",
+   "Description": "雷电之王",
    "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
@@ -321,6 +460,32 @@
    "Curation": "Primary"
   },
   {
+   "Id": "heroskin-HERO_04e",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_04",
+   "HeroSkin": "HERO_04e",
+   "Description": "第二次战争中的乌瑟尔",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_05d",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_05",
+   "HeroSkin": "HERO_05d",
+   "Description": "战歌雷克萨",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
    "Id": "heroskin-HERO_10b",
    "Kind": "HeroSkin",
    "Price": 1000,
@@ -360,6 +525,71 @@
    "Curation": "Primary"
   },
   {
+   "Id": "heroskin-HERO_10c",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_10",
+   "HeroSkin": "HERO_10c",
+   "Description": "恶魔克星伊利丹",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_06e",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_06",
+   "HeroSkin": "HERO_06e",
+   "Description": "塞纳里奥玛法里奥",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_09d",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_09",
+   "HeroSkin": "HERO_09d",
+   "Description": "预言者安度因",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_03d",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_03",
+   "HeroSkin": "HERO_03d",
+   "Description": "夜幕杀手瓦莉拉",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_02g",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_02",
+   "HeroSkin": "HERO_02g",
+   "Description": "萨尔，杜隆坦之子",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
    "Id": "heroskin-HERO_06f",
    "Kind": "HeroSkin",
    "Price": 1000,
@@ -373,6 +603,19 @@
    "Curation": "Alternate"
   },
   {
+   "Id": "heroskin-HERO_08l",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_08",
+   "HeroSkin": "HERO_08l",
+   "Description": "女伯爵卡特拉娜·普瑞斯托",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
    "Id": "heroskin-HERO_04l",
    "Kind": "HeroSkin",
    "Price": 1000,
@@ -381,6 +624,19 @@
    "Class": "HERO_04",
    "HeroSkin": "HERO_04l",
    "Description": "伊瑞尔",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_03j",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_03",
+   "HeroSkin": "HERO_03j",
+   "Description": "探员斯卡布斯",
    "verify": true,
    "Tier": "Classic",
    "Curation": "Alternate"
@@ -412,6 +668,19 @@
    "Curation": "Primary"
   },
   {
+   "Id": "heroskin-HERO_05o",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_05",
+   "HeroSkin": "HERO_05o",
+   "Description": "罗宾汉雷克萨",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Alternate"
+  },
+  {
    "Id": "heroskin-HERO_03m",
    "Kind": "HeroSkin",
    "Price": 1000,
@@ -420,6 +689,32 @@
    "Class": "HERO_03",
    "HeroSkin": "HERO_03m",
    "Description": "艾德温·范克里夫",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_02p",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_02",
+   "HeroSkin": "HERO_02p",
+   "Description": "贫瘠之地布鲁坎",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_06r",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_06",
+   "HeroSkin": "HERO_06r",
+   "Description": "雪怒",
    "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
@@ -451,6 +746,19 @@
    "Curation": "Primary"
   },
   {
+   "Id": "heroskin-HERO_04w",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_04",
+   "HeroSkin": "HERO_04w",
+   "Description": "芬利·莫格顿爵士",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
    "Id": "heroskin-HERO_03s",
    "Kind": "HeroSkin",
    "Price": 1000,
@@ -464,6 +772,19 @@
    "Curation": "Primary"
   },
   {
+   "Id": "heroskin-HERO_08z",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_08",
+   "HeroSkin": "HERO_08z",
+   "Description": "永恒麦迪文",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
    "Id": "heroskin-HERO_08aa",
    "Kind": "HeroSkin",
    "Price": 1000,
@@ -473,6 +794,32 @@
    "HeroSkin": "HERO_08aa",
    "Description": "凯尔萨斯·逐日者",
    "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_01v",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_01",
+   "HeroSkin": "HERO_01v",
+   "Description": "德纳修斯大帝",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_02aa",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_02",
+   "HeroSkin": "HERO_02aa",
+   "Description": "瓦丝琪女男爵",
+   "verify": true,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -511,7 +858,7 @@
    "Class": "HERO_07",
    "HeroSkin": "HERO_07z",
    "Description": "玛尔加尼斯",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Alternate"
   },
@@ -542,6 +889,84 @@
    "Curation": "Primary"
   },
   {
+   "Id": "heroskin-HERO_08ah",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_08",
+   "HeroSkin": "HERO_08ah",
+   "Description": "符文法师卡德加",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_03z",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_03",
+   "HeroSkin": "HERO_03z",
+   "Description": "叛徒艾德温",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_10x",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_10",
+   "HeroSkin": "HERO_10x",
+   "Description": "年兽",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_05ab",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_05",
+   "HeroSkin": "HERO_05ab",
+   "Description": "胡恩·高岭",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_09aa",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_09",
+   "HeroSkin": "HERO_09aa",
+   "Description": "勇士泰兰德",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_11d",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_11",
+   "HeroSkin": "HERO_11d",
+   "Description": "大胆的达里安",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Alternate"
+  },
+  {
    "Id": "heroskin-HERO_01aa",
    "Kind": "HeroSkin",
    "Price": 1000,
@@ -550,6 +975,19 @@
    "Class": "HERO_01",
    "HeroSkin": "HERO_01aa",
    "Description": "瓦里安·乌瑞恩",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_09ab",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_09",
+   "HeroSkin": "HERO_09ab",
+   "Description": "赫达尼斯",
    "verify": false,
    "Tier": "Classic",
    "Curation": "Primary"
@@ -581,6 +1019,19 @@
    "Curation": "Primary"
   },
   {
+   "Id": "heroskin-HERO_02ak",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_02",
+   "HeroSkin": "HERO_02ak",
+   "Description": "勇敢的火心",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
    "Id": "heroskin-HERO_07ag",
    "Kind": "HeroSkin",
    "Price": 1000,
@@ -590,6 +1041,19 @@
    "HeroSkin": "HERO_07ag",
    "Description": "萨格拉斯",
    "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_11k",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_11",
+   "HeroSkin": "HERO_11k",
+   "Description": "角斗士莫格莱尼",
+   "verify": true,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -641,9 +1105,22 @@
    "Class": "HERO_07",
    "HeroSkin": "HERO_07am_Godfrey",
    "Description": "戈弗雷勋爵",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_10ak_Kailene",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_10",
+   "HeroSkin": "HERO_10ak_Kailene",
+   "Description": "凯琳·凝眸",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
   },
   {
    "Id": "heroskin-HERO_03ak_Patches",
@@ -672,6 +1149,32 @@
    "Curation": "Primary"
   },
   {
+   "Id": "heroskin-HERO_02at_Nerzhul_hl",
+   "Kind": "HeroSkin",
+   "Price": 1800,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_02",
+   "HeroSkin": "HERO_02at_Nerzhul_hl",
+   "Description": "耐奥祖",
+   "verify": false,
+   "Tier": "Diamond",
+   "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_11u_Arfus",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_11",
+   "HeroSkin": "HERO_11u_Arfus",
+   "Description": "阿尔福斯",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
    "Id": "heroskin-HERO_09ar",
    "Kind": "HeroSkin",
    "Price": 1800,
@@ -685,6 +1188,32 @@
    "Curation": "Primary"
   },
   {
+   "Id": "heroskin-HERO_11v",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_11",
+   "HeroSkin": "HERO_11v",
+   "Description": "波克西",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_04au",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_04",
+   "HeroSkin": "HERO_04au",
+   "Description": "奥伯妮·亮鬃",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
    "Id": "heroskin-HERO_08bc",
    "Kind": "HeroSkin",
    "Price": 1800,
@@ -693,7 +1222,7 @@
    "Class": "HERO_08",
    "HeroSkin": "HERO_08bc",
    "Description": "玛里苟斯",
-   "verify": true,
+   "verify": false,
    "Tier": "Diamond",
    "Curation": "Alternate"
   },
@@ -724,6 +1253,19 @@
    "Curation": "Primary"
   },
   {
+   "Id": "heroskin-HERO_01au",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_01",
+   "HeroSkin": "HERO_01au",
+   "Description": "督军德拉卡",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
    "Id": "heroskin-HERO_10am",
    "Kind": "HeroSkin",
    "Price": 1800,
@@ -735,6 +1277,32 @@
    "verify": false,
    "Tier": "Diamond",
    "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_07at",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_07",
+   "HeroSkin": "HERO_07at",
+   "Description": "胜地古神恩佐斯",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_06as",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_06",
+   "HeroSkin": "HERO_06as",
+   "Description": "莱雅娜",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Alternate"
   },
   {
    "Id": "heroskin-HERO_05as",
@@ -758,9 +1326,48 @@
    "Class": "HERO_02",
    "HeroSkin": "HERO_02az",
    "Description": "阿卡玛",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_01av",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_01",
+   "HeroSkin": "HERO_01av",
+   "Description": "瓦里安舰长",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_09av",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_09",
+   "HeroSkin": "HERO_09av",
+   "Description": "医疗兵伊莉斯",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_11ac",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_11",
+   "HeroSkin": "HERO_11ac",
+   "Description": "诺森德的阿尔萨斯",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Primary"
   },
   {
    "Id": "heroskin-HERO_01aw",
@@ -787,6 +1394,45 @@
    "verify": false,
    "Tier": "Diamond",
    "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_01ax",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_01",
+   "HeroSkin": "HERO_01ax",
+   "Description": "吉姆·雷诺",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_07ax",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_07",
+   "HeroSkin": "HERO_07ax",
+   "Description": "女王塔姆辛",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_01az",
+   "Kind": "HeroSkin",
+   "Price": 1800,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_01",
+   "HeroSkin": "HERO_01az",
+   "Description": "吉恩·格雷迈恩",
+   "verify": true,
+   "Tier": "Diamond",
+   "Curation": "Alternate"
   },
   {
    "Id": "heroskin-HERO_06aw",
@@ -828,6 +1474,45 @@
    "Curation": "Primary"
   },
   {
+   "Id": "heroskin-HERO_11ae",
+   "Kind": "HeroSkin",
+   "Price": 1800,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_11",
+   "HeroSkin": "HERO_11ae",
+   "Description": "乌索克",
+   "verify": false,
+   "Tier": "Diamond",
+   "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_07az",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_07",
+   "HeroSkin": "HERO_07az",
+   "Description": "萨维斯",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_06ay",
+   "Kind": "HeroSkin",
+   "Price": 1800,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_06",
+   "HeroSkin": "HERO_06ay",
+   "Description": "寒冬女王",
+   "verify": false,
+   "Tier": "Diamond",
+   "Curation": "Alternate"
+  },
+  {
    "Id": "heroskin-HERO_11ag",
    "Kind": "HeroSkin",
    "Price": 1000,
@@ -854,6 +1539,84 @@
    "Curation": "Alternate"
   },
   {
+   "Id": "heroskin-HERO_02bf",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_02",
+   "HeroSkin": "HERO_02bf",
+   "Description": "冰霜之王埃霍恩",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_07bb",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_07",
+   "HeroSkin": "HERO_07bb",
+   "Description": "灵魂歌者安布拉",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_04ba",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_04",
+   "HeroSkin": "HERO_04ba",
+   "Description": "神圣之火提里奥",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_03bc",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_03",
+   "HeroSkin": "HERO_03bc",
+   "Description": "阿塔尼斯",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_10az",
+   "Kind": "HeroSkin",
+   "Price": 2500,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_10",
+   "HeroSkin": "HERO_10az",
+   "Description": "邪火拉格纳罗斯",
+   "verify": true,
+   "Tier": "Legendary",
+   "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_05az",
+   "Kind": "HeroSkin",
+   "Price": 2500,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_05",
+   "HeroSkin": "HERO_05az",
+   "Description": "凯瑞甘",
+   "verify": false,
+   "Tier": "Legendary",
+   "Curation": "Alternate"
+  },
+  {
    "Id": "heroskin-HERO_05ba",
    "Kind": "HeroSkin",
    "Price": 1800,
@@ -862,9 +1625,48 @@
    "Class": "HERO_05",
    "HeroSkin": "HERO_05ba",
    "Description": "贡克",
-   "verify": true,
+   "verify": false,
    "Tier": "Diamond",
    "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_08bk",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_08",
+   "HeroSkin": "HERO_08bk",
+   "Description": "艾格文",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_01bf",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_01",
+   "HeroSkin": "HERO_01bf",
+   "Description": "珊蒂斯·羽月",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_10bb",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_10",
+   "HeroSkin": "HERO_10bb",
+   "Description": "蒂尔德拉",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
   },
   {
    "Id": "heroskin-HERO_09bd",
@@ -888,8 +1690,21 @@
    "Class": "HERO_03",
    "HeroSkin": "HERO_03bg",
    "Description": "苔丝·格雷迈恩",
-   "verify": true,
+   "verify": false,
    "Tier": "Diamond",
+   "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_09be",
+   "Kind": "HeroSkin",
+   "Price": 2500,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_09",
+   "HeroSkin": "HERO_09be",
+   "Description": "女皇阿莱克丝塔萨",
+   "verify": false,
+   "Tier": "Legendary",
    "Curation": "Alternate"
   },
   {
@@ -902,6 +1717,71 @@
    "HeroSkin": "HERO_10bc",
    "Description": "布洛克斯",
    "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_08bo",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_08",
+   "HeroSkin": "HERO_08bo",
+   "Description": "时光旅行者克罗米",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_06bf",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_06",
+   "HeroSkin": "HERO_06bf",
+   "Description": "觉醒者伊瑟拉",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_03bi",
+   "Kind": "HeroSkin",
+   "Price": 2500,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_03",
+   "HeroSkin": "HERO_03bi",
+   "Description": "黑帮老大瓦莉拉",
+   "verify": true,
+   "Tier": "Legendary",
+   "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_04bf",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_04",
+   "HeroSkin": "HERO_04bf",
+   "Description": "格尔宾·梅卡托克",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_05bg",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_05",
+   "HeroSkin": "HERO_05bg",
+   "Description": "游侠领主纳萨诺斯",
+   "verify": true,
    "Tier": "Classic",
    "Curation": "Primary"
   },
@@ -919,6 +1799,19 @@
    "Curation": "Alternate"
   },
   {
+   "Id": "heroskin-HERO_10be",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_10",
+   "HeroSkin": "HERO_10be",
+   "Description": "恶魔猎手玛法里奥",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
    "Id": "heroskin-HERO_04bk",
    "Kind": "HeroSkin",
    "Price": 2500,
@@ -932,6 +1825,19 @@
    "Curation": "Primary"
   },
   {
+   "Id": "heroskin-HERO_05bh",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_05",
+   "HeroSkin": "HERO_05bh",
+   "Description": "女妖之王希尔瓦娜斯",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
    "Id": "heroskin-HERO_10bg",
    "Kind": "HeroSkin",
    "Price": 1000,
@@ -940,8 +1846,86 @@
    "Class": "HERO_10",
    "HeroSkin": "HERO_10bg",
    "Description": "噬魂者阿莱莉",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_07bj",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_07",
+   "HeroSkin": "HERO_07bj",
+   "Description": "威尔弗雷德·菲兹班",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_09bj",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_09",
+   "HeroSkin": "HERO_09bj",
+   "Description": "青铜军团维伦",
    "verify": true,
    "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_03bk",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_03",
+   "HeroSkin": "HERO_03bk",
+   "Description": "希奈丝特拉",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_07bl",
+   "Kind": "HeroSkin",
+   "Price": 2500,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_07",
+   "HeroSkin": "HERO_07bl",
+   "Description": "暗月尤格-萨隆",
+   "verify": true,
+   "Tier": "Legendary",
+   "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_09bk",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_09",
+   "HeroSkin": "HERO_09bk",
+   "Description": "白鸽圣者麦迪文",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_08cb",
+   "Kind": "HeroSkin",
+   "Price": 1800,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_08",
+   "HeroSkin": "HERO_08cb",
+   "Description": "双面艾萨拉",
+   "verify": true,
+   "Tier": "Diamond",
    "Curation": "Alternate"
   },
   {
@@ -953,9 +1937,35 @@
    "Class": "HERO_11",
    "HeroSkin": "HERO_11ax",
    "Description": "维克多·奈法里奥斯勋爵",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_06bm",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_06",
+   "HeroSkin": "HERO_06bm",
+   "Description": "麦琳瑟拉",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_11ay",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_11",
+   "HeroSkin": "HERO_11ay",
+   "Description": "黑石警官雷斯卡",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Primary"
   },
   {
    "Id": "heroskin-HERO_03bm",
@@ -966,7 +1976,7 @@
    "Class": "HERO_03",
    "HeroSkin": "HERO_03bm",
    "Description": "马迪亚斯·肖尔",
-   "verify": true,
+   "verify": false,
    "Tier": "Diamond",
    "Curation": "Alternate"
   },
@@ -997,6 +2007,19 @@
    "Curation": "Alternate"
   },
   {
+   "Id": "heroskin-HERO_01bt",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_01",
+   "HeroSkin": "HERO_01bt",
+   "Description": "加兹鲁维",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
    "Id": "heroskin-HERO_09bn",
    "Kind": "HeroSkin",
    "Price": 1000,
@@ -1005,9 +2028,35 @@
    "Class": "HERO_09",
    "HeroSkin": "HERO_09bn",
    "Description": "戈霍恩",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_04bo",
+   "Kind": "HeroSkin",
+   "Price": 2500,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_04",
+   "HeroSkin": "HERO_04bo",
+   "Description": "光耀之主拉格纳罗斯",
+   "verify": true,
+   "Tier": "Legendary",
+   "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_10br",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_10",
+   "HeroSkin": "HERO_10br",
+   "Description": "伊莉达·寻罪",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
   },
   {
    "Id": "heroskin-HERO_08ck",
@@ -1018,9 +2067,48 @@
    "Class": "HERO_08",
    "HeroSkin": "HERO_08ck",
    "Description": "米尔豪斯·法力风暴",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_04cb",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_04",
+   "HeroSkin": "HERO_04cb",
+   "Description": "救赎者阿拉托尔",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_03by",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_03",
+   "HeroSkin": "HERO_03by",
+   "Description": "艾雅·黑掌",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
+  },
+  {
+   "Id": "heroskin-HERO_06bv",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_06",
+   "HeroSkin": "HERO_06bv",
+   "Description": "艾欧娜尔",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
   },
   {
    "Id": "heroskin-HERO_06bw",
@@ -1044,8 +2132,21 @@
    "Class": "HERO_01",
    "HeroSkin": "HERO_01cb",
    "Description": "恐惧之王迪亚波罗",
-   "verify": true,
+   "verify": false,
    "Tier": "Diamond",
+   "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_08cx",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_08",
+   "HeroSkin": "HERO_08cx",
+   "Description": "阿曼苏尔",
+   "verify": true,
+   "Tier": "Classic",
    "Curation": "Alternate"
   },
   {
@@ -1057,9 +2158,22 @@
    "Class": "HERO_11",
    "HeroSkin": "HERO_11bl",
    "Description": "泰隆·血魔",
-   "verify": true,
+   "verify": false,
    "Tier": "Classic",
    "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_07cf",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_07",
+   "HeroSkin": "HERO_07cf",
+   "Description": "黑暗流浪者",
+   "verify": true,
+   "Tier": "Classic",
+   "Curation": "Primary"
   },
   {
    "Id": "heroskin-HERO_10cb",
@@ -1073,6 +2187,19 @@
    "verify": true,
    "Tier": "Classic",
    "Curation": "Alternate"
+  },
+  {
+   "Id": "heroskin-HERO_05ce",
+   "Kind": "HeroSkin",
+   "Price": 1000,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "Class": "HERO_05",
+   "HeroSkin": "HERO_05ce",
+   "Description": "温蕾萨·风行者",
+   "verify": false,
+   "Tier": "Classic",
+   "Curation": "Primary"
   },
   {
    "Id": "cardback-1",
@@ -5079,14 +6206,454 @@
    "RecipeId": "wild-cagehead-deathrattle-dk",
    "Format": "Wild",
    "Description": "配方及缺少的卡牌：凯吉DK"
+  },
+  {
+   "Id": "recipe-wild-outland-tempo-dh",
+   "Kind": "Recipe",
+   "NativeId": 122,
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-outland-tempo-dh",
+   "Format": "Wild",
+   "Description": "战斗邪犬和棕红之翼抢场。用古尔丹之颅减费，配合流放者奥图里斯连续打出手牌清场，再用凯恩·日怒越过嘲讽斩杀。"
+  },
+  {
+   "Id": "deck-wild-outland-tempo-dh",
+   "Kind": "Deck",
+   "NativeId": 122,
+   "Price": 0,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-outland-tempo-dh",
+   "Format": "Wild",
+   "Description": "配方及缺少的卡牌：节奏瞎"
+  },
+  {
+   "Id": "recipe-wild-pure-libram-paladin",
+   "Kind": "Recipe",
+   "NativeId": 123,
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-pure-libram-paladin",
+   "Format": "Wild",
+   "Description": "奥尔多侍从和奥尔多真理追寻者给圣契减费，反复使用智慧圣契强化随从。希望圣契稳住血量，女伯爵莉亚德琳补充手牌。"
+  },
+  {
+   "Id": "deck-wild-pure-libram-paladin",
+   "Kind": "Deck",
+   "NativeId": 123,
+   "Price": 0,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-pure-libram-paladin",
+   "Format": "Wild",
+   "Description": "配方及缺少的卡牌：纯净圣契骑"
+  },
+  {
+   "Id": "recipe-wild-kaelthas-spell-druid",
+   "Kind": "Recipe",
+   "NativeId": 124,
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-kaelthas-spell-druid",
+   "Format": "Wild",
+   "Description": "过度生长跳费，真菌宝藏过牌，萤火成群铺场。利用凯尔萨斯·逐日者和伊谢尔·风歌的减费效果连续施放高费法术。"
+  },
+  {
+   "Id": "deck-wild-kaelthas-spell-druid",
+   "Kind": "Deck",
+   "NativeId": 124,
+   "Price": 0,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-kaelthas-spell-druid",
+   "Format": "Wild",
+   "Description": "配方及缺少的卡牌：凯尔萨斯法术德"
+  },
+  {
+   "Id": "recipe-wild-hanar-secret-rogue",
+   "Kind": "Recipe",
+   "NativeId": 125,
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-hanar-secret-rogue",
+   "Format": "Wild",
+   "Description": "用偷天换日、伏击和邪恶计谋保护暗影珠宝师汉纳尔，不断发现其他职业的奥秘。用钉棍终结者将对方的高费随从移回手牌。"
+  },
+  {
+   "Id": "deck-wild-hanar-secret-rogue",
+   "Kind": "Deck",
+   "NativeId": 125,
+   "Price": 0,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-hanar-secret-rogue",
+   "Format": "Wild",
+   "Description": "配方及缺少的卡牌：汉纳尔奥秘贼"
+  },
+  {
+   "Id": "recipe-wild-bomb-warrior",
+   "Kind": "Recipe",
+   "NativeId": 126,
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-bomb-warrior",
+   "Format": "Wild",
+   "Description": "用海盗藏品抽取圣剑扳手，配合发条地精往对手牌库里洗炸弹。剑刃风暴和绝命乱斗控场，再用爆破之王砰砰压场。"
+  },
+  {
+   "Id": "deck-wild-bomb-warrior",
+   "Kind": "Deck",
+   "NativeId": 126,
+   "Price": 0,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-bomb-warrior",
+   "Format": "Wild",
+   "Description": "配方及缺少的卡牌：炸弹战"
+  },
+  {
+   "Id": "recipe-wild-outland-spell-mage",
+   "Kind": "Recipe",
+   "NativeId": 127,
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-outland-spell-mage",
+   "Format": "Wild",
+   "Description": "用咒术洪流为牌库中的法术减费，能量之泉和埃匹希斯冲击提供随从。唤醒补充资源，深度冻结限制对手进攻。"
+  },
+  {
+   "Id": "deck-wild-outland-spell-mage",
+   "Kind": "Deck",
+   "NativeId": 127,
+   "Price": 0,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-outland-spell-mage",
+   "Format": "Wild",
+   "Description": "配方及缺少的卡牌：外域法术法"
+  },
+  {
+   "Id": "recipe-wild-uldum-druid",
+   "Kind": "Recipe",
+   "NativeId": 128,
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-uldum-druid",
+   "Format": "Wild",
+   "Description": "四个回合各留至少一点法力值完成发掘潜力。任务完成后，用绿洲涌动者召唤两个强化后的突袭随从，隐秘绿洲同时回血和站场。"
+  },
+  {
+   "Id": "deck-wild-uldum-druid",
+   "Kind": "Deck",
+   "NativeId": 128,
+   "Price": 0,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-uldum-druid",
+   "Format": "Wild",
+   "Description": "配方及缺少的卡牌：抉择任务德"
+  },
+  {
+   "Id": "recipe-wild-uldum-hunter",
+   "Kind": "Recipe",
+   "NativeId": 129,
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-uldum-hunter",
+   "Format": "Wild",
+   "Description": "用沙漠之矛解场，压感陷阱保护场面。留好恐龙大师布莱恩或了不起的杰弗里斯，抓住机会斩杀。"
+  },
+  {
+   "Id": "deck-wild-uldum-hunter",
+   "Kind": "Deck",
+   "NativeId": 129,
+   "Price": 0,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-uldum-hunter",
+   "Format": "Wild",
+   "Description": "配方及缺少的卡牌：奥丹姆宇宙猎"
+  },
+  {
+   "Id": "recipe-wild-uldum-paladin",
+   "Kind": "Recipe",
+   "NativeId": 130,
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-uldum-paladin",
+   "Format": "Wild",
+   "Description": "打出五个复生随从完成制作木乃伊。用英雄技能复制机械蛋施压，或复制卡塔图防御者回血，记得给复制体留一个位置。"
+  },
+  {
+   "Id": "deck-wild-uldum-paladin",
+   "Kind": "Deck",
+   "NativeId": 130,
+   "Price": 0,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-uldum-paladin",
+   "Format": "Wild",
+   "Description": "配方及缺少的卡牌：复生任务骑"
+  },
+  {
+   "Id": "recipe-wild-uldum-priest",
+   "Kind": "Recipe",
+   "NativeId": 131,
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-uldum-priest",
+   "Format": "Wild",
+   "Description": "受伤的托维尔人为激活方尖碑提供治疗目标。先交换随从再打出神圣涟漪，用升级后的英雄技能强化存活的随从。"
+  },
+  {
+   "Id": "deck-wild-uldum-priest",
+   "Kind": "Deck",
+   "NativeId": 131,
+   "Price": 0,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-uldum-priest",
+   "Format": "Wild",
+   "Description": "配方及缺少的卡牌：方尖碑任务牧"
+  },
+  {
+   "Id": "recipe-wild-uldum-shaman",
+   "Kind": "Recipe",
+   "NativeId": 132,
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-uldum-shaman",
+   "Format": "Wild",
+   "Description": "用低费战吼完成腐化水源，怪盗图腾提供跟班来触发武装胡蜂。斩杀回合先用任务奖励的英雄技能，再打出深坑鳄鱼。"
+  },
+  {
+   "Id": "deck-wild-uldum-shaman",
+   "Kind": "Deck",
+   "NativeId": 132,
+   "Price": 0,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-uldum-shaman",
+   "Format": "Wild",
+   "Description": "配方及缺少的卡牌：战吼任务萨"
+  },
+  {
+   "Id": "recipe-wild-uldum-warlock",
+   "Kind": "Recipe",
+   "NativeId": 133,
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-uldum-warlock",
+   "Format": "Wild",
+   "Description": "用邪恶交易和怪盗天才获取跟班，再用怪盗征募官和黑暗法老塔卡恒把跟班变成场面优势。"
+  },
+  {
+   "Id": "deck-wild-uldum-warlock",
+   "Kind": "Deck",
+   "NativeId": 133,
+   "Price": 0,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-uldum-warlock",
+   "Format": "Wild",
+   "Description": "配方及缺少的卡牌：跟班动物园"
+  },
+  {
+   "Id": "recipe-wild-uldum-mage",
+   "Kind": "Recipe",
+   "NativeId": 134,
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-uldum-mage",
+   "Format": "Wild",
+   "Description": "了不起的杰弗里斯和考古专家雷诺负责稳场。对阵慢速套牌时，用始祖龟朝圣者和尤格-萨隆的谜之匣争取资源优势。"
+  },
+  {
+   "Id": "deck-wild-uldum-mage",
+   "Kind": "Deck",
+   "NativeId": 134,
+   "Price": 0,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-uldum-mage",
+   "Format": "Wild",
+   "Description": "配方及缺少的卡牌：奥丹姆宇宙法"
+  },
+  {
+   "Id": "recipe-wild-drg-galakrond-rogue",
+   "Kind": "Recipe",
+   "NativeId": 135,
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-drg-galakrond-rogue",
+   "Format": "Wild",
+   "Description": "血帆飞贼、赞美迦拉克隆和封印命运抢节奏。用梦魇巨龙迦拉克隆补牌，再用克罗斯·龙蹄和菲里克·飞刺终结比赛。"
+  },
+  {
+   "Id": "deck-wild-drg-galakrond-rogue",
+   "Kind": "Deck",
+   "NativeId": 135,
+   "Price": 0,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-drg-galakrond-rogue",
+   "Format": "Wild",
+   "Description": "配方及缺少的卡牌：祈求贼"
+  },
+  {
+   "Id": "recipe-wild-drg-galakrond-warrior",
+   "Kind": "Recipe",
+   "NativeId": 136,
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-drg-galakrond-warrior",
+   "Format": "Wild",
+   "Description": "海盗之锚和仪式斩斧抢场，祈求两次后用废墟之子返场。后期靠无敌巨龙迦拉克隆和疯狂巨龙死亡之翼收尾。"
+  },
+  {
+   "Id": "deck-wild-drg-galakrond-warrior",
+   "Kind": "Deck",
+   "NativeId": 136,
+   "Price": 0,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-drg-galakrond-warrior",
+   "Format": "Wild",
+   "Description": "配方及缺少的卡牌：祈求战"
+  },
+  {
+   "Id": "recipe-wild-drg-galakrond-warlock",
+   "Kind": "Recipe",
+   "NativeId": 137,
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-drg-galakrond-warlock",
+   "Format": "Wild",
+   "Description": "用龙骨荒野异教徒铺小鬼，邪鬼仪式强化场面。用暗藏的信徒补牌，再用迦拉克隆和克罗斯·龙蹄结束对局。"
+  },
+  {
+   "Id": "deck-wild-drg-galakrond-warlock",
+   "Kind": "Deck",
+   "NativeId": 137,
+   "Price": 0,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-drg-galakrond-warlock",
+   "Format": "Wild",
+   "Description": "配方及缺少的卡牌：祈求术"
+  },
+  {
+   "Id": "recipe-wild-drg-galakrond-shaman",
+   "Kind": "Recipe",
+   "NativeId": 138,
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-drg-galakrond-shaman",
+   "Format": "Wild",
+   "Description": "用霜之祈咒和堕落的元素师尽早祈求，强化巨龙的兽群。依靠风暴巨龙迦拉克隆和莱登之拳持续铺场。"
+  },
+  {
+   "Id": "deck-wild-drg-galakrond-shaman",
+   "Kind": "Deck",
+   "NativeId": 138,
+   "Price": 0,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-drg-galakrond-shaman",
+   "Format": "Wild",
+   "Description": "配方及缺少的卡牌：祈求萨"
+  },
+  {
+   "Id": "recipe-wild-drg-galakrond-priest",
+   "Kind": "Recipe",
+   "NativeId": 139,
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-drg-galakrond-priest",
+   "Format": "Wild",
+   "Description": "用时空裂痕和时空破坏者解场，命运编织者给手牌减费。后期用迦拉克隆和永恒巨龙姆诺兹多打资源战。"
+  },
+  {
+   "Id": "deck-wild-drg-galakrond-priest",
+   "Kind": "Deck",
+   "NativeId": 139,
+   "Price": 0,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-drg-galakrond-priest",
+   "Format": "Wild",
+   "Description": "配方及缺少的卡牌：祈求牧"
+  },
+  {
+   "Id": "recipe-wild-drg-dragon-hunter",
+   "Kind": "Recipe",
+   "NativeId": 140,
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-drg-dragon-hunter",
+   "Format": "Wild",
+   "Description": "用病毒增援抢血，场上保留一条龙让风暴之锤持续攻击。用腐巢幼龙和维拉努斯处理嘲讽随从，再用灭龙弩炮收尾。"
+  },
+  {
+   "Id": "deck-wild-drg-dragon-hunter",
+   "Kind": "Deck",
+   "NativeId": 140,
+   "Price": 0,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-drg-dragon-hunter",
+   "Format": "Wild",
+   "Description": "配方及缺少的卡牌：支线龙猎"
+  },
+  {
+   "Id": "recipe-wild-drg-embiggen-druid",
+   "Kind": "Recipe",
+   "NativeId": 141,
+   "Price": 100,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-drg-embiggen-druid",
+   "Format": "Wild",
+   "Description": "尽早打出森然巨化，用梦境吐息跳费，完成人多势众以召唤飞翼守护者。对局拖入后期时，用觉醒巨龙伊瑟拉补充场面。"
+  },
+  {
+   "Id": "deck-wild-drg-embiggen-druid",
+   "Kind": "Deck",
+   "NativeId": 141,
+   "Price": 0,
+   "MinQuantity": 1,
+   "MaxQuantity": 1,
+   "RecipeId": "wild-drg-embiggen-druid",
+   "Format": "Wild",
+   "Description": "配方及缺少的卡牌：巨化龙德"
   }
  ],
  "CosmeticsSource": {
   "Verification": "Items with verify=true await native check; after live smoke set verify=false per item. Generator preserves flags.",
   "CurationSource": "data/shop/cosmetics-curation-v1.json",
   "CurationCounts": {
-   "Primary": 55,
-   "Alternate": 22,
+   "Primary": 110,
+   "Alternate": 44,
    "CardBacks": 47,
    "Coins": 30
   },
@@ -5109,9 +6676,9 @@
   },
   "TierCounts": {
    "HeroSkin": {
-    "Classic": 61,
-    "Diamond": 12,
-    "Legendary": 4
+    "Classic": 127,
+    "Diamond": 17,
+    "Legendary": 10
    },
    "CardBack": {
     "Classic": 14,
@@ -5147,6 +6714,12 @@
    ]
   },
   "ClientHeroSkins": {
+   "GILA_400h": "HERO_05",
+   "GILA_500h3": "HERO_03",
+   "GILA_600h": "HERO_01",
+   "GILA_900h": "HERO_08",
+   "TB_EVILBRM_HagathaH": "HERO_02",
+   "TB_LEAGUE_REVIVAL_Elise": "HERO_06",
    "HERO_05a": "HERO_05",
    "HERO_04a": "HERO_04",
    "HERO_01a": "HERO_01",

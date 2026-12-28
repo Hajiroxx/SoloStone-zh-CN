@@ -1,14 +1,36 @@
-param([Parameter(Mandatory)][string]$Client,[Parameter(Mandatory)][string]$Upstream,[Parameter(Mandatory)][string]$Original)
+﻿param([Parameter(Mandatory)][string]$Client,[Parameter(Mandatory)][string]$Upstream,[Parameter(Mandatory)][string]$Original)
 $ErrorActionPreference='Stop'
 $client=(Resolve-Path $Client).Path
 $upstream=(Resolve-Path $Upstream).Path
 $original=(Resolve-Path $Original).Path
-if((Get-FileHash $original).Hash -ne 'AFC1E55089857594E43622F069419BD0DA544AA5BE3EE65F16454BC57FF6E172'){throw "Expected original Windows 0.7.0 plugin"}
+if((Get-FileHash $original).Hash -ne '64390D7ABA3DFDBD6EF84E2FA726C27DAE5BB20C8102080EFE9FA408763403F0'){throw "Expected original Windows 0.8.1 plugin"}
 $root=Join-Path $PSScriptRoot ("build/"+[guid]::NewGuid())
 New-Item -ItemType Directory -Path "$root/res" -Force|Out-Null
 foreach($kind in 'Npc','Shop','Ui'){
  $folder=if($kind -eq 'Ui'){'ui-strings'}else{$kind.ToLowerInvariant()}
  foreach($f in Get-ChildItem "$PSScriptRoot/data/$folder/*.json"){Copy-Item $f.FullName "$root/res/SoloStone.$kind.$($f.Name)"}
+}
+# Localize display fields without changing gameplay data or identifiers.
+$displayText = @{
+ 'The Dalaran Heist'='达拉然大劫案'; 'Dalaran Bank'='达拉然银行'; 'The Violet Hold'='紫罗兰监狱'
+ 'Streets of Dalaran'='达拉然街道'; 'The Underbelly'='下水道'; 'Kirin Tor Citadel'='肯瑞托城堡'
+ 'Tombs of Terror'='古墓惊魂'; 'The Lost City'='失落之城'; 'Scorching Dunes'='灼热沙丘'
+ 'Tomb of the Watcher'='守望者之墓'; 'Halls of Origination'='起源大厅'; 'Sanctum of the Sun'='太阳圣殿'
+ 'The League of Explorers: Revived!'='探险者协会归来！'; 'Nefarian Rises!'='奈法利安的崛起！'
+ 'League of Explorers: Revived!'='探险者协会：再度归来！'
+ 'Follow Elise across Uldum to reunite the League of Explorers and defeat Dark Pharaoh Tekahn.'='跟随伊莉斯穿越奥丹姆，召集探险者协会的伙伴，击败黑暗法老塔卡恒！'
+ 'Uldum Saved!'='奥丹姆得救了！'
+ 'Anduin'='安度因'; 'Morgl'='摩戈尔'; 'Dungeon Run'='地下城冒险'; 'Monster Hunt'='怪物狩猎'
+}
+$sourceAssembly=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes($original))
+foreach($id in $sourceAssembly.GetManifestResourceNames() -match '^SoloStone\.(Runs|Coop)\.') {
+ $reader=[IO.StreamReader]::new($sourceAssembly.GetManifestResourceStream($id))
+ try { $raw=$reader.ReadToEnd() } finally { $reader.Dispose() }
+ $localized=$raw -creplace '("(?:name|chooserTitle|chooserDescription|completeBanner)"\s*:\s*")([^"]+)"', {
+  $label=$_.Groups[2].Value
+  if($displayText.ContainsKey($label)){$_.Groups[1].Value+$displayText[$label]+'"'}else{$_.Value}
+ }
+ [IO.File]::WriteAllText("$root/res/$id",$localized)
 }
 $src=@(foreach($f in Get-ChildItem "$upstream/plugin" -Recurse -Filter *.cs){
  $rel=[IO.Path]::GetRelativePath("$upstream/plugin",$f.FullName)
@@ -33,11 +55,11 @@ trees.Add(CSharpSyntaxTree.ParseText("[assembly:System.Reflection.AssemblyVersio
 var c=CSharpCompilation.Create("SoloStone.Plugin",trees,refs.Select(f=>MetadataReference.CreateFromFile(f)),new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary,optimizationLevel:OptimizationLevel.Release,deterministic:true));
 var asm=System.Reflection.Assembly.Load(File.ReadAllBytes(original));
 var names=asm.GetManifestResourceNames();
-File.WriteAllLines("resources.txt",names);
+File.WriteAllLines(Path.Combine(root,"resources.txt"),names);
 var resources=names.Select(n=>new ResourceDescription(n,()=>File.Exists(Path.Combine(root,"res",n))?File.OpenRead(Path.Combine(root,"res",n)):asm.GetManifestResourceStream(n),true));
 using var stream=File.Create(dest);
 var r=c.Emit(stream,manifestResources:resources);
-File.WriteAllLines("compile.log",r.Diagnostics.Select(x=>x.ToString()));
+File.WriteAllLines(Path.Combine(root,"compile.log"),r.Diagnostics.Select(x=>x.ToString()));
 if(!r.Success)throw new Exception(string.Join("\n",r.Diagnostics.Where(x=>x.Severity==DiagnosticSeverity.Error).Take(5)));
 Console.WriteLine("OK "+stream.Length+" bytes "+names.Length+" resources");}}
 "@
