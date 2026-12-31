@@ -1,0 +1,27 @@
+{
+  "terms": {
+    "Deck": "套牌",
+    "Deck Tracker": "记牌器",
+    "Deck Stats": "套牌统计",
+    "Mulligan": "起手留牌",
+    "Crafting": "制作",
+    "Disenchant": "分解",
+    "Achievement": "成就",
+    "Feats": "事迹",
+    "Collection": "我的收藏",
+    "Cosmetics": "外观",
+    "Loaner Deck": "借用套牌",
+    "Hero Skin": "英雄皮肤",
+    "Deck Recipe": "套牌配方",
+    "Platinum": "白金"
+  },
+  "review": [
+    "零售公平规则",
+    "卡组",
+    "甲板",
+    "灰尘",
+    "成就点数",
+    "铂金",
+    "分解卡片"
+  ]
+}

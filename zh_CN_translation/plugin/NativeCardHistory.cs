@@ -118,7 +118,7 @@ internal static class NativeCardHistory
     }
 
     private static RecordedCard Describe(SabberStoneCore.Model.Card card, bool? hadDeathrattle = null) => card == null ? null : new RecordedCard {
-        Id = card.Id, Name = card.Name, Cost = card.Cost, Legendary = card.Rarity == SabberStoneCore.Enums.Rarity.LEGENDARY,
+        Id = card.Id, Name = ZhCardNames.Get(card.Id, card.Name), Cost = card.Cost, Legendary = card.Rarity == SabberStoneCore.Enums.Rarity.LEGENDARY,
         Races = card.Races.Select(r => r.ToString()).ToList(),
         Deathrattle = hadDeathrattle ?? (card[SabberStoneCore.Enums.GameTag.DEATHRATTLE] == 1) };
 #endif

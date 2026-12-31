@@ -17,7 +17,7 @@ $displayText = @{
  'Tombs of Terror'='古墓惊魂'; 'The Lost City'='失落之城'; 'Scorching Dunes'='灼热沙丘'
  'Tomb of the Watcher'='守望者之墓'; 'Halls of Origination'='起源大厅'; 'Sanctum of the Sun'='太阳圣殿'
  'The League of Explorers: Revived!'='探险者协会归来！'; 'Nefarian Rises!'='奈法利安的崛起！'
- 'League of Explorers: Revived!'='探险者协会：再度归来！'
+ 'League of Explorers: Revived!'='探险者协会归来！'
  'Follow Elise across Uldum to reunite the League of Explorers and defeat Dark Pharaoh Tekahn.'='跟随伊莉斯穿越奥丹姆，召集探险者协会的伙伴，击败黑暗法老塔卡恒！'
  'Uldum Saved!'='奥丹姆得救了！'
  'Anduin'='安度因'; 'Morgl'='摩戈尔'; 'Dungeon Run'='地下城冒险'; 'Monster Hunt'='怪物狩猎'
@@ -32,12 +32,26 @@ foreach($id in $sourceAssembly.GetManifestResourceNames() -match '^SoloStone\.(R
  }
  [IO.File]::WriteAllText("$root/res/$id",$localized)
 }
+$titles = Get-Content "$PSScriptRoot/data/tombs-zh.json" -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+$updated = 0
+foreach ($id in 'SoloStone.Tombs.boss-decks.json','SoloStone.Tombs.loot-bundles.json') {
+ $reader = [IO.StreamReader]::new($sourceAssembly.GetManifestResourceStream($id))
+ try { $rows = $reader.ReadToEnd() | ConvertFrom-Json -AsHashtable } finally { $reader.Dispose() }
+ foreach ($row in $rows) {
+  if (!$titles.ContainsKey($row.id)) { throw "Missing tomb name: $($row.id)" }
+  $row.name=$titles[$row.id]
+  $updated++
+ }
+ [IO.File]::WriteAllText("$root/res/$id",(ConvertTo-Json -InputObject $rows -Depth 60 -Compress))
+}
+if ($updated -ne 166) {throw "Unexpected tomb record count: $updated"}
+Copy-Item "$PSScriptRoot/data/card-names.tsv" "$root/res/SoloStone.ZhNames.tsv"
 $src=@(foreach($f in Get-ChildItem "$upstream/plugin" -Recurse -Filter *.cs){
  $rel=[IO.Path]::GetRelativePath("$upstream/plugin",$f.FullName)
  if($rel -match '^(obj|bin)[\\/]'){continue}
  $overlay="$PSScriptRoot/plugin/$rel"
  if(Test-Path $overlay){$overlay}else{$f.FullName}
-})+"$upstream/installer/SoloStone.Launcher/Core.cs"+"$upstream/installer/SoloStone.Launcher/RuntimeProtection.cs"
+})+"$PSScriptRoot/ZhCardNames.cs"+"$upstream/installer/SoloStone.Launcher/Core.cs"+"$upstream/installer/SoloStone.Launcher/RuntimeProtection.cs"
 Push-Location $root
 try {
 Add-Type -IgnoreWarnings -WarningAction SilentlyContinue -ReferencedAssemblies System.Console,Microsoft.CodeAnalysis,Microsoft.CodeAnalysis.CSharp,System.Linq,System.Collections,System.Collections.Immutable,System.Reflection.Metadata -TypeDefinition @"
@@ -54,7 +68,7 @@ var trees=src.Select(f=>CSharpSyntaxTree.ParseText(File.ReadAllText(f),opts,f)).
 trees.Add(CSharpSyntaxTree.ParseText("[assembly:System.Reflection.AssemblyVersion(\"1.0.0.0\")]",opts));
 var c=CSharpCompilation.Create("SoloStone.Plugin",trees,refs.Select(f=>MetadataReference.CreateFromFile(f)),new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary,optimizationLevel:OptimizationLevel.Release,deterministic:true));
 var asm=System.Reflection.Assembly.Load(File.ReadAllBytes(original));
-var names=asm.GetManifestResourceNames();
+var names=asm.GetManifestResourceNames().Concat(new[]{"SoloStone.ZhNames.tsv"}).ToArray();
 File.WriteAllLines(Path.Combine(root,"resources.txt"),names);
 var resources=names.Select(n=>new ResourceDescription(n,()=>File.Exists(Path.Combine(root,"res",n))?File.OpenRead(Path.Combine(root,"res",n)):asm.GetManifestResourceStream(n),true));
 using var stream=File.Create(dest);

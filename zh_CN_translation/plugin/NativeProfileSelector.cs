@@ -353,7 +353,7 @@ internal static class NativeProfileSelector
         {
             DialogManager.Get()?.ShowUniquePopup(new AlertPopup.PopupInfo {
                 m_id = NativeSaveDeleteText.PopupId, m_headerText = LocalUiText.Get("save.delete.title", NativeSaveDeleteText.Header), m_showAlertIcon = false,
-                m_text = NativeSaveDeleteText.Body(summary.Name, summary.CreatedUtc, summary.Readable, summary.Sandbox, summary.Rank, summary.Gold,
+                m_text = NativeSaveDeleteText.Body(summary.Name, summary.CreatedUtc, summary.Readable, summary.Sandbox, ZhCardNames.Rank(summary.Rank), summary.Gold,
                     summary.Gold >= ProfileCatalog.UnlimitedGold, summary.DeckCount),
                 m_responseDisplay = AlertPopup.ResponseDisplay.CONFIRM_CANCEL, m_confirmText = NativeStrings.Get("GLUE_COLLECTION_DECK_DELETE", NativeSaveDeleteText.ConfirmLabel).ToUpperInvariant(),
                 m_cancelText = NativeStrings.Get("GLOBAL_CANCEL", NativeSaveDeleteText.CancelLabel).ToUpperInvariant(), m_keyboardEscIsCancel = true,

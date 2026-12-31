@@ -1,4 +1,4 @@
-﻿param([switch]$Restore,[string]$Root="$env:LOCALAPPDATA/SoloStone")
+﻿param([switch]$Restore,[switch]$DryRun,[string]$Root="$env:LOCALAPPDATA/SoloStone")
 $ErrorActionPreference='Stop'
 $exe="$Root/app/SoloStone.exe"
 $backup="$Root/backups/zh-CN-0.8.1/launcher.exe"
@@ -95,13 +95,21 @@ $labels=@{
 ' Everything in '=' 将删除文件夹 '
 ' is deleted, including anything you added there. Move your own files out first.'=' 内的全部内容，包括你自行添加的文件。请先移走个人文件。'
 }
+$extra = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'launcher-zh.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$uiTypes = @('ClientUpgrade','LaunchStop','ConfigRepair','Ui','SingleInstance','GuiHost','HearthstoneDiscovery','LauncherForm','LauncherModel','LauncherRunner','FirewallCancelledException','Messages','Texts','WindowsWizardOps','WindowsLauncherOps','WizardForm','WizardModel','WizardRunner','TargetCheck','ProgressWindow','UpdateClient','Saves','Backups')
+$uiText = [Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)
+foreach ($prop in $extra.PSObject.Properties) { $uiText[$prop.Name] = $prop.Value }
 function TranslateModule($module,$map){
  foreach($type in $module.GetTypes()){
   foreach($method in $type.Methods){
    if(!$method.HasBody){continue}
    foreach($i in $method.Body.Instructions){
     if($i.Operand -is [string] -and $i.Operand -eq '".' -and $method.Name -ne 'get_UpgradeStatusText'){continue}
-    if($i.OpCode.Name -eq 'ldstr' -and $map.ContainsKey($i.Operand)){
+    if($i.OpCode.Name -ne 'ldstr'){continue}
+    if ($type.Name -in $uiTypes -and $uiText.ContainsKey($i.Operand) -and
+        ($i.Operand -notin @(' to ','client','unknown') -or $type.Name -in @('Texts','LauncherModel'))) {
+     $i.Operand=$uiText[$i.Operand]
+    } elseif ($map.ContainsKey($i.Operand)) {
      $i.Operand=$map[$i.Operand]
      $seen[$i.Operand]=$true
     }
@@ -109,15 +117,16 @@ function TranslateModule($module,$map){
   }
  }
 }
-$tmp="$exe.$([guid]::NewGuid()).tmp"
+$tmp=if($DryRun){Join-Path ([IO.Path]::GetTempPath()) ("launcher-"+[guid]::NewGuid()+".tmp")}else{"$exe.$([guid]::NewGuid()).tmp"}
 try {
  $seen=@{}
  $module=[Mono.Cecil.ModuleDefinition]::ReadModule($original)
  try {TranslateModule $module $labels; $module.Write($tmp)} finally {$module.Dispose()}
  $labels.Values | Where-Object {!$seen[$_]} | ForEach-Object {Write-Warning $_}
  $hash=FileHash $tmp
- if($hash -ne '97841BA682917DA4AFAB822A1B424469276941B9FC2321D6CC38CB73632EC51F'){throw '汉化结果校验失败。'}
- if((FileHash $exe) -notin @($official,$hash)){throw '启动器版本不匹配。'}
+ if($hash -ne '6CB787157A1E57E6FB2229037C2596E5E38808722785C45145F3C0DED948C8CF'){throw '汉化结果校验失败。'}
+ if((FileHash $exe) -notin @($official,$hash,'97841BA682917DA4AFAB822A1B424469276941B9FC2321D6CC38CB73632EC51F')){throw '启动器版本不匹配。'}
+ if($DryRun){$status=if((FileHash $exe) -eq $official){"官方原版"}elseif((FileHash $exe) -eq $hash){"v0.8.2"}else{"旧版汉化"};Write-Host "启动器 $status · 校验通过";return}
  if($Restore){[IO.File]::Copy($original,$tmp,$true)}
  if((FileHash $tmp) -eq (FileHash $exe)){return}
  if(!$Restore){
@@ -126,5 +135,6 @@ try {
   if((FileHash $backup) -ne $official){throw '备份校验失败。'}
  }
  [IO.File]::Replace($tmp,$exe,"$tmp.bak")
- [IO.File]::Delete("$tmp.bak")
+ try { [IO.File]::Delete("$tmp.bak") } catch { Write-Warning "已保留临时备份 $tmp.bak" }
+ Write-Host "启动器操作已完成。"
 } finally {if(Test-Path $tmp){[IO.File]::Delete($tmp)}}

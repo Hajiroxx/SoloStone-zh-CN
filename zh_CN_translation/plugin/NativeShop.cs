@@ -224,7 +224,7 @@ internal sealed class NativeShopPurchase
     // Owner 2026-10-28: the native Owned badge already marks owned tiles (a click equips them), so only the equipped tile
     // carries a second line; every other tile shows its name alone.
     internal static string TileName(LocalShopProduct product, bool owned, bool equipped) =>
-        product.Description + (equipped ? "\nEquipped" : "");
+        product.Description + (equipped ? "\n已装备" : "");
     // price is the pre-kit quote; kitId (a ready-made deck only) makes the ledger redeem that kit in the same commit.
     internal LocalPurchaseReceipt Commit(LocalProfile profile, long transaction, long product, string currency, int quantity, long price, string kitId = null)
     {

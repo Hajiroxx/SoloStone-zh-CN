@@ -170,11 +170,11 @@ internal static class NativeCrafting
         if (pending?.HasPendingTransactions() == true
             && (!TryReadBatch(pending, out var previous, out _, out var quality) || previous != direction || quality != premium))
         {
-            ShowError("Close the card to save this change, then reopen it for a different crafting action.");
+            ShowError("请关闭卡牌详情保存更改，再打开后进行其他制作操作。");
             return false;
         }
         if (direction != CraftDirection.Craft || premium == TAG_PREMIUM.NORMAL) return true;
-        ShowError("Golden cards can only be made by upgrading Normal copies.");
+        ShowError("金色卡牌只能由普通版卡牌升级获得。");
         return false;
     }
 
@@ -209,7 +209,7 @@ internal static class NativeCrafting
         return false;
     }
 
-    internal const string TokenOneCopy = "A craft token makes one copy. Close the card to save it, then open it again to craft another.";
+    internal const string TokenOneCopy = "每枚制作代币可制作一张卡牌。请先关闭卡牌详情保存，再打开制作下一张。";
     // The client's own localized price word for free (the shop's GLUE_SHOP_FREE); a plain 0 if this client lacks the key.
     internal static string TokenCraftLabel()
     {
@@ -346,7 +346,7 @@ internal static class NativeCrafting
         if (manager == null || !manager.ShownCard(out EntityDef card, out TAG_PREMIUM premium)) return false;
         if (!AllowAction(CraftDirection.Disenchant, premium)) return false;
         if (premium == TAG_PREMIUM.NORMAL || PremiumSaleAvailable(card.GetCardId(), premium)) return true;
-        ShowError("Premium cards earned through progression cannot be disenchanted.");
+        ShowError("通过进度奖励获得的特殊品质卡牌无法分解。");
         return false;
     }
 
@@ -545,11 +545,11 @@ internal static class NativeCrafting
         try
         {
             if (!TryReadBatch(__0, out batch.Direction, out batch.Count, out batch.Premium))
-                throw new InvalidOperationException("Only one quality and direction per crafting batch is supported.");
+                throw new InvalidOperationException("每次只能对同一种品质的卡牌进行制作或分解。");
             bool eligible = batch.Direction == CraftDirection.Upgrade
                 ? LocalCrafting.TryGetUpgradePrice(batch.CardId, out _) && !batch.Ledger.PackRevealPending
                 : Eligible(batch.CardId, batch.Premium);
-            if (!eligible) throw new InvalidOperationException("This card cannot be crafted or disenchanted now.");
+            if (!eligible) throw new InvalidOperationException("当前无法制作或分解这张卡牌。");
             int expected = batch.Premium == TAG_PREMIUM.GOLDEN ? __3 : batch.Premium == TAG_PREMIUM.SIGNATURE ? __4
                 : batch.Premium == TAG_PREMIUM.DIAMOND ? __5 : __2;
             batch.Plan = batch.Direction == CraftDirection.Upgrade

@@ -8,7 +8,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 50,
    "PackType": "STANDARD",
-   "Description": "五张普通卡牌；保证稀有或更高品质。前 10 包内必出传说，之后 40 包内必出传说；10 包内必出史诗。零售公平规则待生成器接入。"
+   "Description": "五张普通卡牌；保证稀有或更高品质。前 10 包内必出传说，之后 40 包内必出传说；10 包内必出史诗。当前版本尚未完整实现正式服的保底机制。"
   },
   {
    "Id": "pack-classic",
@@ -161,7 +161,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 50,
    "PackType": "EMERALD_DREAM",
-   "Description": "五张普通卡牌；保证稀有或更高品质。前 10 包内必出传说，之后 40 包内必出传说；10 包内必出史诗。零售公平规则待生成器接入。"
+   "Description": "五张普通卡牌；保证稀有或更高品质。前 10 包内必出传说，之后 40 包内必出传说；10 包内必出史诗。当前版本尚未完整实现正式服的保底机制。"
   },
   {
    "Id": "pack-the-lost-city",
@@ -170,7 +170,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 50,
    "PackType": "THE_LOST_CITY",
-   "Description": "五张普通卡牌；保证稀有或更高品质。前 10 包内必出传说，之后 40 包内必出传说；10 包内必出史诗。零售公平规则待生成器接入。"
+   "Description": "五张普通卡牌；保证稀有或更高品质。前 10 包内必出传说，之后 40 包内必出传说；10 包内必出史诗。当前版本尚未完整实现正式服的保底机制。"
   },
   {
    "Id": "pack-time-travel",
@@ -179,7 +179,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 50,
    "PackType": "TIME_TRAVEL",
-   "Description": "五张普通卡牌；保证稀有或更高品质。前 10 包内必出传说，之后 40 包内必出传说；10 包内必出史诗。零售公平规则待生成器接入。"
+   "Description": "五张普通卡牌；保证稀有或更高品质。前 10 包内必出传说，之后 40 包内必出传说；10 包内必出史诗。当前版本尚未完整实现正式服的保底机制。"
   },
   {
    "Id": "pack-cataclysm",
@@ -188,7 +188,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 50,
    "PackType": "CATACLYSM",
-   "Description": "五张普通卡牌；保证稀有或更高品质。前 10 包内必出传说，之后 40 包内必出传说；10 包内必出史诗。零售公平规则待生成器接入。"
+   "Description": "五张普通卡牌；保证稀有或更高品质。前 10 包内必出传说，之后 40 包内必出传说；10 包内必出史诗。当前版本尚未完整实现正式服的保底机制。"
   },
   {
    "Id": "pack-escapefrom-violet-hold",
@@ -197,7 +197,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 50,
    "PackType": "ESCAPEFROM_VIOLET_HOLD",
-   "Description": "五张普通卡牌；保证稀有或更高品质。前 10 包内必出传说，之后 40 包内必出传说；10 包内必出史诗。零售公平规则待生成器接入。"
+   "Description": "五张普通卡牌；保证稀有或更高品质。前 10 包内必出传说，之后 40 包内必出传说；10 包内必出史诗。当前版本尚未完整实现正式服的保底机制。"
   },
   {
    "Id": "heroskin-HERO_05a",
@@ -3056,7 +3056,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "egg-death-knight",
-   "Description": "通过反复死亡孵化凯罗斯之卵。用外科医生把小随从变成卡牌，再反复触发死亡随从的亡语。"
+   "Description": "反复触发亡语孵化凯洛斯的蛋，靠随从交换扩大优势。"
   },
   {
    "Id": "deck-egg-death-knight",
@@ -3066,7 +3066,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "egg-death-knight",
-   "Description": "配方及缺少的卡牌：蛋DK"
+   "Description": "套牌配方及缺少的卡牌：蛋DK"
   },
   {
    "Id": "recipe-herald-death-knight",
@@ -3076,7 +3076,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "herald-death-knight",
-   "Description": "在复活邦桑迪的同时为死亡之翼铺路。治疗、残骸和外壳带来的第二条命让对局持续下去。"
+   "Description": "用吐息控场，为灭世者死亡之翼积攒兆示。"
   },
   {
    "Id": "deck-herald-death-knight",
@@ -3086,7 +3086,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "herald-death-knight",
-   "Description": "配方及缺少的卡牌：兆示DK"
+   "Description": "套牌配方及缺少的卡牌：兆示DK"
   },
   {
    "Id": "recipe-void-demon-hunter",
@@ -3096,7 +3096,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "void-demon-hunter",
-   "Description": "用伊里达·寻罪者把牌库送入虚空，再回收资源，把每个虚空之魂养成更大的恶魔。"
+   "Description": "把牌库送入虚空，再靠取回的卡牌养大虚空灵魂。"
   },
   {
    "Id": "deck-void-demon-hunter",
@@ -3106,7 +3106,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "void-demon-hunter",
-   "Description": "配方及缺少的卡牌：虚空瞎"
+   "Description": "套牌配方及缺少的卡牌：虚空瞎"
   },
   {
    "Id": "recipe-deathrattle-herald-demon-hunter",
@@ -3116,7 +3116,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "deathrattle-herald-demon-hunter",
-   "Description": "构建一条不断归来的亡语随从链。魔蝠召回地狱猎犬，而信使卡牌强化艾萨拉和死亡之翼。"
+   "Description": "利用亡语接连返场，边打边为死亡之翼积攒兆示。"
   },
   {
    "Id": "deck-deathrattle-herald-demon-hunter",
@@ -3126,7 +3126,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "deathrattle-herald-demon-hunter",
-   "Description": "配方及缺少的卡牌：亡语兆示瞎"
+   "Description": "套牌配方及缺少的卡牌：亡语兆示瞎"
   },
   {
    "Id": "recipe-attack-druid",
@@ -3136,7 +3136,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "attack-druid",
-   "Description": "用你的英雄攻击来养大「虫群侵扰」，再把大型召唤与德鲁伊跳费和龙结合。"
+   "Description": "不断提高英雄攻击力，挥杖进攻的同时补充手牌。"
   },
   {
    "Id": "deck-attack-druid",
@@ -3146,7 +3146,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "attack-druid",
-   "Description": "配方及缺少的卡牌：口德"
+   "Description": "套牌配方及缺少的卡牌：口德"
   },
   {
    "Id": "recipe-merithra-druid",
@@ -3156,7 +3156,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "merithra-druid",
-   "Description": "跳费到梦境之梅莉瑟拉，撑过 25 点法力的消耗，然后倾泻被减费的巨龙。"
+   "Description": "跳费抢先拍下巨龙，再用减费的龙牌连续施压。"
   },
   {
    "Id": "deck-merithra-druid",
@@ -3166,7 +3166,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "merithra-druid",
-   "Description": "配方及缺少的卡牌：跳费龙德"
+   "Description": "套牌配方及缺少的卡牌：跳费龙德"
   },
   {
    "Id": "recipe-tripwire-hunter",
@@ -3176,7 +3176,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "tripwire-hunter",
-   "Description": "用低费随从和风行者姐妹抢血。绊索在你抽牌时不断追加直伤和新的野兽。"
+   "Description": "用绊索牵制对手，集齐姐妹后请出游侠将军。"
   },
   {
    "Id": "deck-tripwire-hunter",
@@ -3186,7 +3186,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "tripwire-hunter",
-   "Description": "配方及缺少的卡牌：绊索猎"
+   "Description": "套牌配方及缺少的卡牌：绊索猎"
   },
   {
    "Id": "recipe-dragon-hunter",
@@ -3196,7 +3196,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "dragon-hunter",
-   "Description": "打出龙牌，把手牌的「石爪突击者」和「乌鳞斥候」变成更大的龙。斥候既是威胁也是一波爆发。"
+   "Description": "用龙牌强化斥候，越过嘲讽或直取敌方英雄。"
   },
   {
    "Id": "deck-dragon-hunter",
@@ -3206,7 +3206,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "dragon-hunter",
-   "Description": "配方及缺少的卡牌：龙猎"
+   "Description": "套牌配方及缺少的卡牌：龙猎"
   },
   {
    "Id": "recipe-burn-mage",
@@ -3216,7 +3216,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "burn-mage",
-   "Description": "囤低费法术、堆法伤，再把「违禁魔杖」与「时空之门的故事」结合，打出一波爆发。"
+   "Description": "强化手中的直伤法术，用一连串飞弹收尾。"
   },
   {
    "Id": "deck-burn-mage",
@@ -3226,7 +3226,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "burn-mage",
-   "Description": "配方及缺少的卡牌：直伤法"
+   "Description": "套牌配方及缺少的卡牌：直伤法"
   },
   {
    "Id": "recipe-manastorm-mage",
@@ -3236,7 +3236,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "manastorm-mage",
-   "Description": "「狱中法力风暴」让每个法术都召唤一个随从。先活下来，再把解牌和衍生的法术变成新场面。"
+   "Description": "让法力风暴把每次施法都变成一次铺场。"
   },
   {
    "Id": "deck-manastorm-mage",
@@ -3246,7 +3246,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "manastorm-mage",
-   "Description": "配方及缺少的卡牌：法力风暴法"
+   "Description": "套牌配方及缺少的卡牌：法力风暴法"
   },
   {
    "Id": "recipe-pure-paladin",
@@ -3256,7 +3256,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "pure-paladin",
-   "Description": "层层叠加圣盾和光环。碧翠丝用选定的新兵填满牌库，格尔宾则把多个光环带进场。"
+   "Description": "招募白银之手新兵，再让格尔宾一次施放多道光环。"
   },
   {
    "Id": "deck-pure-paladin",
@@ -3266,7 +3266,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "pure-paladin",
-   "Description": "配方及缺少的卡牌：纯骑"
+   "Description": "套牌配方及缺少的卡牌：纯骑"
   },
   {
    "Id": "recipe-infinity-paladin",
@@ -3276,7 +3276,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "infinity-paladin",
-   "Description": "把「无限之手」巨额的武器攻击复制到血帆海盗上。「审判」能把海盗的身材铺满整个蓄势待攻的场面。"
+   "Description": "复制无穷之手的攻击力，把场上随从变成斩杀手段。"
   },
   {
    "Id": "deck-infinity-paladin",
@@ -3286,7 +3286,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "infinity-paladin",
-   "Description": "配方及缺少的卡牌：无限骑"
+   "Description": "套牌配方及缺少的卡牌：无限骑"
   },
   {
    "Id": "recipe-equilibrium-quest-priest",
@@ -3296,7 +3296,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "equilibrium-quest-priest",
-   "Description": "用神圣与暗影法术完成「抵达均衡」。给合体奖励加上复生，再反复触发它的伤害亡语。"
+   "Description": "完成任务后复制奖励随从，用复生稳住场面。"
   },
   {
    "Id": "deck-equilibrium-quest-priest",
@@ -3306,7 +3306,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "equilibrium-quest-priest",
-   "Description": "配方及缺少的卡牌：任务牧"
+   "Description": "套牌配方及缺少的卡牌：任务牧"
   },
   {
    "Id": "recipe-medivh-imbue-priest",
@@ -3316,7 +3316,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "medivh-imbue-priest",
-   "Description": "用灌注升级你的英雄技能，靠治疗存活，再把「神圣的麦迪文」「艾提耶什法杖」和「圣所卡拉赞」串联起来。"
+   "Description": "边控场边灌注，靠麦迪文和埃提耶什连续打出高费牌。"
   },
   {
    "Id": "deck-medivh-imbue-priest",
@@ -3326,7 +3326,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "medivh-imbue-priest",
-   "Description": "配方及缺少的卡牌：灌注控制牧"
+   "Description": "套牌配方及缺少的卡牌：灌注控制牧"
   },
   {
    "Id": "recipe-aya-coin-rogue",
@@ -3336,7 +3336,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "aya-coin-rogue",
-   "Description": "「莲花帮头目阿雅」提供伪造的幸运币。用低费法术铺垫大回合，附带额外资源和一次突然的生命削减。"
+   "Description": "低费法术积攒资源，送出莱恩国王再让迦罗娜动手。"
   },
   {
    "Id": "deck-aya-coin-rogue",
@@ -3346,7 +3346,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "aya-coin-rogue",
-   "Description": "配方及缺少的卡牌：艾雅贼"
+   "Description": "套牌配方及缺少的卡牌：艾雅贼"
   },
   {
    "Id": "recipe-sneaky-herald-rogue",
@@ -3356,7 +3356,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "sneaky-herald-rogue",
-   "Description": "把压力藏在潜行之后，铺开信使的收益，再用迦罗娜或死亡之翼终结比赛。"
+   "Description": "借潜行保护随从，配合龙牌减费和迦罗娜压低血线。"
   },
   {
    "Id": "deck-sneaky-herald-rogue",
@@ -3366,7 +3366,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "sneaky-herald-rogue",
-   "Description": "配方及缺少的卡牌：潜行兆示贼"
+   "Description": "套牌配方及缺少的卡牌：潜行兆示贼"
   },
   {
    "Id": "recipe-mug-shaman",
@@ -3376,7 +3376,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "mug-shaman",
-   "Description": "施放法术来转化你的核心牌。「大头泽」提供以法术为核心的英雄技能，小帕则补充元素弹药。"
+   "Description": "连续施法，把手里的法术变成随从反攻。"
   },
   {
    "Id": "deck-mug-shaman",
@@ -3386,7 +3386,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "mug-shaman",
-   "Description": "配方及缺少的卡牌：法术萨"
+   "Description": "套牌配方及缺少的卡牌：法术萨"
   },
   {
    "Id": "recipe-zee-herald-shaman",
@@ -3396,7 +3396,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "zee-herald-shaman",
-   "Description": "把泽的双倍战吼与信使卡牌结合，再释放强化过的死亡之翼。"
+   "Description": "安排好出场顺序，让第五个随从触发两次战吼。"
   },
   {
    "Id": "deck-zee-herald-shaman",
@@ -3406,7 +3406,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "zee-herald-shaman",
-   "Description": "配方及缺少的卡牌：随从萨"
+   "Description": "套牌配方及缺少的卡牌：随从萨"
   },
   {
    "Id": "recipe-herald-warlock",
@@ -3416,7 +3416,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "herald-warlock",
-   "Description": "做大手牌并强化死亡之翼。戈弗雷保住超抽的牌，而「湮灭」把储备的恶魔拉进战场。"
+   "Description": "不断兆示，清场后用恶魔大军接管战场。"
   },
   {
    "Id": "deck-herald-warlock",
@@ -3426,7 +3426,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "herald-warlock",
-   "Description": "配方及缺少的卡牌：兆示术"
+   "Description": "套牌配方及缺少的卡牌：兆示术"
   },
   {
    "Id": "recipe-egg-warlock",
@@ -3436,7 +3436,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "egg-warlock",
-   "Description": "打碎凯罗斯之卵，直到孵出 20/20 的嘲讽。用荆棘大德鲁伊复制有用的亡语，再用安布拉反复触发。"
+   "Description": "主动触发蛋的亡语，再复制随从反复孵化。"
   },
   {
    "Id": "deck-egg-warlock",
@@ -3446,7 +3446,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "egg-warlock",
-   "Description": "配方及缺少的卡牌：蛋术"
+   "Description": "套牌配方及缺少的卡牌：蛋术"
   },
   {
    "Id": "recipe-dragon-warrior",
@@ -3456,7 +3456,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "dragon-warrior",
-   "Description": "用龙和炮手按曲线铺场。「火炬」清掉挡路者，而「扭曲之牙」把微小的自伤变成一个巨大的威胁。"
+   "Description": "手握龙牌赚取减费，解开嘲讽后让突牙发力。"
   },
   {
    "Id": "deck-dragon-warrior",
@@ -3466,7 +3466,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "dragon-warrior",
-   "Description": "配方及缺少的卡牌：龙战"
+   "Description": "套牌配方及缺少的卡牌：龙战"
   },
   {
    "Id": "recipe-cannon-pirate-warrior",
@@ -3476,7 +3476,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "cannon-pirate-warrior",
-   "Description": "养成炮手，用海盗支援强化炮击，再让「手炮」再次开火。"
+   "Description": "铺好炮手，挥动手持火炮让全队齐射。"
   },
   {
    "Id": "deck-cannon-pirate-warrior",
@@ -3486,7 +3486,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "cannon-pirate-warrior",
-   "Description": "配方及缺少的卡牌：炮手战"
+   "Description": "套牌配方及缺少的卡牌：炮手战"
   },
   {
    "Id": "recipe-casino-mage",
@@ -3496,7 +3496,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "casino-mage",
-   "Description": "从「时光循环者托奇」「狂乱锻造师」和「诡计即兴者」手中源源不断抽法术，再让「狱中法力风暴」把每个法术变成随从。"
+   "Description": "用托奇补充法术，让法力风暴将法术转化为场面。"
   },
   {
    "Id": "deck-casino-mage",
@@ -3506,7 +3506,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "casino-mage",
-   "Description": "配方及缺少的卡牌：托奇法"
+   "Description": "套牌配方及缺少的卡牌：托奇法"
   },
   {
    "Id": "recipe-discover-quest-mage",
@@ -3516,7 +3516,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "discover-quest-mage",
-   "Description": "发现 8 张牌来完成「禁忌序列」，再让「起源之石」打出你所有没选的选项。"
+   "Description": "完成八次发现，此后连没选的牌也能自动打出。"
   },
   {
    "Id": "deck-discover-quest-mage",
@@ -3526,7 +3526,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "discover-quest-mage",
-   "Description": "配方及缺少的卡牌：发现任务法"
+   "Description": "套牌配方及缺少的卡牌：发现任务法"
   },
   {
    "Id": "recipe-rafaam-warlock",
@@ -3536,7 +3536,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "rafaam-warlock",
-   "Description": "一套带十张拉法姆的 40 卡牌库。靠清场和嘲讽存活，打出九个过去的拉法姆，最后由「盗时者拉法姆」摧毁敌方英雄。"
+   "Description": "集齐拉法姆，等计数就绪后直接消灭敌方英雄。"
   },
   {
    "Id": "deck-rafaam-warlock",
@@ -3546,7 +3546,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "rafaam-warlock",
-   "Description": "配方及缺少的卡牌：拉法姆术"
+   "Description": "套牌配方及缺少的卡牌：拉法姆术"
   },
   {
    "Id": "recipe-unholy-death-knight",
@@ -3556,7 +3556,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "unholy-death-knight",
-   "Description": "用亡灵铺场，通过随从交换积攒残骸，再用「墓穴之力」强化随从，完成斩杀。"
+   "Description": "用随从交换积攒残骸，铺开后靠墓地之力斩杀。"
   },
   {
    "Id": "deck-unholy-death-knight",
@@ -3566,7 +3566,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "unholy-death-knight",
-   "Description": "配方及缺少的卡牌：邪DK"
+   "Description": "套牌配方及缺少的卡牌：邪DK"
   },
   {
    "Id": "recipe-stegodon-herenn-death-knight",
@@ -3576,7 +3576,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "stegodon-herenn-death-knight",
-   "Description": "让「骨寒剑龙」的亡语反复造成伤害。高阶教徒赫伦开启链条，末日使者安布拉追加更多触发。"
+   "Description": "反复触发剑龙亡语，每次打出6点伤害。"
   },
   {
    "Id": "deck-stegodon-herenn-death-knight",
@@ -3586,7 +3586,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "stegodon-herenn-death-knight",
-   "Description": "配方及缺少的卡牌：剑龙DK"
+   "Description": "套牌配方及缺少的卡牌：剑龙DK"
   },
   {
    "Id": "recipe-blood-control-death-knight",
@@ -3596,7 +3596,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "blood-control-death-knight",
-   "Description": "交换、治疗、清场，直到你的龙接管比赛。高费回合把防守开局转化为反复的后期压制。"
+   "Description": "靠回血和清场拖住对手，后期接连拍下巨龙。"
   },
   {
    "Id": "deck-blood-control-death-knight",
@@ -3606,7 +3606,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "blood-control-death-knight",
-   "Description": "配方及缺少的卡牌：血DK"
+   "Description": "套牌配方及缺少的卡牌：血DK"
   },
   {
    "Id": "recipe-raza-demon-hunter",
@@ -3616,7 +3616,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "raza-demon-hunter",
-   "Description": "把抽牌变成恶魔和反复的英雄技能射击。法力返还让链条持续运转，同时你逐扇穿过传送门。"
+   "Description": "让永存蟑螂配合欺诈者，交替抽牌和使用英雄技能。"
   },
   {
    "Id": "deck-raza-demon-hunter",
@@ -3626,7 +3626,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "raza-demon-hunter",
-   "Description": "配方及缺少的卡牌：拉兹瞎"
+   "Description": "套牌配方及缺少的卡牌：拉兹瞎"
   },
   {
    "Id": "recipe-spell-demon-hunter",
@@ -3636,7 +3636,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "spell-demon-hunter",
-   "Description": "一套无随从的卡组，把法术化为压制和被减费的恶魔。完成传送门，迎来强化过的布洛克斯终结。"
+   "Description": "以法术撑过前期，再把生成的随从变成低费威胁。"
   },
   {
    "Id": "deck-spell-demon-hunter",
@@ -3646,7 +3646,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "spell-demon-hunter",
-   "Description": "配方及缺少的卡牌：法术瞎"
+   "Description": "套牌配方及缺少的卡牌：法术瞎"
   },
   {
    "Id": "recipe-perennial-aggro-demon-hunter",
@@ -3656,7 +3656,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "perennial-aggro-demon-hunter",
-   "Description": "用休眠随从和龙来减费大型威胁。持续进攻，在一轮繁忙交换后重新铺场。"
+   "Description": "用低费龙牌抢场，借沉睡的林精给巨蛇减费。"
   },
   {
    "Id": "deck-perennial-aggro-demon-hunter",
@@ -3666,7 +3666,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "perennial-aggro-demon-hunter",
-   "Description": "配方及缺少的卡牌：快攻龙瞎"
+   "Description": "套牌配方及缺少的卡牌：快攻龙瞎"
   },
   {
    "Id": "recipe-chef-druid",
@@ -3676,7 +3676,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "chef-druid",
-   "Description": "活过五回合，再用厨师内斯雷克跳到十费。抽到由「艾萨拉的凯旋」洗入的超大随从。"
+   "Description": "撑过主厨的五回合倒计时，抢先获得10点法力值。"
   },
   {
    "Id": "deck-chef-druid",
@@ -3686,7 +3686,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "chef-druid",
-   "Description": "配方及缺少的卡牌：主厨德"
+   "Description": "套牌配方及缺少的卡牌：主厨德"
   },
   {
    "Id": "recipe-azshara-druid",
@@ -3696,7 +3696,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "azshara-druid",
-   "Description": "跳费到「荆棘雏龙」，再用辛-艾萨里复制它。把对小随从的攻击转化为对敌方英雄的伤害。"
+   "Description": "跳费强化辛艾萨莉，再复制棘嗣幼龙扩大场面。"
   },
   {
    "Id": "deck-azshara-druid",
@@ -3706,7 +3706,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "azshara-druid",
-   "Description": "配方及缺少的卡牌：艾萨拉德"
+   "Description": "套牌配方及缺少的卡牌：艾萨拉德"
   },
   {
    "Id": "recipe-imbue-druid",
@@ -3716,7 +3716,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "imbue-druid",
-   "Description": "施放自然法术来养大英雄技能的树人。不断重建场面，再把幸存的随从变成大型打手。"
+   "Description": "用自然法术强化随从，靠灌注后的英雄技能持续铺场。"
   },
   {
    "Id": "deck-imbue-druid",
@@ -3726,7 +3726,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "imbue-druid",
-   "Description": "配方及缺少的卡牌：灌注德"
+   "Description": "套牌配方及缺少的卡牌：灌注德"
   },
   {
    "Id": "recipe-companion-hunter",
@@ -3736,7 +3736,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "companion-hunter",
-   "Description": "把你未来的「动物伙伴」升级成更大的野兽。塔莉娅·踏地者把后续召唤变成反复的铺场。"
+   "Description": "召唤并强化野兽伙伴，最后用兽群呼唤压场。"
   },
   {
    "Id": "deck-companion-hunter",
@@ -3746,7 +3746,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "companion-hunter",
-   "Description": "配方及缺少的卡牌：伙伴猎"
+   "Description": "套牌配方及缺少的卡牌：伙伴猎"
   },
   {
    "Id": "recipe-food-chain-quest-hunter",
@@ -3756,7 +3756,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "food-chain-quest-hunter",
-   "Description": "打出四种不同攻击力的野兽来完成「食物链」。用其奖励铺出一片被减费的后续场面。"
+   "Description": "用小野兽完成任务，靠减费连续铺场。"
   },
   {
    "Id": "deck-food-chain-quest-hunter",
@@ -3766,7 +3766,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "food-chain-quest-hunter",
-   "Description": "配方及缺少的卡牌：食物链任务猎"
+   "Description": "套牌配方及缺少的卡牌：食物链任务猎"
   },
   {
    "Id": "recipe-magmaw-dinomancy-hunter",
@@ -3776,7 +3776,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "magmaw-dinomancy-hunter",
-   "Description": "抽到并减费玛格玛，再强化它的众多附肢。「至高恐龙术」把源源不断的野兽变成大型打手。"
+   "Description": "给熔喉减费，再用失时往生和野兽强化配合进攻。"
   },
   {
    "Id": "deck-magmaw-dinomancy-hunter",
@@ -3786,7 +3786,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "magmaw-dinomancy-hunter",
-   "Description": "配方及缺少的卡牌：熔喉猎"
+   "Description": "套牌配方及缺少的卡牌：熔喉猎"
   },
   {
    "Id": "recipe-magma-hound-hunter",
@@ -3796,7 +3796,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "magma-hound-hunter",
-   "Description": "把英雄技能的增益集中在岩浆猎犬上，再复制它。一次安全的突袭攻击把它的巨额攻击力撒向敌方目标。"
+   "Description": "让云端翔龙复制猎犬，靠存活的猎犬不断进攻。"
   },
   {
    "Id": "deck-magma-hound-hunter",
@@ -3806,7 +3806,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "magma-hound-hunter",
-   "Description": "配方及缺少的卡牌：灌注猎"
+   "Description": "套牌配方及缺少的卡牌：灌注猎"
   },
   {
    "Id": "recipe-deios-mother-hunter",
@@ -3816,7 +3816,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "deios-mother-hunter",
-   "Description": "减费并复制乌鳞斥候，迎来直伤回合。「陨坑的妮芮」和「时光领主迪欧斯」把收益成倍放大。"
+   "Description": "减费并复制变形后的乌鳞斥候，集中一回合爆发。"
   },
   {
    "Id": "deck-deios-mother-hunter",
@@ -3826,7 +3826,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "deios-mother-hunter",
-   "Description": "配方及缺少的卡牌：斥候OTK猎"
+   "Description": "套牌配方及缺少的卡牌：斥候OTK猎"
   },
   {
    "Id": "recipe-leyline-mage",
@@ -3836,7 +3836,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "leyline-mage",
-   "Description": "花几个回合升级并减费你的地脉。把这种铺垫转化为反复的召唤、廉价的抽牌或溢出的伤害。"
+   "Description": "冻结拖延，用魔网枢纽抽取减费牌再铺场。"
   },
   {
    "Id": "deck-leyline-mage",
@@ -3846,7 +3846,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "leyline-mage",
-   "Description": "配方及缺少的卡牌：灵脉法"
+   "Description": "套牌配方及缺少的卡牌：灵脉法"
   },
   {
    "Id": "recipe-imbue-mage",
@@ -3856,7 +3856,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "imbue-mage",
-   "Description": "灌注英雄技能以获得更多小精灵和分裂伤害。交换你的小型随从，直到艾希娜打出收尾的爆发。"
+   "Description": "以冻结拖住对手，等友方随从阵亡够数再打出艾森娜。"
   },
   {
    "Id": "deck-imbue-mage",
@@ -3866,7 +3866,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "imbue-mage",
-   "Description": "配方及缺少的卡牌：灌注法"
+   "Description": "套牌配方及缺少的卡牌：灌注法"
   },
   {
    "Id": "recipe-maiev-aggro-paladin",
@@ -3876,7 +3876,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "maiev-aggro-paladin",
-   "Description": "用低费随从铺满场面，再让典狱官玛维把它们养大。圣盾帮你的打手撑到终结那一刻。"
+   "Description": "用玛维强化低费随从，等全军能攻击时一波带走。"
   },
   {
    "Id": "deck-maiev-aggro-paladin",
@@ -3886,7 +3886,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "maiev-aggro-paladin",
-   "Description": "配方及缺少的卡牌：玛维快攻骑"
+   "Description": "套牌配方及缺少的卡牌：玛维快攻骑"
   },
   {
    "Id": "recipe-mill-paladin",
@@ -3896,7 +3896,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "mill-paladin",
-   "Description": "在治疗和清场的同时用奖品商人强加额外抽牌。清空敌方牌库，再让反复抽牌造成疲劳伤害。"
+   "Description": "用嘲讽和治疗拖延，让双方大量抽牌，靠疲劳取胜。"
   },
   {
    "Id": "deck-mill-paladin",
@@ -3906,7 +3906,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "mill-paladin",
-   "Description": "配方及缺少的卡牌：爆牌骑"
+   "Description": "套牌配方及缺少的卡牌：爆牌骑"
   },
   {
    "Id": "recipe-captured-archmage-paladin",
@@ -3916,7 +3916,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "captured-archmage-paladin",
-   "Description": "招募「被俘大法师」的复制体，直到它们的亡语苏醒。用末日使者安布拉重复伤害，终结比赛。"
+   "Description": "反复召唤被绑的大法师，满足条件后重触发亡语。"
   },
   {
    "Id": "deck-captured-archmage-paladin",
@@ -3926,7 +3926,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "captured-archmage-paladin",
-   "Description": "配方及缺少的卡牌：亡语骑"
+   "Description": "套牌配方及缺少的卡牌：亡语骑"
   },
   {
    "Id": "recipe-quest-murloc-paladin",
@@ -3936,7 +3936,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "quest-murloc-paladin",
-   "Description": "召唤鱼人集群，反复触发「潜入格尔拉卡深渊」。永久增益让每一波都比上一波更大。"
+   "Description": "边铺鱼人边做任务，用群体强化完成斩杀。"
   },
   {
    "Id": "deck-quest-murloc-paladin",
@@ -3946,7 +3946,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "quest-murloc-paladin",
-   "Description": "配方及缺少的卡牌：任务鱼人骑"
+   "Description": "套牌配方及缺少的卡牌：任务鱼人骑"
   },
   {
    "Id": "recipe-dude-paladin",
@@ -3956,7 +3956,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "dude-paladin",
-   "Description": "永久强化你的白银之手新兵，再召唤更多。「救赎者阿拉托」把成型的场面翻倍成终结威胁。"
+   "Description": "源源不断补充新兵，再让阿拉托尔翻倍属性。"
   },
   {
    "Id": "deck-dude-paladin",
@@ -3966,7 +3966,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "dude-paladin",
-   "Description": "配方及缺少的卡牌：报告骑"
+   "Description": "套牌配方及缺少的卡牌：报告骑"
   },
   {
    "Id": "recipe-imbue-paladin",
@@ -3976,7 +3976,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "imbue-paladin",
-   "Description": "灌注英雄技能并洗入龙之传送门。有选择的抽牌把传送门变成不断回归的更大场面。"
+   "Description": "灌注英雄技能，洗入巨龙传送门再主动抽取。"
   },
   {
    "Id": "deck-imbue-paladin",
@@ -3986,7 +3986,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "imbue-paladin",
-   "Description": "配方及缺少的卡牌：灌注骑"
+   "Description": "套牌配方及缺少的卡牌：灌注骑"
   },
   {
    "Id": "recipe-azalina-thief-priest",
@@ -3996,7 +3996,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "azalina-thief-priest",
-   "Description": "以四十点生命开局，还带着敌方牌库的复制。配合解牌使用他们的工具，再用「神圣的麦迪文」铺出后期场面。"
+   "Description": "留好偷牌配合，边用对手的资源边灌注。"
   },
   {
    "Id": "deck-azalina-thief-priest",
@@ -4006,7 +4006,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "azalina-thief-priest",
-   "Description": "配方及缺少的卡牌：剽窃牧"
+   "Description": "套牌配方及缺少的卡牌：剽窃牧"
   },
   {
    "Id": "recipe-khelos-egg-priest",
@@ -4016,7 +4016,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "khelos-egg-priest",
-   "Description": "敲开凯罗斯之卵并复制其各阶段，孵出大型嘲讽。复生和反复的亡语让孵化在解牌之后仍能继续。"
+   "Description": "复制有复生的蛋，让安布拉一次触发多段亡语。"
   },
   {
    "Id": "deck-khelos-egg-priest",
@@ -4026,7 +4026,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "khelos-egg-priest",
-   "Description": "配方及缺少的卡牌：蛋牧"
+   "Description": "套牌配方及缺少的卡牌：蛋牧"
   },
   {
    "Id": "recipe-prepare-soothsayer-priest",
@@ -4036,7 +4036,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "prepare-soothsayer-priest",
-   "Description": "尽早准备占卜师，然后复制并重建嘲讽之墙。反复的亡语带来治疗和新的六费随从。"
+   "Description": "给预言师附加吸血并复制，靠亡语不断续航。"
   },
   {
    "Id": "deck-prepare-soothsayer-priest",
@@ -4046,7 +4046,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "prepare-soothsayer-priest",
-   "Description": "配方及缺少的卡牌：预言师牧"
+   "Description": "套牌配方及缺少的卡牌：预言师牧"
   },
   {
    "Id": "recipe-ruby-sanctum-priest",
@@ -4056,7 +4056,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "ruby-sanctum-priest",
-   "Description": "强化你的治疗，再用红玉圣所把治疗转化为伤害。「欢迎回家！」重新打开地点，再来一波爆发。"
+   "Description": "用红玉圣殿把治疗变成伤害，再次开启圣殿收尾。"
   },
   {
    "Id": "deck-ruby-sanctum-priest",
@@ -4066,7 +4066,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "ruby-sanctum-priest",
-   "Description": "配方及缺少的卡牌：红玉圣殿牧"
+   "Description": "套牌配方及缺少的卡牌：红玉圣殿牧"
   },
   {
    "Id": "recipe-wilted-shadow-otk-priest",
@@ -4076,7 +4076,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "wilted-shadow-otk-priest",
-   "Description": "强化手牌的「凋零暗影」，把它的生命转化为攻击。给敌方英雄治疗反而迫使其反复承受攻击。"
+   "Description": "堆高枯萎之影的生命值，转为攻击力后触发强制攻击。"
   },
   {
    "Id": "deck-wilted-shadow-otk-priest",
@@ -4086,7 +4086,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "wilted-shadow-otk-priest",
-   "Description": "配方及缺少的卡牌：枯萎暗影OTK牧"
+   "Description": "套牌配方及缺少的卡牌：枯萎暗影OTK牧"
   },
   {
    "Id": "recipe-alexstrasza-otk-priest",
@@ -4096,7 +4096,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "alexstrasza-otk-priest",
-   "Description": "减费一个翻倍的「生命守护者阿莱克丝塔萨」回合。奶满生命，把成对战吼化为终结伤害。"
+   "Description": "为红龙组合减费，借双倍战吼和治疗逆转血量。"
   },
   {
    "Id": "deck-alexstrasza-otk-priest",
@@ -4106,7 +4106,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "alexstrasza-otk-priest",
-   "Description": "配方及缺少的卡牌：红龙OTK牧"
+   "Description": "套牌配方及缺少的卡牌：红龙OTK牧"
   },
   {
    "Id": "recipe-two-bit-rogue",
@@ -4116,7 +4116,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "two-bit-rogue",
-   "Description": "为卡牌支付恰好两点法力来养大「莲花惹事精」的伤害。被减费的八费随从给卡组带来第二重收益。"
+   "Description": "精算每次花费，用正好两点法力值强化捣蛋鬼。"
   },
   {
    "Id": "deck-two-bit-rogue",
@@ -4126,7 +4126,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "two-bit-rogue",
-   "Description": "配方及缺少的卡牌：二费贼"
+   "Description": "套牌配方及缺少的卡牌：二费贼"
   },
   {
    "Id": "recipe-stealth-burn-rogue",
@@ -4136,7 +4136,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "stealth-burn-rogue",
-   "Description": "用潜行保护低费打手，再强化它们的攻击。法伤和时空匕首在第一波之后提供收割。"
+   "Description": "靠潜行抢血，配合法强和直伤法术收尾。"
   },
   {
    "Id": "deck-stealth-burn-rogue",
@@ -4146,7 +4146,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "stealth-burn-rogue",
-   "Description": "配方及缺少的卡牌：潜行直伤贼"
+   "Description": "套牌配方及缺少的卡牌：潜行直伤贼"
   },
   {
    "Id": "recipe-ysera-fatigue-rogue",
@@ -4156,7 +4156,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "ysera-fatigue-rogue",
-   "Description": "让友方的「伪装特工」复制体死去，再重复它们的强制抽牌。空掉的敌方牌库把最后的链条化为疲劳。"
+   "Description": "冻结保命，反复触发抽牌效果让对手先进入疲劳。"
   },
   {
    "Id": "deck-ysera-fatigue-rogue",
@@ -4166,7 +4166,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "ysera-fatigue-rogue",
-   "Description": "配方及缺少的卡牌：伊瑟拉疲劳贼"
+   "Description": "套牌配方及缺少的卡牌：伊瑟拉疲劳贼"
   },
   {
    "Id": "recipe-lie-in-wait-quest-rogue",
@@ -4176,7 +4176,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "lie-in-wait-quest-rogue",
-   "Description": "洗入卡牌来完成「静候其变」，再建立反复的忍者压制。潜行攻击帮助抽牌并减费你的下一波。"
+   "Description": "用回手控制场面，任务完成后让忍者接力进攻。"
   },
   {
    "Id": "deck-lie-in-wait-quest-rogue",
@@ -4186,7 +4186,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "lie-in-wait-quest-rogue",
-   "Description": "配方及缺少的卡牌：任务贼"
+   "Description": "套牌配方及缺少的卡牌：任务贼"
   },
   {
    "Id": "recipe-slice-and-dice-otk-rogue",
@@ -4196,7 +4196,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "slice-and-dice-otk-rogue",
-   "Description": "减费一手爆发法术，再用「斩切」重放这个回合。法伤让每一把反复的飞刀更加致命。"
+   "Description": "为飞刃组合减费，叠加法强后再重放法术。"
   },
   {
    "Id": "deck-slice-and-dice-otk-rogue",
@@ -4206,7 +4206,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "slice-and-dice-otk-rogue",
-   "Description": "配方及缺少的卡牌：飞刃OTK贼"
+   "Description": "套牌配方及缺少的卡牌：飞刃OTK贼"
   },
   {
    "Id": "recipe-imbue-rogue",
@@ -4216,7 +4216,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "imbue-rogue",
-   "Description": "灌注以获得源源不断、来自其他职业的减费随从。重放有用的战吼，不断重建，直到攻击能收尾。"
+   "Description": "积攒灌注，借强化的英雄技能持续制造威胁。"
   },
   {
    "Id": "deck-imbue-rogue",
@@ -4226,7 +4226,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "imbue-rogue",
-   "Description": "配方及缺少的卡牌：灌注贼"
+   "Description": "套牌配方及缺少的卡牌：灌注贼"
   },
   {
    "Id": "recipe-elise-rogue",
@@ -4236,7 +4236,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "elise-rogue",
-   "Description": "用领航员伊莉斯打造自定义地点，并再次打出她以获得更多。灵活的资源与大型后期威胁耗尽对方的解牌。"
+   "Description": "按对局选择地标效果，回收伊莉丝后再造一座。"
   },
   {
    "Id": "deck-elise-rogue",
@@ -4246,7 +4246,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "elise-rogue",
-   "Description": "配方及缺少的卡牌：伊莉丝贼"
+   "Description": "套牌配方及缺少的卡牌：伊莉丝贼"
   },
   {
    "Id": "recipe-dark-gift-rogue",
@@ -4256,7 +4256,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "dark-gift-rogue",
-   "Description": "在手中保留一张具有黑暗之赐的随从牌来强化「余烬之刃」。武器挥砍和高效的连击回合让你的场面持续输出。"
+   "Description": "把黑暗之赐随从留在手里，装备燃薪之剑打出高伤害。"
   },
   {
    "Id": "deck-dark-gift-rogue",
@@ -4266,7 +4266,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "dark-gift-rogue",
-   "Description": "配方及缺少的卡牌：黑暗之赐贼"
+   "Description": "套牌配方及缺少的卡牌：黑暗之赐贼"
   },
   {
    "Id": "recipe-herald-shaman",
@@ -4276,7 +4276,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "herald-shaman",
-   "Description": "在嘲讽背后交换的同时积累信使升级。不断成长的风怒武器，或强化过的「世界破坏者死亡之翼」，终结比赛。"
+   "Description": "一边兆示一边控场，用奥卓克希昂为死亡之翼减费。"
   },
   {
    "Id": "deck-herald-shaman",
@@ -4286,7 +4286,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "herald-shaman",
-   "Description": "配方及缺少的卡牌：兆示萨"
+   "Description": "套牌配方及缺少的卡牌：兆示萨"
   },
   {
    "Id": "recipe-masochist-shaman",
@@ -4296,7 +4296,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "masochist-shaman",
-   "Description": "把自然伤害转化为「涌动亡魂」的增益。利用场面优势打出反复的武器攻击和信使威胁。"
+   "Description": "利用自伤配合引雷针返场，再补充自然法术。"
   },
   {
    "Id": "deck-masochist-shaman",
@@ -4306,7 +4306,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "masochist-shaman",
-   "Description": "配方及缺少的卡牌：自残萨"
+   "Description": "套牌配方及缺少的卡牌：自残萨"
   },
   {
    "Id": "recipe-quest-shaman",
@@ -4316,7 +4316,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "quest-shaman",
-   "Description": "打出六种不同的随从类型来完成「山岭之灵」。用奖励和可能的冲锋攻击把场面化为伤害。"
+   "Description": "边交换随从边做任务，让获得冲锋的跑路狂猪收尾。"
   },
   {
    "Id": "deck-quest-shaman",
@@ -4326,7 +4326,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "quest-shaman",
-   "Description": "配方及缺少的卡牌：任务萨"
+   "Description": "套牌配方及缺少的卡牌：任务萨"
   },
   {
    "Id": "recipe-elemental-aggro-shaman",
@@ -4336,7 +4336,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "elemental-aggro-shaman",
-   "Description": "用低费元素养大「哀嚎蒸汽」，再烧穿挡路者。强化的火焰法术和反复的亡语提供终结。"
+   "Description": "用元素抢占场面，清掉嘲讽后靠强化法术斩杀。"
   },
   {
    "Id": "deck-elemental-aggro-shaman",
@@ -4346,7 +4346,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "elemental-aggro-shaman",
-   "Description": "配方及缺少的卡牌：元素快攻萨"
+   "Description": "套牌配方及缺少的卡牌：元素快攻萨"
   },
   {
    "Id": "recipe-agamaggan-warlock",
@@ -4356,7 +4356,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "agamaggan-warlock",
-   "Description": "把阿伽玛甘分裂成更便宜的复制体，再把卡牌冲锋到敌方生命上。谨慎的手牌减费让爆发持续。"
+   "Description": "复制并减费阿迦玛甘，转用敌方英雄的生命值出牌。"
   },
   {
    "Id": "deck-agamaggan-warlock",
@@ -4366,7 +4366,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "agamaggan-warlock",
-   "Description": "配方及缺少的卡牌：猪术"
+   "Description": "套牌配方及缺少的卡牌：猪术"
   },
   {
    "Id": "recipe-drake-warlock",
@@ -4376,7 +4376,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "drake-warlock",
-   "Description": "用蝙蝠面具把「土灵幼龙」复制到你的整个场面。减费和时光领主迪欧斯把回合结束变成一波伤害。"
+   "Description": "配合戴欧斯和面具，多次触发回合结束时的伤害。"
   },
   {
    "Id": "deck-drake-warlock",
@@ -4386,7 +4386,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "drake-warlock",
-   "Description": "配方及缺少的卡牌：土龙OTK术"
+   "Description": "套牌配方及缺少的卡牌：土龙OTK术"
   },
   {
    "Id": "recipe-dragon-shreds-warlock",
@@ -4396,7 +4396,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "dragon-shreds-warlock",
-   "Description": "埋下「时光碎片」，再把它们花在大型的吸血和突袭龙上。高效的场面和增益让你的进攻源源不断。"
+   "Description": "先洗入时光碎片，再用龙牌消耗碎片抢回场面。"
   },
   {
    "Id": "deck-dragon-shreds-warlock",
@@ -4406,7 +4406,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "dragon-shreds-warlock",
-   "Description": "配方及缺少的卡牌：碎片龙术"
+   "Description": "套牌配方及缺少的卡牌：碎片龙术"
   },
   {
    "Id": "recipe-khelos-egg-warrior",
@@ -4416,7 +4416,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "khelos-egg-warrior",
-   "Description": "在叠甲和抽牌的同时敲开凯罗斯之卵。末日使者安布拉的额外复制反复孵化出更多巨型嘲讽。"
+   "Description": "让蛋的不同阶段依次阵亡，靠安布拉重放亡语。"
   },
   {
    "Id": "deck-khelos-egg-warrior",
@@ -4426,7 +4426,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "khelos-egg-warrior",
-   "Description": "配方及缺少的卡牌：蛋战"
+   "Description": "套牌配方及缺少的卡牌：蛋战"
   },
   {
    "Id": "recipe-logosh-warrior",
@@ -4436,7 +4436,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "logosh-warrior",
-   "Description": "收集「鲜血斗士」，通过交换滚起一条更大的召唤链。每个亡语都从你手中直接拉出下一个威胁。"
+   "Description": "攒好斗士再出手，让亡语接连召唤并强化下一位斗士。"
   },
   {
    "Id": "deck-logosh-warrior",
@@ -4446,7 +4446,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "logosh-warrior",
-   "Description": "配方及缺少的卡牌：洛戈什战"
+   "Description": "套牌配方及缺少的卡牌：洛戈什战"
   },
   {
    "Id": "recipe-spell-damage-burn-warrior",
@@ -4456,7 +4456,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "spell-damage-burn-warrior",
-   "Description": "伤害「时光扭曲先知」来强化你的直伤法术。快速过牌，再把护甲和解牌化为爆发收尾。"
+   "Description": "让时光扭曲先知受伤，再用法强打出爆发。"
   },
   {
    "Id": "deck-spell-damage-burn-warrior",
@@ -4466,7 +4466,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "spell-damage-burn-warrior",
-   "Description": "配方及缺少的卡牌：法强战"
+   "Description": "套牌配方及缺少的卡牌：法强战"
   },
   {
    "Id": "recipe-gladiator-recruit-warrior",
@@ -4476,7 +4476,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "gladiator-recruit-warrior",
-   "Description": "用「角斗搏击」招募大型随从。复制并复活「巨兽德拉科雷克斯」清空敌方场面，持续进攻。"
+   "Description": "叠甲等招募，借对手场上的老虎触发突袭清场。"
   },
   {
    "Id": "deck-gladiator-recruit-warrior",
@@ -4486,7 +4486,7 @@
    "MinQuantity": 1,
    "MaxQuantity": 1,
    "RecipeId": "gladiator-recruit-warrior",
-   "Description": "配方及缺少的卡牌：招募战"
+   "Description": "套牌配方及缺少的卡牌：招募战"
   },
   {
    "Id": "recipe-classic-control-warrior",
@@ -4497,7 +4497,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-control-warrior",
    "Format": "Classic",
-   "Description": "以铸甲师和盾牌格挡叠甲，用盾牌猛击和斩杀解场，最后由吼爹、红龙和大螺丝收尾。"
+   "Description": "叠甲解场，用后期大随从结束对局。"
   },
   {
    "Id": "deck-classic-control-warrior",
@@ -4508,7 +4508,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-control-warrior",
    "Format": "Classic",
-   "Description": "配方及缺少的卡牌：防战"
+   "Description": "套牌配方及缺少的卡牌：防战"
   },
   {
    "Id": "recipe-classic-midrange-shaman",
@@ -4519,7 +4519,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-midrange-shaman",
    "Format": "Classic",
-   "Description": "靠低费解牌和野性狼魂控场，铺开图腾后用嗜血打出爆发。"
+   "Description": "图腾配合野性狼魂站场，等嗜血打出爆发。"
   },
   {
    "Id": "deck-classic-midrange-shaman",
@@ -4530,7 +4530,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-midrange-shaman",
    "Format": "Classic",
-   "Description": "配方及缺少的卡牌：中速萨"
+   "Description": "套牌配方及缺少的卡牌：中速萨"
   },
   {
    "Id": "recipe-classic-miracle-rogue",
@@ -4541,7 +4541,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-miracle-rogue",
    "Format": "Classic",
-   "Description": "配合加基森拍卖师连打低费法术过牌，集齐爆发后完成斩杀。"
+   "Description": "让加基森拍卖师带动低费法术，过穿牌库寻找斩杀。"
   },
   {
    "Id": "deck-classic-miracle-rogue",
@@ -4552,7 +4552,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-miracle-rogue",
    "Format": "Classic",
-   "Description": "配方及缺少的卡牌：奇迹贼"
+   "Description": "套牌配方及缺少的卡牌：奇迹贼"
   },
   {
    "Id": "recipe-classic-control-paladin",
@@ -4563,7 +4563,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-control-paladin",
    "Format": "Classic",
-   "Description": "用狂野炎术师配合生而平等清场，依靠治疗拖到后期。"
+   "Description": "靠治疗续航，用生而平等配合群体伤害清场。"
   },
   {
    "Id": "deck-classic-control-paladin",
@@ -4574,7 +4574,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-control-paladin",
    "Format": "Classic",
-   "Description": "配方及缺少的卡牌：奶骑"
+   "Description": "套牌配方及缺少的卡牌：奶骑"
   },
   {
    "Id": "recipe-classic-midrange-hunter",
@@ -4585,7 +4585,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-midrange-hunter",
    "Format": "Classic",
-   "Description": "用饥饿的秃鹫配合关门放狗补牌，靠野兽和英雄技能持续施压。"
+   "Description": "让秃鹫配合放狗补牌，靠野兽和英雄技能抢血。"
   },
   {
    "Id": "deck-classic-midrange-hunter",
@@ -4596,7 +4596,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-midrange-hunter",
    "Format": "Classic",
-   "Description": "配方及缺少的卡牌：中速猎"
+   "Description": "套牌配方及缺少的卡牌：中速猎"
   },
   {
    "Id": "recipe-classic-combo-druid",
@@ -4607,7 +4607,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-combo-druid",
    "Format": "Classic",
-   "Description": "利用激活和野性成长跳费站场，自然之力配合野蛮咆哮斩杀。"
+   "Description": "提前跳费站场，靠自然之力和野蛮咆哮斩杀。"
   },
   {
    "Id": "deck-classic-combo-druid",
@@ -4618,7 +4618,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-combo-druid",
    "Format": "Classic",
-   "Description": "配方及缺少的卡牌：咆哮德"
+   "Description": "套牌配方及缺少的卡牌：咆哮德"
   },
   {
    "Id": "recipe-classic-zoo-warlock",
@@ -4629,7 +4629,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-zoo-warlock",
    "Format": "Classic",
-   "Description": "铺出高效的低费随从，利用增益进行优势交换，稳住场面后抢血。"
+   "Description": "铺满低费随从，利用增益做优势交换。"
   },
   {
    "Id": "deck-classic-zoo-warlock",
@@ -4640,7 +4640,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-zoo-warlock",
    "Format": "Classic",
-   "Description": "配方及缺少的卡牌：动物园术"
+   "Description": "套牌配方及缺少的卡牌：动物园术"
   },
   {
    "Id": "recipe-classic-freeze-mage",
@@ -4651,7 +4651,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-freeze-mage",
    "Format": "Classic",
-   "Description": "用冰霜新星和末日预言者拖延攻势，红龙压低血量后用直伤收尾。"
+   "Description": "冻结拖延，压低对手生命值后用直伤法术收尾。"
   },
   {
    "Id": "deck-classic-freeze-mage",
@@ -4662,7 +4662,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-freeze-mage",
    "Format": "Classic",
-   "Description": "配方及缺少的卡牌：冰法"
+   "Description": "套牌配方及缺少的卡牌：冰法"
   },
   {
    "Id": "recipe-classic-control-priest",
@@ -4673,7 +4673,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-control-priest",
    "Format": "Classic",
-   "Description": "治疗之环既能奶满受伤的剑圣，也能配合奥金尼灵魂祭司清场。"
+   "Description": "治疗之环既能救活受伤随从，也能配合奥金尼清场。"
   },
   {
    "Id": "deck-classic-control-priest",
@@ -4684,7 +4684,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-control-priest",
    "Format": "Classic",
-   "Description": "配方及缺少的卡牌：环牧"
+   "Description": "套牌配方及缺少的卡牌：环牧"
   },
   {
    "Id": "recipe-classic-handlock",
@@ -4695,7 +4695,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-handlock",
    "Format": "Classic",
-   "Description": "生命分流积攒手牌，尽早拍下暮光幼龙和山岭巨人，低血量时架起熔核巨人。"
+   "Description": "靠生命分流攒手牌，低费拍下巨人再架起嘲讽。"
   },
   {
    "Id": "deck-classic-handlock",
@@ -4706,7 +4706,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-handlock",
    "Format": "Classic",
-   "Description": "配方及缺少的卡牌：手牌术"
+   "Description": "套牌配方及缺少的卡牌：手牌术"
   },
   {
    "Id": "recipe-classic-ramp-druid",
@@ -4717,7 +4717,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-ramp-druid",
    "Format": "Classic",
-   "Description": "提前获得法力水晶，连续打出大型嘲讽随从封住对手的攻势。"
+   "Description": "抢先获得法力水晶，连续打出大型嘲讽随从。"
   },
   {
    "Id": "deck-classic-ramp-druid",
@@ -4728,7 +4728,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-ramp-druid",
    "Format": "Classic",
-   "Description": "配方及缺少的卡牌：跳费德"
+   "Description": "套牌配方及缺少的卡牌：跳费德"
   },
   {
    "Id": "recipe-classic-trap-hunter",
@@ -4739,7 +4739,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-trap-hunter",
    "Format": "Classic",
-   "Description": "麻风侏儒抢血，陷阱为鹰角弓补充耐久，持续攻击敌方英雄。"
+   "Description": "用陷阱打断对手节奏，再靠武器和野兽抢血。"
   },
   {
    "Id": "deck-classic-trap-hunter",
@@ -4750,7 +4750,7 @@
    "MaxQuantity": 1,
    "RecipeId": "classic-trap-hunter",
    "Format": "Classic",
-   "Description": "配方及缺少的卡牌：陷阱猎"
+   "Description": "套牌配方及缺少的卡牌：陷阱猎"
   },
   {
    "Id": "theme-random",
@@ -5402,7 +5402,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-secret-mage",
    "Format": "Wild",
-   "Description": "疯狂的科学家免费挂奥秘，打乱对手节奏，再用直伤终结比赛。"
+   "Description": "用奥秘压低水晶侍女费用，借艾露尼斯续上手牌。"
   },
   {
    "Id": "deck-wild-secret-mage",
@@ -5413,7 +5413,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-secret-mage",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：奥秘法"
+   "Description": "套牌配方及缺少的卡牌：奥秘法"
   },
   {
    "Id": "recipe-wild-mech-mage",
@@ -5424,7 +5424,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-mech-mage",
    "Format": "Wild",
-   "Description": "齿轮大师与低费机械抢占场面，利用机械联动扩大优势。"
+   "Description": "机械联动快速铺场，用奇利亚斯和砰砰博士稳住优势。"
   },
   {
    "Id": "deck-wild-mech-mage",
@@ -5435,7 +5435,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-mech-mage",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：机械法"
+   "Description": "套牌配方及缺少的卡牌：机械法"
   },
   {
    "Id": "recipe-wild-secret-paladin",
@@ -5446,7 +5446,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-secret-paladin",
    "Format": "Wild",
-   "Description": "正义保护者和作战动员铺场，借助奥秘保护随从并持续施压。"
+   "Description": "铺场后请出神秘挑战者，一次挂上多种奥秘。"
   },
   {
    "Id": "deck-wild-secret-paladin",
@@ -5457,7 +5457,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-secret-paladin",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：奥秘骑"
+   "Description": "套牌配方及缺少的卡牌：奥秘骑"
   },
   {
    "Id": "recipe-wild-cube-warlock",
@@ -5468,7 +5468,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-cube-warlock",
    "Format": "Wild",
-   "Description": "用空灵召唤者提前拉出大恶魔，再用食肉魔块复制关键威胁。"
+   "Description": "拉出大恶魔交给食肉魔块复制，再用古尔丹复活。"
   },
   {
    "Id": "deck-wild-cube-warlock",
@@ -5479,7 +5479,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-cube-warlock",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：魔块术"
+   "Description": "套牌配方及缺少的卡牌：魔块术"
   },
   {
    "Id": "recipe-wild-jade-druid",
@@ -5490,7 +5490,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-jade-druid",
    "Format": "Wild",
-   "Description": "跳费后用传播瘟疫稳住场面，配合布莱恩不断养大青玉魔像。"
+   "Description": "不断壮大青玉魔像，洗回护符打赢疲劳战。"
   },
   {
    "Id": "deck-wild-jade-druid",
@@ -5501,7 +5501,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-jade-druid",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：青玉德"
+   "Description": "套牌配方及缺少的卡牌：青玉德"
   },
   {
    "Id": "recipe-wild-pirate-warrior",
@@ -5512,7 +5512,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-pirate-warrior",
    "Format": "Wild",
-   "Description": "恩佐斯的副官配合海盗和舰载火炮抢血，依靠武器完成斩杀。"
+   "Description": "海盗配合武器抢血，让血帆教徒提高武器威力。"
   },
   {
    "Id": "deck-wild-pirate-warrior",
@@ -5523,7 +5523,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-pirate-warrior",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：海盗战"
+   "Description": "套牌配方及缺少的卡牌：海盗战"
   },
   {
    "Id": "recipe-wild-overload-shaman",
@@ -5534,7 +5534,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-overload-shaman",
    "Format": "Wild",
-   "Description": "图腾魔像等过载牌强化坑道穴居人，配合直伤快速压低血量。"
+   "Description": "用过载法术抢节奏，再以熔岩震击解锁法力水晶。"
   },
   {
    "Id": "deck-wild-overload-shaman",
@@ -5545,7 +5545,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-overload-shaman",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：过载萨"
+   "Description": "套牌配方及缺少的卡牌：过载萨"
   },
   {
    "Id": "recipe-wild-kingsbane-rogue",
@@ -5556,7 +5556,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-kingsbane-rogue",
    "Format": "Wild",
-   "Description": "洞穴探宝者找到弑君，叠加武器增益并反复抽回弑君。"
+   "Description": "持续强化弑君，后期用瓦莉拉复制关键牌。"
   },
   {
    "Id": "deck-wild-kingsbane-rogue",
@@ -5567,7 +5567,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-kingsbane-rogue",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：弑君贼"
+   "Description": "套牌配方及缺少的卡牌：弑君贼"
   },
   {
    "Id": "recipe-wild-reno-priest",
@@ -5578,7 +5578,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-reno-priest",
    "Format": "Wild",
-   "Description": "雷诺和单卡解牌稳住血线，暗影收割者安度因负责后期输出。"
+   "Description": "用雷诺和杰弗里斯解围，再靠暗影收割者安度因收尾。"
   },
   {
    "Id": "deck-wild-reno-priest",
@@ -5589,7 +5589,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-reno-priest",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：宇宙牧"
+   "Description": "套牌配方及缺少的卡牌：宇宙牧"
   },
   {
    "Id": "recipe-wild-deathstalker-hunter",
@@ -5600,7 +5600,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-deathstalker-hunter",
    "Format": "Wild",
-   "Description": "疯狂的科学家拉出奥秘，后期靠死亡猎手雷克萨合成僵尸兽。"
+   "Description": "靠奥秘延长鹰角弓耐久，后期合成僵尸兽。"
   },
   {
    "Id": "deck-wild-deathstalker-hunter",
@@ -5611,7 +5611,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-deathstalker-hunter",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：死猎"
+   "Description": "套牌配方及缺少的卡牌：死猎"
   },
   {
    "Id": "recipe-wild-odd-demon-hunter",
@@ -5622,7 +5622,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-odd-demon-hunter",
    "Format": "Wild",
-   "Description": "巴库将英雄技能强化为消耗1点法力值获得2点攻击力，配合低费随从抢血。"
+   "Description": "用强化的英雄技能抢血，卡住对手清场回合。"
   },
   {
    "Id": "deck-wild-odd-demon-hunter",
@@ -5633,7 +5633,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-odd-demon-hunter",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：奇数瞎"
+   "Description": "套牌配方及缺少的卡牌：奇数瞎"
   },
   {
    "Id": "recipe-wild-outcast-demon-hunter",
@@ -5644,7 +5644,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-outcast-demon-hunter",
    "Format": "Wild",
-   "Description": "利用古尔丹之颅和流放牌连续过牌，以库尔特鲁斯发动攻势。"
+   "Description": "从手牌边缘打出流放效果，再越过嘲讽直击英雄。"
   },
   {
    "Id": "deck-wild-outcast-demon-hunter",
@@ -5655,7 +5655,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-outcast-demon-hunter",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：流放瞎"
+   "Description": "套牌配方及缺少的卡牌：流放瞎"
   },
   {
    "Id": "recipe-wild-deathrattle-demon-hunter",
@@ -5666,7 +5666,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-deathrattle-demon-hunter",
    "Format": "Wild",
-   "Description": "剃刀野猪和剃刀沼泽兽王接力召唤亡语随从，持续占场。"
+   "Description": "让亡语随从接力登场，最后用恩佐斯再铺一波。"
   },
   {
    "Id": "deck-wild-deathrattle-demon-hunter",
@@ -5677,7 +5677,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-deathrattle-demon-hunter",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：亡语瞎"
+   "Description": "套牌配方及缺少的卡牌：亡语瞎"
   },
   {
    "Id": "recipe-wild-even-unholy-dk",
@@ -5688,7 +5688,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-even-unholy-dk",
    "Format": "Wild",
-   "Description": "吉恩将英雄技能降至1费，持续获得残骸并铺开亡灵大军。"
+   "Description": "低费英雄技能配合亡灵铺场，等墓地之力斩杀。"
   },
   {
    "Id": "deck-wild-even-unholy-dk",
@@ -5699,7 +5699,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-even-unholy-dk",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：偶数邪DK"
+   "Description": "套牌配方及缺少的卡牌：偶数邪DK"
   },
   {
    "Id": "recipe-wild-frost-burn-dk",
@@ -5710,7 +5710,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-frost-burn-dk",
    "Format": "Wild",
-   "Description": "凛风冲击配合冰霜法术冻结敌方场面，用直伤结束对局。"
+   "Description": "用寒冬号角补充法力，连续施放冰霜巨龙之怒。"
   },
   {
    "Id": "deck-wild-frost-burn-dk",
@@ -5721,7 +5721,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-frost-burn-dk",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：冰DK"
+   "Description": "套牌配方及缺少的卡牌：冰DK"
   },
   {
    "Id": "recipe-wild-xl-blood-dk",
@@ -5732,7 +5732,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-xl-blood-dk",
    "Format": "Wild",
-   "Description": "雷纳索尔王子提供40点初始生命值，依靠吸血与解场耗尽对手资源。"
+   "Description": "拆散对手的关键组合，靠莫格莱尼持续消耗。"
   },
   {
    "Id": "deck-wild-xl-blood-dk",
@@ -5743,7 +5743,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-xl-blood-dk",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：40血DK"
+   "Description": "套牌配方及缺少的卡牌：40血DK"
   },
   {
    "Id": "recipe-wild-odd-paladin",
@@ -5754,7 +5754,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-odd-paladin",
    "Format": "Wild",
-   "Description": "巴库强化英雄技能，每次召唤两名白银之手新兵，铺场后集体强化。"
+   "Description": "不断召唤白银之手新兵，保住场面再集体强化。"
   },
   {
    "Id": "deck-wild-odd-paladin",
@@ -5765,7 +5765,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-odd-paladin",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：奇数骑"
+   "Description": "套牌配方及缺少的卡牌：奇数骑"
   },
   {
    "Id": "recipe-wild-xl-reno-cariel-paladin",
@@ -5776,7 +5776,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-xl-reno-cariel-paladin",
    "Format": "Wild",
-   "Description": "雷纳索尔王子与雷诺提升生存能力，光铸凯瑞尔减伤并强化手牌。"
+   "Description": "用凯瑞尔减伤，以雷诺重置场面打后期。"
   },
   {
    "Id": "deck-wild-xl-reno-cariel-paladin",
@@ -5787,7 +5787,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-xl-reno-cariel-paladin",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：40宇宙骑"
+   "Description": "套牌配方及缺少的卡牌：40宇宙骑"
   },
   {
    "Id": "recipe-wild-even-shaman",
@@ -5798,7 +5798,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-even-shaman",
    "Format": "Wild",
-   "Description": "1费英雄技能不断召唤图腾，降低大型随从的费用并强化全场。"
+   "Description": "低费召唤图腾，衰变过墙后用连环爆裂收尾。"
   },
   {
    "Id": "deck-wild-even-shaman",
@@ -5809,7 +5809,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-even-shaman",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：偶数萨"
+   "Description": "套牌配方及缺少的卡牌：偶数萨"
   },
   {
    "Id": "recipe-wild-xl-reno-shudderwock",
@@ -5820,7 +5820,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-xl-reno-shudderwock",
    "Format": "Wild",
-   "Description": "雷诺稳住血量，沙德沃克重放关键战吼，掌控后期。"
+   "Description": "用战吼破坏对手手牌，再让沙德沃克重放战吼。"
   },
   {
    "Id": "deck-wild-xl-reno-shudderwock",
@@ -5831,7 +5831,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-xl-reno-shudderwock",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：40宇宙战吼萨"
+   "Description": "套牌配方及缺少的卡牌：40宇宙战吼萨"
   },
   {
    "Id": "recipe-wild-xl-guff-ramp-druid",
@@ -5842,7 +5842,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-xl-guff-ramp-druid",
    "Format": "Wild",
-   "Description": "雷纳索尔王子提供40点生命值，野性之心古夫将法力上限提升到20点。"
+   "Description": "叠甲跳费，攒到20点法力值后连续打出大随从。"
   },
   {
    "Id": "deck-wild-xl-guff-ramp-druid",
@@ -5853,7 +5853,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-xl-guff-ramp-druid",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：40跳费德"
+   "Description": "套牌配方及缺少的卡牌：40跳费德"
   },
   {
    "Id": "recipe-wild-cthun-druid",
@@ -5864,7 +5864,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-cthun-druid",
    "Format": "Wild",
-   "Description": "用古夫跳费，同时强化克苏恩，登场时打出大量伤害。"
+   "Description": "养大克苏恩，再让铜须触发双倍战吼。"
   },
   {
    "Id": "deck-wild-cthun-druid",
@@ -5875,7 +5875,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-cthun-druid",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：克苏恩德"
+   "Description": "套牌配方及缺少的卡牌：克苏恩德"
   },
   {
    "Id": "recipe-wild-shadow-aggro-priest",
@@ -5886,7 +5886,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-shadow-aggro-priest",
    "Format": "Wild",
-   "Description": "黑暗主教本尼迪塔斯让你以暗影形态开局，低费随从配合英雄技能抢血。"
+   "Description": "回收低费随从持续施压，辅以暗影直伤收尾。"
   },
   {
    "Id": "deck-wild-shadow-aggro-priest",
@@ -5897,7 +5897,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-shadow-aggro-priest",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：暗牧"
+   "Description": "套牌配方及缺少的卡牌：暗牧"
   },
   {
    "Id": "recipe-wild-big-priest",
@@ -5908,7 +5908,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-big-priest",
    "Format": "Wild",
-   "Description": "用暗影精华提前召唤大型随从，再反复复活它们。"
+   "Description": "用暗影精华提前召唤大随从，配合瓦格斯再施放一次。"
   },
   {
    "Id": "deck-wild-big-priest",
@@ -5919,7 +5919,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-big-priest",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：大哥牧"
+   "Description": "套牌配方及缺少的卡牌：大哥牧"
   },
   {
    "Id": "recipe-wild-odd-boom-warrior",
@@ -5930,7 +5930,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-odd-boom-warrior",
    "Format": "Wild",
-   "Description": "巴库强化英雄技能，每次叠加4点护甲，后期用砰砰博士接管场面。"
+   "Description": "用强化英雄技能叠甲，解光对手的场面再反击。"
   },
   {
    "Id": "deck-wild-odd-boom-warrior",
@@ -5941,7 +5941,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-odd-boom-warrior",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：奇数战"
+   "Description": "套牌配方及缺少的卡牌：奇数战"
   },
   {
    "Id": "recipe-wild-xl-reno-warrior",
@@ -5952,7 +5952,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-xl-reno-warrior",
    "Format": "Wild",
-   "Description": "雷纳索尔王子与雷诺提供续航，洛卡拉配合解场牌反击。"
+   "Description": "用护甲和雷诺化解攻势，靠英雄牌补充后期资源。"
   },
   {
    "Id": "deck-wild-xl-reno-warrior",
@@ -5963,7 +5963,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-xl-reno-warrior",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：40宇宙防战"
+   "Description": "套牌配方及缺少的卡牌：40宇宙防战"
   },
   {
    "Id": "recipe-wild-odd-rogue",
@@ -5974,7 +5974,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-odd-rogue",
    "Format": "Wild",
-   "Description": "巴库将匕首升级为2/2，利用武器保护随从并抢占节奏。"
+   "Description": "用匕首掌握前期节奏，保护随从持续输出。"
   },
   {
    "Id": "deck-wild-odd-rogue",
@@ -5985,7 +5985,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-odd-rogue",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：奇数贼"
+   "Description": "套牌配方及缺少的卡牌：奇数贼"
   },
   {
    "Id": "recipe-wild-scabbs-lackey-rogue",
@@ -5996,7 +5996,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-scabbs-lackey-rogue",
    "Format": "Wild",
-   "Description": "暗影步回收怪盗恶霸和阿斯塔洛，反复触发战吼赚取资源。"
+   "Description": "用跟班抢节奏，回收关键战吼反复施压。"
   },
   {
    "Id": "deck-wild-scabbs-lackey-rogue",
@@ -6007,7 +6007,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-scabbs-lackey-rogue",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：跟班贼"
+   "Description": "套牌配方及缺少的卡牌：跟班贼"
   },
   {
    "Id": "recipe-wild-xl-reno-mage",
@@ -6018,7 +6018,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-xl-reno-mage",
    "Format": "Wild",
-   "Description": "雷诺稳场，魔导师晨拥重放法术，后期靠英雄技能持续输出。"
+   "Description": "提前铺好三系法术，强化魔导师晨拥的战吼。"
   },
   {
    "Id": "deck-wild-xl-reno-mage",
@@ -6029,7 +6029,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-xl-reno-mage",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：40宇宙法"
+   "Description": "套牌配方及缺少的卡牌：40宇宙法"
   },
   {
    "Id": "recipe-wild-magnetic-mech-hunter",
@@ -6040,7 +6040,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-magnetic-mech-hunter",
    "Format": "Wild",
-   "Description": "机械跃迁者降低费用，利用磁力把场上的机械变成巨大威胁。"
+   "Description": "制造并引爆地精炸弹，靠机械配合夺回场面。"
   },
   {
    "Id": "deck-wild-magnetic-mech-hunter",
@@ -6051,7 +6051,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-magnetic-mech-hunter",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：机械猎"
+   "Description": "套牌配方及缺少的卡牌：机械猎"
   },
   {
    "Id": "recipe-wild-xl-reno-tamsin-warlock",
@@ -6062,7 +6062,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-xl-reno-tamsin-warlock",
    "Format": "Wild",
-   "Description": "40点初始生命值搭配雷诺和塔姆辛，靠清场和过牌赢下消耗战。"
+   "Description": "拉出虚空领主挡住攻势，再让古尔丹复活恶魔。"
   },
   {
    "Id": "deck-wild-xl-reno-tamsin-warlock",
@@ -6073,7 +6073,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-xl-reno-tamsin-warlock",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：40宇宙术"
+   "Description": "套牌配方及缺少的卡牌：40宇宙术"
   },
   {
    "Id": "recipe-wild-waygate-cyclone-mage",
@@ -6084,7 +6084,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-waygate-cyclone-mage",
    "Format": "Wild",
-   "Description": "咒术洪流减费，法力飓风补充法术，完成打开时空之门后获得额外回合。"
+   "Description": "完成打开时空之门，利用额外回合打出法术爆发。"
   },
   {
    "Id": "deck-wild-waygate-cyclone-mage",
@@ -6095,7 +6095,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-waygate-cyclone-mage",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：开门法"
+   "Description": "套牌配方及缺少的卡牌：开门法"
   },
   {
    "Id": "recipe-wild-zuljin-spell-hunter",
@@ -6106,7 +6106,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-zuljin-spell-hunter",
    "Format": "Wild",
-   "Description": "不带随从，利用奥秘升级翡翠法术石，再由祖尔金重放法术。"
+   "Description": "用奥秘强化法术翡翠，召唤狼群后再以祖尔金重放法术。"
   },
   {
    "Id": "deck-wild-zuljin-spell-hunter",
@@ -6117,7 +6117,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-zuljin-spell-hunter",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：法术猎"
+   "Description": "套牌配方及缺少的卡牌：法术猎"
   },
   {
    "Id": "recipe-wild-mill-rogue",
@@ -6128,7 +6128,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-mill-rogue",
    "Format": "Wild",
-   "Description": "反复回收寒光智者让对手过量抽牌，摧毁手牌并加速疲劳。"
+   "Description": "反复回收寒光智者，让对手抽空牌库。"
   },
   {
    "Id": "deck-wild-mill-rogue",
@@ -6139,7 +6139,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-mill-rogue",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：爆牌贼"
+   "Description": "套牌配方及缺少的卡牌：爆牌贼"
   },
   {
    "Id": "recipe-wild-mech-paladin",
@@ -6150,7 +6150,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-mech-paladin",
    "Format": "Wild",
-   "Description": "用水晶学抽取低费机械，磁力强化场面，恩佐斯复活亡语随从。"
+   "Description": "靠磁力养大机械蛋，再用恩佐斯重建场面。"
   },
   {
    "Id": "deck-wild-mech-paladin",
@@ -6161,7 +6161,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-mech-paladin",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：机械骑"
+   "Description": "套牌配方及缺少的卡牌：机械骑"
   },
   {
    "Id": "recipe-wild-rafaam-darkglare-warlock",
@@ -6172,7 +6172,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-rafaam-darkglare-warlock",
    "Format": "Wild",
-   "Description": "魔法飞毯配合1费随从铺场，黑眼回复法力，拉法姆将剩余资源变为传说随从。"
+   "Description": "用自伤触发黑眼恢复法力，连续铺出低费随从。"
   },
   {
    "Id": "deck-wild-rafaam-darkglare-warlock",
@@ -6183,7 +6183,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-rafaam-darkglare-warlock",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：黑眼术"
+   "Description": "套牌配方及缺少的卡牌：黑眼术"
   },
   {
    "Id": "recipe-wild-cagehead-deathrattle-dk",
@@ -6194,7 +6194,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-cagehead-deathrattle-dk",
    "Format": "Wild",
-   "Description": "用构造区触发蛛魔之卵等亡语，再借笼头召唤强力冲锋随从。"
+   "Description": "复制凯吉的亡语，召唤多只具有冲锋的野猪。"
   },
   {
    "Id": "deck-wild-cagehead-deathrattle-dk",
@@ -6205,7 +6205,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-cagehead-deathrattle-dk",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：凯吉DK"
+   "Description": "套牌配方及缺少的卡牌：凯吉DK"
   },
   {
    "Id": "recipe-wild-outland-tempo-dh",
@@ -6216,7 +6216,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-outland-tempo-dh",
    "Format": "Wild",
-   "Description": "战斗邪犬和棕红之翼抢场。用古尔丹之颅减费，配合流放者奥图里斯连续打出手牌清场，再用凯恩·日怒越过嘲讽斩杀。"
+   "Description": "古尔丹之颅减费，配合奥图里斯清场后抢血。"
   },
   {
    "Id": "deck-wild-outland-tempo-dh",
@@ -6227,7 +6227,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-outland-tempo-dh",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：节奏瞎"
+   "Description": "套牌配方及缺少的卡牌：节奏瞎"
   },
   {
    "Id": "recipe-wild-pure-libram-paladin",
@@ -6238,7 +6238,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-pure-libram-paladin",
    "Format": "Wild",
-   "Description": "奥尔多侍从和奥尔多真理追寻者给圣契减费，反复使用智慧圣契强化随从。希望圣契稳住血量，女伯爵莉亚德琳补充手牌。"
+   "Description": "持续给圣契减费，靠希望圣契续航并回收手牌。"
   },
   {
    "Id": "deck-wild-pure-libram-paladin",
@@ -6249,7 +6249,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-pure-libram-paladin",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：纯净圣契骑"
+   "Description": "套牌配方及缺少的卡牌：纯净圣契骑"
   },
   {
    "Id": "recipe-wild-kaelthas-spell-druid",
@@ -6260,7 +6260,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-kaelthas-spell-druid",
    "Format": "Wild",
-   "Description": "过度生长跳费，真菌宝藏过牌，萤火成群铺场。利用凯尔萨斯·逐日者和伊谢尔·风歌的减费效果连续施放高费法术。"
+   "Description": "用凯尔萨斯配合低费法术，接连施放高费法术。"
   },
   {
    "Id": "deck-wild-kaelthas-spell-druid",
@@ -6271,7 +6271,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-kaelthas-spell-druid",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：凯尔萨斯法术德"
+   "Description": "套牌配方及缺少的卡牌：凯尔萨斯法术德"
   },
   {
    "Id": "recipe-wild-hanar-secret-rogue",
@@ -6282,7 +6282,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-hanar-secret-rogue",
    "Format": "Wild",
-   "Description": "用偷天换日、伏击和邪恶计谋保护暗影珠宝师汉纳尔，不断发现其他职业的奥秘。用钉棍终结者将对方的高费随从移回手牌。"
+   "Description": "用汉纳尔接连发现奥秘，让对手难以展开。"
   },
   {
    "Id": "deck-wild-hanar-secret-rogue",
@@ -6293,7 +6293,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-hanar-secret-rogue",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：汉纳尔奥秘贼"
+   "Description": "套牌配方及缺少的卡牌：汉纳尔奥秘贼"
   },
   {
    "Id": "recipe-wild-bomb-warrior",
@@ -6304,7 +6304,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-bomb-warrior",
    "Format": "Wild",
-   "Description": "用海盗藏品抽取圣剑扳手，配合发条地精往对手牌库里洗炸弹。剑刃风暴和绝命乱斗控场，再用爆破之王砰砰压场。"
+   "Description": "向对手牌库埋入炸弹，再用爆破之王砰砰压场。"
   },
   {
    "Id": "deck-wild-bomb-warrior",
@@ -6315,7 +6315,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-bomb-warrior",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：炸弹战"
+   "Description": "套牌配方及缺少的卡牌：炸弹战"
   },
   {
    "Id": "recipe-wild-outland-spell-mage",
@@ -6326,7 +6326,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-outland-spell-mage",
    "Format": "Wild",
-   "Description": "用咒术洪流为牌库中的法术减费，能量之泉和埃匹希斯冲击提供随从。唤醒补充资源，深度冻结限制对手进攻。"
+   "Description": "用法术控场，靠唤醒续航和深度冻结反攻。"
   },
   {
    "Id": "deck-wild-outland-spell-mage",
@@ -6337,7 +6337,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-outland-spell-mage",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：外域法术法"
+   "Description": "套牌配方及缺少的卡牌：外域法术法"
   },
   {
    "Id": "recipe-wild-uldum-druid",
@@ -6348,7 +6348,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-uldum-druid",
    "Format": "Wild",
-   "Description": "四个回合各留至少一点法力值完成发掘潜力。任务完成后，用绿洲涌动者召唤两个强化后的突袭随从，隐秘绿洲同时回血和站场。"
+   "Description": "完成任务后同时触发两种抉择效果。"
   },
   {
    "Id": "deck-wild-uldum-druid",
@@ -6359,7 +6359,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-uldum-druid",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：抉择任务德"
+   "Description": "套牌配方及缺少的卡牌：抉择任务德"
   },
   {
    "Id": "recipe-wild-uldum-hunter",
@@ -6370,7 +6370,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-uldum-hunter",
    "Format": "Wild",
-   "Description": "用沙漠之矛解场，压感陷阱保护场面。留好恐龙大师布莱恩或了不起的杰弗里斯，抓住机会斩杀。"
+   "Description": "用杰弗里斯灵活解场，留好布莱恩寻找斩杀。"
   },
   {
    "Id": "deck-wild-uldum-hunter",
@@ -6381,7 +6381,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-uldum-hunter",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：奥丹姆宇宙猎"
+   "Description": "套牌配方及缺少的卡牌：奥丹姆宇宙猎"
   },
   {
    "Id": "recipe-wild-uldum-paladin",
@@ -6392,7 +6392,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-uldum-paladin",
    "Format": "Wild",
-   "Description": "打出五个复生随从完成制作木乃伊。用英雄技能复制机械蛋施压，或复制卡塔图防御者回血，记得给复制体留一个位置。"
+   "Description": "靠复生随从完成任务，再用英雄技能复制机械蛋。"
   },
   {
    "Id": "deck-wild-uldum-paladin",
@@ -6403,7 +6403,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-uldum-paladin",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：复生任务骑"
+   "Description": "套牌配方及缺少的卡牌：复生任务骑"
   },
   {
    "Id": "recipe-wild-uldum-priest",
@@ -6414,7 +6414,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-uldum-priest",
    "Format": "Wild",
-   "Description": "受伤的托维尔人为激活方尖碑提供治疗目标。先交换随从再打出神圣涟漪，用升级后的英雄技能强化存活的随从。"
+   "Description": "让受伤的随从接受群体治疗，完成任务后强化场面。"
   },
   {
    "Id": "deck-wild-uldum-priest",
@@ -6425,7 +6425,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-uldum-priest",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：方尖碑任务牧"
+   "Description": "套牌配方及缺少的卡牌：方尖碑任务牧"
   },
   {
    "Id": "recipe-wild-uldum-shaman",
@@ -6436,7 +6436,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-uldum-shaman",
    "Format": "Wild",
-   "Description": "用低费战吼完成腐化水源，怪盗图腾提供跟班来触发武装胡蜂。斩杀回合先用任务奖励的英雄技能，再打出深坑鳄鱼。"
+   "Description": "完成任务后开启双倍战吼，用深坑鳄鱼打出爆发。"
   },
   {
    "Id": "deck-wild-uldum-shaman",
@@ -6447,7 +6447,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-uldum-shaman",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：战吼任务萨"
+   "Description": "套牌配方及缺少的卡牌：战吼任务萨"
   },
   {
    "Id": "recipe-wild-uldum-warlock",
@@ -6458,7 +6458,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-uldum-warlock",
    "Format": "Wild",
-   "Description": "用邪恶交易和怪盗天才获取跟班，再用怪盗征募官和黑暗法老塔卡恒把跟班变成场面优势。"
+   "Description": "用跟班占住场面，让黑暗法老塔卡恒强化后续攻势。"
   },
   {
    "Id": "deck-wild-uldum-warlock",
@@ -6469,7 +6469,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-uldum-warlock",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：跟班动物园"
+   "Description": "套牌配方及缺少的卡牌：跟班动物园"
   },
   {
    "Id": "recipe-wild-uldum-mage",
@@ -6480,7 +6480,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-uldum-mage",
    "Format": "Wild",
-   "Description": "了不起的杰弗里斯和考古专家雷诺负责稳场。对阵慢速套牌时，用始祖龟朝圣者和尤格-萨隆的谜之匣争取资源优势。"
+   "Description": "靠宇宙卡化解危机，后期用高费法术争取优势。"
   },
   {
    "Id": "deck-wild-uldum-mage",
@@ -6491,7 +6491,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-uldum-mage",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：奥丹姆宇宙法"
+   "Description": "套牌配方及缺少的卡牌：奥丹姆宇宙法"
   },
   {
    "Id": "recipe-wild-drg-galakrond-rogue",
@@ -6502,7 +6502,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-drg-galakrond-rogue",
    "Format": "Wild",
-   "Description": "血帆飞贼、赞美迦拉克隆和封印命运抢节奏。用梦魇巨龙迦拉克隆补牌，再用克罗斯·龙蹄和菲里克·飞刺终结比赛。"
+   "Description": "祈求补充资源，用迦拉克隆抽取减费牌再连续出击。"
   },
   {
    "Id": "deck-wild-drg-galakrond-rogue",
@@ -6513,7 +6513,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-drg-galakrond-rogue",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：祈求贼"
+   "Description": "套牌配方及缺少的卡牌：祈求贼"
   },
   {
    "Id": "recipe-wild-drg-galakrond-warrior",
@@ -6524,7 +6524,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-drg-galakrond-warrior",
    "Format": "Wild",
-   "Description": "海盗之锚和仪式斩斧抢场，祈求两次后用废墟之子返场。后期靠无敌巨龙迦拉克隆和疯狂巨龙死亡之翼收尾。"
+   "Description": "借祈求强化进攻节奏，最后靠巨龙压场。"
   },
   {
    "Id": "deck-wild-drg-galakrond-warrior",
@@ -6535,7 +6535,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-drg-galakrond-warrior",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：祈求战"
+   "Description": "套牌配方及缺少的卡牌：祈求战"
   },
   {
    "Id": "recipe-wild-drg-galakrond-warlock",
@@ -6546,7 +6546,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-drg-galakrond-warlock",
    "Format": "Wild",
-   "Description": "用龙骨荒野异教徒铺小鬼，邪鬼仪式强化场面。用暗藏的信徒补牌，再用迦拉克隆和克罗斯·龙蹄结束对局。"
+   "Description": "祈求召唤小鬼，补满手牌后再用迦拉克隆铺场。"
   },
   {
    "Id": "deck-wild-drg-galakrond-warlock",
@@ -6557,7 +6557,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-drg-galakrond-warlock",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：祈求术"
+   "Description": "套牌配方及缺少的卡牌：祈求术"
   },
   {
    "Id": "recipe-wild-drg-galakrond-shaman",
@@ -6568,7 +6568,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-drg-galakrond-shaman",
    "Format": "Wild",
-   "Description": "用霜之祈咒和堕落的元素师尽早祈求，强化巨龙的兽群。依靠风暴巨龙迦拉克隆和莱登之拳持续铺场。"
+   "Description": "边祈求边召唤突袭随从，持续争夺场面。"
   },
   {
    "Id": "deck-wild-drg-galakrond-shaman",
@@ -6579,7 +6579,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-drg-galakrond-shaman",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：祈求萨"
+   "Description": "套牌配方及缺少的卡牌：祈求萨"
   },
   {
    "Id": "recipe-wild-drg-galakrond-priest",
@@ -6590,7 +6590,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-drg-galakrond-priest",
    "Format": "Wild",
-   "Description": "用时空裂痕和时空破坏者解场，命运编织者给手牌减费。后期用迦拉克隆和永恒巨龙姆诺兹多打资源战。"
+   "Description": "用祈求补充随从，靠迦拉克隆和姆诺兹多打资源战。"
   },
   {
    "Id": "deck-wild-drg-galakrond-priest",
@@ -6601,7 +6601,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-drg-galakrond-priest",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：祈求牧"
+   "Description": "套牌配方及缺少的卡牌：祈求牧"
   },
   {
    "Id": "recipe-wild-drg-dragon-hunter",
@@ -6612,7 +6612,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-drg-dragon-hunter",
    "Format": "Wild",
-   "Description": "用病毒增援抢血，场上保留一条龙让风暴之锤持续攻击。用腐巢幼龙和维拉努斯处理嘲讽随从，再用灭龙弩炮收尾。"
+   "Description": "用龙牌处理嘲讽，留好灭龙弩炮完成斩杀。"
   },
   {
    "Id": "deck-wild-drg-dragon-hunter",
@@ -6623,7 +6623,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-drg-dragon-hunter",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：支线龙猎"
+   "Description": "套牌配方及缺少的卡牌：支线龙猎"
   },
   {
    "Id": "recipe-wild-drg-embiggen-druid",
@@ -6634,7 +6634,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-drg-embiggen-druid",
    "Format": "Wild",
-   "Description": "尽早打出森然巨化，用梦境吐息跳费，完成人多势众以召唤飞翼守护者。对局拖入后期时，用觉醒巨龙伊瑟拉补充场面。"
+   "Description": "把牌库里的随从养大，后期靠伊瑟拉再次铺场。"
   },
   {
    "Id": "deck-wild-drg-embiggen-druid",
@@ -6645,7 +6645,7 @@
    "MaxQuantity": 1,
    "RecipeId": "wild-drg-embiggen-druid",
    "Format": "Wild",
-   "Description": "配方及缺少的卡牌：巨化龙德"
+   "Description": "套牌配方及缺少的卡牌：巨化龙德"
   }
  ],
  "CosmeticsSource": {

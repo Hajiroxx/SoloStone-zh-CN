@@ -731,6 +731,12 @@ internal static class NativeMatchTracker
         Color nameColor = legendary ? new Color(1f, .74f, .3f) : new Color(.95f, .95f, .97f);
         name.normal.textColor = nameColor;
         var nameArea = new Rect(x + inset + size + tall * .3f, top, width - inset - size - tall * .3f - box - tall * .1f, tall);
+        if (!string.IsNullOrEmpty(text))
+        {
+            if (!activeStyles.TileNameWidths.TryGetValue(text, out float measured))
+                activeStyles.TileNameWidths[text] = measured = Measure(text, name).x;
+            if (measured > nameArea.width) text = Fit(text, nameArea.width, name);
+        }
         if (art) Shadowed(nameArea, text, name, Align.Left, nameColor); else Text(nameArea, text, name, Align.Left);
         if (box > 0)
         {

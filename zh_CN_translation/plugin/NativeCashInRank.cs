@@ -186,7 +186,7 @@ internal static class NativeCashInRank
                 return;
             }
             int season = profile.LadderSeason(format);
-            string rank = RankLabel(profile.LadderRank(format));
+            string rank = profile.LadderRank(format);
             var chest = profile.SeasonCashInPreview(format).Chest;
             if (!MatchesList(CurrentMedal(format), chest))
             {
@@ -195,7 +195,7 @@ internal static class NativeCashInRank
                 return;
             }
             int back = EarnedBack(profile, format);
-            string body = "第 " + season + " 赛季 — " + rank + "\n\n" + ChestText(chest, format, back)
+            string body = "第 " + season + " 赛季 — " + RankLabel(rank) + "\n\n" + ChestText(chest, format, back)
                 + (back == 0 && profile.EarnedSeasonBack(format) ? "（已拥有本赛季卡背）" : "")
                 + "\n\n你的" + FormatLabel(format) + "段位将重置为青铜10，并开启第 " + (season + 1) + " 赛季。";
             DialogManager.Get()?.ShowUniquePopup(new AlertPopup.PopupInfo {
@@ -213,8 +213,7 @@ internal static class NativeCashInRank
         catch (Exception error) { log?.LogWarning("CASH_IN confirm unavailable: " + error.Message); }
     }
 
-    private static string RankLabel(string rank) => rank.Replace("Bronze", "青铜").Replace("Silver", "白银")
-        .Replace("Gold", "黄金").Replace("Platinum", "白金").Replace("Diamond", "钻石").Replace("Legend", "传说");
+    private static string RankLabel(string rank) => ZhCardNames.Rank(rank);
 
     private static string FormatLabel(string format) => format == LocalProfile.ClassicFormat ? "经典" : format == LocalProfile.WildFormat ? "狂野" : "标准";
 

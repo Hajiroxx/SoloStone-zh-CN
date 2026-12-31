@@ -309,10 +309,11 @@ internal static class NativeStatsScreen
     private static readonly Dictionary<string,string> zhCards = new Dictionary<string,string>();
     internal static string StatsCardName(string id,string fallback)
     {
+        if (string.IsNullOrEmpty(id)) return fallback ?? "";
         if (zhCards.TryGetValue(id,out var name)) return name;
         try { name = DefLoader.Get()?.GetEntityDef(NativeMatch.TransportCardId(id))?.GetName(); }
         catch (Exception) { name = null; }
-        if (string.IsNullOrEmpty(name)) return fallback ?? id;
+        if (!ZhCardNames.Chinese(name)) return ZhCardNames.Get(id, string.IsNullOrEmpty(name) ? fallback : name);
         return zhCards[id] = name;
     }
     private struct CardRow { internal string Id, Name; internal int Cost, Copies; internal bool Legendary; }

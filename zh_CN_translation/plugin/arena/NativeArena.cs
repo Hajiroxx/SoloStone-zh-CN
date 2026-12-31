@@ -203,7 +203,7 @@ internal static partial class NativeArena
         manager.OnArenaSessionResponsePacket(BuildSession(Read()));
     }
     private static ArenaView Read() => ArenaServiceRegistry.Current?.View() ?? new ArenaView { EntryCost = 150 };
-    private static IArenaService Service() => ArenaServiceRegistry.Current ?? throw new InvalidOperationException("Arena service unavailable.");
+    private static IArenaService Service() => ArenaServiceRegistry.Current ?? throw new InvalidOperationException("竞技场暂不可用。");
     private static bool HomeButton(Box __instance)
     {
         if (!NativeUIProbe.Active) return true;
@@ -233,7 +233,7 @@ internal static partial class NativeArena
             if (reply.Frame >= Time.frameCount || reply.Display && DraftDisplay.Get() == null)
             {
                 if (Time.realtimeSinceStartup - reply.Born < ReplyTimeoutSeconds) replies.Enqueue(reply);
-                else { if (reply.Mutating) mutationPending = false; Fail("Arena screen did not register its reply handlers.", InDraft); }
+                else { if (reply.Mutating) mutationPending = false; Fail("竞技场界面尚未就绪，请重试。", InDraft); }
                 continue;
             }
             try
@@ -251,7 +251,7 @@ internal static partial class NativeArena
                 if (lastReplies.Count > 20) lastReplies.RemoveAt(0);
                 log.LogInfo("NATIVE_ARENA reply=" + reply.Id + " phase=" + Read().Phase);
             }
-            catch (Exception error) { Fail("Arena display failed: " + error.GetBaseException().Message); }
+            catch (Exception error) { Fail("竞技场显示失败：" + error.GetBaseException().Message); }
             finally { delivering = null; if (reply.Mutating) mutationPending = false; }
         }
     }
@@ -312,7 +312,7 @@ internal static partial class NativeArena
             ArenaView view = action(Service());
             if (view == null || !string.IsNullOrEmpty(view.Error))
             {
-                string message = view?.Error ?? "Arena returned no state.";
+                string message = view?.Error ?? "未能获取竞技场状态。";
                 if (refreshOnError) Refuse(message); else Fail(message);
                 return null;
             }
@@ -388,7 +388,7 @@ internal static partial class NativeArena
         bool redraft = before.Phase == ArenaPhase.Redrafting;
         if (__0 != (redraft ? ReserveDeckId(DeckId) : DeckId) || __4 != redraft || __5 != IsUnderground
             || __1 != (redraft ? NativeRedraftSlot(before) : NativeSlot(before)) || __2 < 1 || __2 > offers.Count)
-        { Refuse("Arena choice is stale. Try the current offers."); return false; }
+        { Refuse("选牌已更新，请从当前选项中重新选择。"); return false; }
         var chosen = Choice(before, offers[__2 - 1], __2 - 1);
         ArenaView view = Mutate(service => redraft ? ((IArenaRedraft)service).Redraft(before.RedraftSlot, __2 - 1)
             : service.Choose(before.Slot, __2 - 1));
@@ -421,7 +421,7 @@ internal static partial class NativeArena
     {
         if (!Offline) return true;
         if (disabled) return Inert();
-        if (__0 != DeckId || __3 != IsUnderground) { Refuse("Arena run is stale."); return false; }
+        if (__0 != DeckId || __3 != IsUnderground) { Refuse("本轮竞技场状态已更新，请重新进入。"); return false; }
         ArenaView view = Mutate(service => service.Retire());
         if (view != null) Queue(RetiredId, "GetRetiredDraft", new Network.DraftRetired { Deck = DeckId, IsUnderground = IsUnderground, Chest = Chest(view.Reward) });
         return false;
@@ -430,7 +430,7 @@ internal static partial class NativeArena
     {
         if (!Offline) return true;
         if (disabled) return Inert();
-        if (__0 != DeckId || __2 != IsUnderground) { Refuse("Arena reward is stale."); return false; }
+        if (__0 != DeckId || __2 != IsUnderground) { Refuse("竞技场奖励已更新，请重新查看。"); return false; }
         ArenaView before = Read();
         ArenaView view = Mutate(service => service.AcknowledgeReward(before.RunId));
         if (view != null) Queue(AckId, "GetRewardsAckDraftID", DeckIdFor(before), false);
@@ -499,7 +499,7 @@ internal static partial class NativeArena
         if (disabled || mutationPending) return false;
         if (___m_deckCount != ___m_maxDeckCount) return true; // Retail offers to revert the incomplete edit.
         var deck = DraftManager.Get()?.GetDraftDeck();
-        if (deck == null || deck.ID != DeckId) { Fail("Arena deck is stale."); return false; }
+        if (deck == null || deck.ID != DeckId) { Fail("竞技场套牌已更新，请重新打开。"); return false; }
         var cards = NativeUIProbe.DeckEntries(deck);
         return SaveEdit(Read(), cards);
     }
@@ -513,21 +513,21 @@ internal static partial class NativeArena
         if (disabled) return Inert(false);
         if (mutationPending) return false;
         var view = Read();
-        if (__0 != DeckIdFor(view) || __5 != (view.Mode == ArenaMode.Underground)) { Refuse("Arena deck is stale."); return false; }
+        if (__0 != DeckIdFor(view) || __5 != (view.Mode == ArenaMode.Underground)) { Refuse("竞技场套牌已更新，请重新打开。"); return false; }
         if (CanEditDeck(view)) {
-            if (__1 == null) { Fail("Missing Arena deck changes."); return false; }
+            if (__1 == null) { Fail("未收到竞技场套牌改动。"); return false; }
             var known = view.Deck.Concat(view.Reserve).Distinct().ToLookup(id => GameUtils.TranslateCardIdToDbId(id));
             var counts = DeckRows(view.Deck, view.DeckPremiums).ToDictionary(group => group.Key, group => group.Count());
             var changed = new HashSet<(string Id, int Premium)>();
             foreach (var row in __1) {
                 if (row == null || row.DbId <= 0 || row.Count < 0 || row.Count > 30 || (int)row.Premium < 0 || (int)row.Premium > 3
                     || known[row.DbId].Count() != 1)
-                { Fail("Invalid Arena deck card."); return false; }
+                { Fail("竞技场套牌中有无效卡牌。"); return false; }
                 var key = (known[row.DbId].Single(), (int)row.Premium);
-                if (!changed.Add(key)) { Fail("Duplicate Arena deck change."); return false; }
+                if (!changed.Add(key)) { Fail("竞技场套牌改动重复。"); return false; }
                 counts[key] = row.Count;
             }
-            if (counts.Values.Sum() != 30) { Fail("Choose 30 cards from this run's draft pool."); return false; }
+            if (counts.Values.Sum() != 30) { Fail("请从本轮选牌池中选出30张卡牌。"); return false; }
             SaveEdit(view, counts.SelectMany(row => Enumerable.Range(0, row.Value)
                 .Select(_ => new LocalDeckCard { Id = row.Key.Id, Premium = row.Key.Premium })).ToList());
         }
@@ -543,7 +543,7 @@ internal static partial class NativeArena
             before.PremiumsDisabled ? null : cards.Select(card => card.Premium).ToList()), refreshOnError: false);
         if (view?.Phase != ArenaPhase.Ready || view.RunId != before.RunId)
         {
-            if (view != null) { mutationPending = false; Fail("Arena deck did not save."); }
+            if (view != null) { mutationPending = false; Fail("竞技场套牌保存失败。"); }
             return false;
         }
         QueueSavedDeck(view, completesEdit: true);
@@ -562,7 +562,7 @@ internal static partial class NativeArena
     {
         if (!Offline) return true;
         if (disabled) return Inert();
-        if (!__0 || !IsUnderground || !(Service() is IArenaRedraft)) { Refuse("No redraft is due."); return false; }
+        if (!__0 || !IsUnderground || !(Service() is IArenaRedraft)) { Refuse("当前无需重新选牌。"); return false; }
         var view = Mutate(service => ((IArenaRedraft)service).BeginRedraft());
         if (view != null) QueueContents(view, completesMutation: true);
         return false;
@@ -722,12 +722,12 @@ internal static partial class NativeArena
         (view.Mode == ArenaMode.Underground ? "地下竞技场评分：" + Math.Round(view.Rating ?? 0)
             + "。每次落败后，只要本轮尚未结束，就可以再选5张牌，并从中选出30张参加下场对战。"
             : view.Mode == ArenaMode.Classic ? "经典竞技场使用最初的九个职业，奖励经典卡牌包。"
-            : view.Rating.HasValue ? ArenaLabel(view.Mode) + "竞技场评分：" + Math.Round(view.Rating.Value) + ". " : "")
-        + "Draft a deck of 30 cards, then play NPC opponents who drafted decks of their own. "
-        + "Your run ends at " + view.MaxWins + "胜或" + view.MaxLosses + " losses. "
-        + "Entry costs " + view.EntryCost + " gold. Rewards grow with every win. "
-        + "You can retire at any time and keep the reward you have earned so far.";
-    internal static string GoldCostText(int cost) => cost + " Gold";
+            : view.Rating.HasValue ? ArenaLabel(view.Mode) + "竞技场评分：" + Math.Round(view.Rating.Value) + "。" : "")
+        + "选出30张卡牌组成套牌，与同样通过选牌组建套牌的电脑对手交战。"
+        + "达到" + view.MaxWins + "胜或" + view.MaxLosses + "负时，本轮挑战结束。"
+        + "入场需要" + view.EntryCost + "枚金币。每赢一场，奖励都会增加。"
+        + "你可以随时退役并领取当前奖励。";
+    internal static string GoldCostText(int cost) => cost + " 枚金币";
     private static void NormalMode(ref bool __0) { if (Offline) __0 = IsUnderground; }
     // The phase header still shows; only the one-time phase popup (first visit) is treated as already seen, like the tutorial slides.
     private static bool PhaseSeen(ref bool __result) { if (!Offline) return true; __result = true; return false; }
@@ -763,7 +763,7 @@ internal static partial class NativeArena
     private static bool MaxLosses(ref int __result) { if (!Offline) return true; __result = Read().MaxLosses; return false; }
     private static bool NoPresence() => !Offline || !InDraft && !MatchActive;
     private static bool AchievementsReady(ref bool __result) { if (!InDraft) return true; __result = true; return false; }
-    private static bool NoStore() { if (!InDraft) return true; Notice("Entry costs " + Read().EntryCost + " gold. Use the play button."); return false; }
+    private static bool NoStore() { if (!InDraft) return true; Notice("入场需要" + Read().EntryCost + "枚金币。请点击“开始”按钮。"); return false; }
     private static bool ToggleStartingState(ArenaModeToggleButton __instance, ref bool ___m_undergroundUnlocked)
     {
         if (!Offline) return true;

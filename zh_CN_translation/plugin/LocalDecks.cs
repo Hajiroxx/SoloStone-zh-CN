@@ -269,7 +269,7 @@ public static class LocalDecks
             int slots = 15 - classCards.Count;
             for (int i = 0; i < slots; i++) classCards.Add(neutral[i * neutral.Length / slots]);
             string name = "Classic " + LocalCoreProgression.ClassName(hero);
-            return new LocalDeck("classic-" + cls.ToString().ToLowerInvariant(), name, hero, name, "Classic starter",
+            return new LocalDeck("classic-" + cls.ToString().ToLowerInvariant(), name, hero, name, "经典初始套牌",
                 DeckStyle.Value, classCards.Select(c => c.Id).ToArray(), classic: true);
         }).ToArray());
 
@@ -291,39 +291,39 @@ public static class LocalDecks
     }
 
     public static readonly IReadOnlyList<LocalDeck> All = new[] {
-        new LocalDeck("mage", "Mage: spell tempo", "HERO_08", "Ember, the Spellweaver", "Develop minions; freeze threats; finish with burn.", DeckStyle.Tempo, new[] {
+        new LocalDeck("mage", "节奏法", "HERO_08", "Ember, the Spellweaver", "先铺随从，冻结威胁，再用直伤法术收尾。", DeckStyle.Tempo, new[] {
             "NEW1_012", "EX1_608", "CS2_024", "CS2_029", "CS2_033", "CS2_023", "CS2_022", "CS2_032",
             "EX1_015", "EX1_556", "EX1_019", "CS2_182", "CS2_179", "CS2_200", "EX1_284" }),
-        new LocalDeck("warrior", "Warrior: weapons and value", "HERO_01", "Bram, the Ironkeeper", "Trade with weapons; build armor; win the board.", DeckStyle.Value, new[] {
+        new LocalDeck("warrior", "武器战", "HERO_01", "Bram, the Ironkeeper", "用武器解场，叠加护甲，逐步取得场面优势。", DeckStyle.Value, new[] {
             "CS2_106", "CS2_114", "CS2_108", "EX1_606", "EX1_400", "NEW1_011", "CS2_112", "EX1_402",
             "EX1_603", "EX1_007", "EX1_556", "CS2_179", "CS2_182", "CS2_200", "CS2_222" }),
-        new LocalDeck("priest", "Priest: healing control", "HERO_09", "Mira, the Patient", "Heal your board; answer big threats; outlast opponents.", DeckStyle.Control, new[] {
+        new LocalDeck("priest", "控制牧", "HERO_09", "Mira, the Patient", "治疗己方随从，解掉对手的大随从，拖入后期。", DeckStyle.Control, new[] {
             "CS2_235", "CS2_004", "CS1_130", "CS2_234", "EX1_622", "CS1_112", "EX1_091", "EX1_335",
             "CS2_181", "DS1_055", "EX1_066", "EX1_019", "CS2_179", "CS2_182", "CS2_200" }),
-        new LocalDeck("mage-frost", "Mage: frost and burst", "HERO_08", "Neris, the Winter Sage",
-            "Freeze dangerous boards; use Doomsayer; prepare Alexstrasza and spell burst.", DeckStyle.Frost,
+        new LocalDeck("mage-frost", "冰法", "HERO_08", "Neris, the Winter Sage",
+            "用冻结和末日预言者控制场面，准备红龙和直伤法术。", DeckStyle.Frost,
             new[] { "CS2_031", "CS2_027", "CS2_024", "CS2_023", "CS2_026", "CS2_033", "CS2_179",
                 "CS2_029", "CS2_028", "NEW1_021", "EX1_096", "EX1_007", "EX1_284" },
             new[] { "CS2_032", "EX1_279", "EX1_012", "EX1_561" },
             "https://www.icy-veins.com/hearthstone/classic-freeze-mage-deck"),
-        new LocalDeck("warrior-control", "Warrior: armor control", "HERO_01", "Garron, the Last Bastion",
-            "Armor and efficient removal; finish with heavy threats or Grommash.", DeckStyle.Control,
+        new LocalDeck("warrior-control", "防战", "HERO_01", "Garron, the Last Bastion",
+            "叠甲解场，利用大型随从或格罗玛什收尾。", DeckStyle.Control,
             new[] { "CS2_108", "EX1_410", "EX1_400", "EX1_402", "EX1_603", "CS2_106", "EX1_606",
                 "NEW1_011", "EX1_407", "EX1_007" },
             new[] { "EX1_391", "EX1_411", "EX1_414", "CS2_203", "EX1_005", "EX1_110", "EX1_016",
                 "EX1_249", "EX1_298", "EX1_561" },
             "https://www.icy-veins.com/hearthstone/classic-control-warrior-deck"),
-        new LocalDeck("priest-combo", "Priest: Inner Fire combo", "HERO_09", "Selene, the Spiritbinder",
-            "Keep a healthy minion alive; combine Divine Spirit with Inner Fire for a decisive attack.", DeckStyle.Combo,
+        new LocalDeck("priest-combo", "心火牧", "HERO_09", "Selene, the Spiritbinder",
+            "保住高生命值随从，用神圣之灵配合心灵之火斩杀。", DeckStyle.Combo,
             new[] { "CS2_235", "CS2_004", "CS1_129", "CS2_236", "EX1_621", "EX1_591", "CS2_181",
                 "EX1_335", "CS2_234", "EX1_622", "NEW1_020", "CS2_117", "EX1_284", "CS2_179", "EX1_007" },
             source: "https://hearthstone-decks.net/"),
-        new LocalDeck("paladin", "Paladin: Recruit value", "HERO_04", "Aldric, the Just",
-            "Build Recruits; strengthen the board; trade efficiently.", DeckStyle.Value,
+        new LocalDeck("paladin", "报告骑", "HERO_04", "Aldric, the Just",
+            "召唤并强化白银之手新兵，利用优势交换掌控场面。", DeckStyle.Value,
             new[] { "CS2_087", "CS2_088", "CS2_089", "CS2_091", "CS2_092", "CS2_093", "CS2_094", "CS2_097",
                 "EX1_360", "EX1_371", "CS2_179", "CS2_182", "CS2_200", "CS2_222", "EX1_019" }),
-        new LocalDeck("paladin-control", "Paladin: board control", "HERO_04", "Seraph, the Arbiter",
-            "Control attack and health; build Recruits; win with durable threats.", DeckStyle.Control,
+        new LocalDeck("paladin-control", "控场骑", "HERO_04", "Seraph, the Arbiter",
+            "调整随从攻防，召唤新兵，靠顽强的随从取胜。", DeckStyle.Control,
             new[] { "CS2_089", "CS2_093", "CS2_094", "CS2_097", "EX1_360", "EX1_371", "EX1_382", "EX1_619",
                 "CS2_179", "CS2_200", "EX1_366" },
             new[] { "CS2_087", "CS2_088", "CS2_092", "EX1_362", "EX1_354", "EX1_355", "EX1_005", "EX1_561" })
@@ -1339,7 +1339,7 @@ public static class LocalDecks
     // It is a run-scoped snapshot, never a library, loaner or saved deck, so no ownership or copy-limit rule applies to it.
     internal static LocalDeck ArenaDeck;
     internal static LocalDeck ArenaDeckFor(string deckKey, string hero, IEnumerable<string> cardIds, bool classic = false) => new LocalDeck(deckKey,
-        "Arena Deck", hero, "Arena opponent", "Arena drafted deck", DeckStyle.Value, new string[0], cardIds.ToArray(), classic: classic, drafted: true);
+        "竞技场套牌", hero, "竞技场对手", "竞技场自选套牌", DeckStyle.Value, new string[0], cardIds.ToArray(), classic: classic, drafted: true);
     public static LocalDeck Get(string id) => ArenaDeck != null && ArenaDeck.Id == id ? ArenaDeck : ClassicStarters.Concat(All).Concat(TestLoaners).Concat(TestOpponents).Concat(PlayerStarterDecks).Concat(NpcDecks).SingleOrDefault(d => d.Id == id)
         ?? External(id) ?? throw new InvalidOperationException("Unknown local deck: " + id);
     // Stable identity wins; catalogue order retains ownership of ambiguous legacy display-name aliases.
@@ -1347,7 +1347,20 @@ public static class LocalDecks
     {
         if (key == null) return null;
         var catalog = decks as IReadOnlyList<LocalDeck> ?? decks.ToArray();
-        return catalog.FirstOrDefault(deck => deck.Id == key) ?? catalog.FirstOrDefault(deck => deck.Name == key);
+        string legacyId = key switch
+        {
+            "Mage: spell tempo" => "mage",
+            "Warrior: weapons and value" => "warrior",
+            "Priest: healing control" => "priest",
+            "Mage: frost and burst" => "mage-frost",
+            "Warrior: armor control" => "warrior-control",
+            "Priest: Inner Fire combo" => "priest-combo",
+            "Paladin: Recruit value" => "paladin",
+            "Paladin: board control" => "paladin-control",
+            _ => null
+        };
+        return catalog.FirstOrDefault(deck => deck.Id == key) ?? catalog.FirstOrDefault(deck => deck.Name == key)
+            ?? (legacyId == null ? null : catalog.FirstOrDefault(deck => deck.Id == legacyId));
     }
     private static LocalDeck External(string id)
     {

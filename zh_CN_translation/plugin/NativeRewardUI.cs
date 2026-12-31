@@ -137,7 +137,7 @@ internal static class NativeRewardUI
             return;
         }
         if (phase == LocalRewardPhase.LoadingRewardBoxes && Time.realtimeSinceStartup - loadBegan > 45f)
-            Fallback("Native reward asset load timed out.");
+            Fallback("奖励资源加载超时。");
         if (phase == LocalRewardPhase.Revealing || phase == LocalRewardPhase.DoneReady)
         {
             // While a covering menu/dialog pauses the reveal, freeze watchdog clocks so opening Options never forces fallback.
@@ -230,7 +230,7 @@ internal static class NativeRewardUI
                 m_id = LocalRewardPresentation.NoItemsPopupPrefix + expectedMatch + "_" + expectedGeneration,
                 m_headerText = summaryHeader, m_text = noItemsText, m_showAlertIcon = false,
                 m_responseDisplay = AlertPopup.ResponseDisplay.CONFIRM_CANCEL,
-                m_confirmText = NativeStrings.Get("GLOBAL_CONTINUE", "CONTINUE").ToUpperInvariant(), m_cancelText = LocalRewardPresentation.DetailsCardLabel, m_keyboardEscIsCancel = false,
+                m_confirmText = NativeStrings.Get("GLOBAL_CONTINUE", "继续").ToUpperInvariant(), m_cancelText = LocalRewardPresentation.DetailsCardLabel, m_keyboardEscIsCancel = false,
                 m_responseCallback = (response, data) => {
                     if (matchId != expectedMatch || generation != expectedGeneration
                         || phase != LocalRewardPhase.Summary || !CurrentReceipt(expectedMatch)) return;
@@ -254,7 +254,7 @@ internal static class NativeRewardUI
             m_id = LocalRewardPresentation.DetailsPopupPrefix + expectedMatch + "_" + expectedGeneration,
             m_headerText = LocalRewardPresentation.DetailedResultsLabel, m_text = summaryBody, m_showAlertIcon = false,
             m_responseDisplay = continued == null ? AlertPopup.ResponseDisplay.OK : AlertPopup.ResponseDisplay.CONFIRM,
-            m_okText = NativeStrings.Get("GLOBAL_BACK", "BACK").ToUpperInvariant(), m_confirmText = NativeStrings.Get("GLOBAL_CONTINUE", "CONTINUE").ToUpperInvariant(), m_keyboardEscIsCancel = false,
+            m_okText = NativeStrings.Get("GLOBAL_BACK", "返回").ToUpperInvariant(), m_confirmText = NativeStrings.Get("GLOBAL_CONTINUE", "继续").ToUpperInvariant(), m_keyboardEscIsCancel = false,
             m_responseCallback = (response, data) => {
                 if (attempt != detailsAttempt) return;
                 detailsPopup = false;
@@ -609,10 +609,10 @@ internal static class NativeRewardUI
     {
         var info = new AlertPopup.PopupInfo {
             m_id = "LOCAL_TIER_REWARD_FALLBACK_" + receipt.MatchId,
-            m_headerText = "REWARDS SAVED",
+            m_headerText = "奖励已保存",
             m_text = LocalRewardPresentation.TierRewardText(receipt.TierRewards) + "\n\n你的奖励已经存入你的档案。",
             m_showAlertIcon = false, m_responseDisplay = AlertPopup.ResponseDisplay.CANCEL,
-            m_cancelText = NativeStrings.Get("GLOBAL_CONTINUE", "CONTINUE").ToUpperInvariant(), m_keyboardEscIsCancel = false,
+            m_cancelText = NativeStrings.Get("GLOBAL_CONTINUE", "继续").ToUpperInvariant(), m_keyboardEscIsCancel = false,
             m_responseCallback = (response, data) => { if (response == AlertPopup.Response.CANCEL) continued(); }
         };
         return DialogManager.Get() != null && DialogManager.Get().ShowUniquePopup(info);
@@ -667,9 +667,9 @@ internal static class NativeRewardUI
             bool accepted = (bool)load.Invoke(loader, new object[] {
                 reference, callback, new LoadAttempt { MatchId = expectedMatchId, Generation = requestedGeneration }, false, true });
             if (!accepted && phase == LocalRewardPhase.LoadingRewardBoxes && generation == requestedGeneration)
-                Fallback("Native reward asset request was rejected.");
+                Fallback("奖励资源请求被拒绝。");
         }
-        catch (Exception error) { Fallback("Native reward asset load failed: " + error.Message); }
+        catch (Exception error) { Fallback("奖励资源加载失败：" + error.Message); }
     }
 
     private static void Loaded(string expectedMatchId, int expectedGeneration, GameObject raw)
@@ -709,7 +709,7 @@ internal static class NativeRewardUI
             int complete = (1 << rewards.Count) - 1;
             if (createdMask != complete) throw new InvalidOperationException("Native reward actors were not created exactly.");
         }
-        catch (Exception error) { Fallback("Native reward animation could not start: " + error.Message); }
+        catch (Exception error) { Fallback("奖励动画启动失败：" + error.Message); }
     }
 
     private static LocalVec V(Vector3 v) => new LocalVec(v.x, v.y, v.z);
@@ -1208,7 +1208,7 @@ internal static class NativeRewardUI
             AttachDetailedButton(__instance, rematchButton != null ? 1 : 0, rematchButton != null ? 2 : 1);
             __instance.m_DoneButton.transform.localScale *= LocalRewardPresentation.DoneScale;
         }
-        else Fallback("Native Done appeared before every requested reward opened.");
+        else Fallback("尚有奖励未打开。");
     }
 
     private static bool BeforeRewardNavigateBack(RewardBoxesDisplay __instance, ref bool __result)
@@ -1237,7 +1237,7 @@ internal static class NativeRewardUI
         // The button clone dies with the display's hierarchy; drop the reference and stand the reveal run down.
         RetireRevealButton();
         display = null;
-        if (unexpected) Fallback("Native reward display closed before completion.", false);
+        if (unexpected) Fallback("奖励展示提前关闭。", false);
         else if (phase == LocalRewardPhase.Closing && CurrentReceipt(matchId))
         {
             generation++;
@@ -1296,7 +1296,7 @@ internal static class NativeRewardUI
             ackState = acknowledged ? "committed" : "already-committed";
             if (refreshError != null)
             {
-                fallbackReason = "Reward ownership refresh failed: " + refreshError.Message;
+                fallbackReason = "刷新奖励归属失败：" + refreshError.Message;
                 log.LogError("NATIVE_CORE_REFRESH " + refreshError);
             }
         }
@@ -1360,12 +1360,12 @@ internal static class NativeRewardUI
         if (fallbackPopup || !CurrentReceipt(matchId)) return;
         string expectedMatch = matchId; int expectedGeneration = generation;
         string exact = summaryBody + "\n\n"
-            + "The reward animation could not load. Your rewards are already in your profile.";
+            + "奖励动画加载失败。奖励已存入你的档案。";
         var info = new AlertPopup.PopupInfo {
             m_id = LocalRewardSafety.FallbackPopupPrefix + matchId + "_" + generation,
-            m_headerText = "REWARDS SAVED", m_text = exact, m_showAlertIcon = false,
+            m_headerText = "奖励已保存", m_text = exact, m_showAlertIcon = false,
             m_responseDisplay = AlertPopup.ResponseDisplay.CONFIRM_CANCEL,
-            m_confirmText = "TRY ANIMATION AGAIN", m_cancelText = NativeStrings.Get("GLOBAL_CONTINUE", "CONTINUE").ToUpperInvariant(), m_keyboardEscIsCancel = false,
+            m_confirmText = "重播动画", m_cancelText = NativeStrings.Get("GLOBAL_CONTINUE", "继续").ToUpperInvariant(), m_keyboardEscIsCancel = false,
             m_responseCallback = (response, data) => {
                 if (matchId != expectedMatch || generation != expectedGeneration || phase != LocalRewardPhase.NativeFallback) return;
                 fallbackPopup = false;
@@ -1383,10 +1383,10 @@ internal static class NativeRewardUI
         int expectedGeneration = generation;
         var info = new AlertPopup.PopupInfo {
             m_id = LocalRewardSafety.AckRetryPopupPrefix + expectedMatchId,
-            m_headerText = "REWARD SAVE RETRY",
+            m_headerText = "奖励保存失败",
             m_text = "奖励回执仍在处理中。请先重试保存再继续。\n\n" + reason,
             m_showAlertIcon = false, m_responseDisplay = AlertPopup.ResponseDisplay.CONFIRM,
-            m_confirmText = "RETRY SAVE", m_keyboardEscIsCancel = false,
+            m_confirmText = "重试保存", m_keyboardEscIsCancel = false,
             m_responseCallback = (response, data) => {
                 if (matchId != expectedMatchId || generation != expectedGeneration || phase != LocalRewardPhase.SaveError) return;
                 savePopup = false; AcknowledgeAndRoute(expectedMatchId);
@@ -1400,10 +1400,10 @@ internal static class NativeRewardUI
         if (savePopup) return;
         var info = new AlertPopup.PopupInfo {
             m_id = LocalRewardSafety.SettleRetryPopupId,
-            m_headerText = "RESULT NOT SAVED",
+            m_headerText = "结果未保存",
             m_text = reason + "\n\n重试会使用同一场对局和相同的奖励数据。",
             m_showAlertIcon = false, m_responseDisplay = AlertPopup.ResponseDisplay.CONFIRM,
-            m_confirmText = "RETRY SAVE", m_keyboardEscIsCancel = false,
+            m_confirmText = "重试保存", m_keyboardEscIsCancel = false,
             m_responseCallback = (response, data) => { savePopup = false; LocalLadder.RetryRewardSave(); }
         };
         savePopup = DialogManager.Get() != null && DialogManager.Get().ShowUniquePopup(info);

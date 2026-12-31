@@ -83,7 +83,7 @@ internal static class NativeRematchUI
         bool phone = UniversalInputManager.UsePhoneUI;
         Component name = phone ? NativePhonePicker.ReadyName(tray) : null;
         if (phone && name == null) { if (button != null) button.gameObject.SetActive(false); return; }
-        string label = phone ? "REMATCH" : Label;
+        string label = phone ? "再战" : Label;
         if (button == null || source != back || (phone && button.transform.parent != tray.m_hierarchyDetails.transform))
         {
             Retire(); button = Create(back, name, tray.m_hierarchyDetails?.transform, label);

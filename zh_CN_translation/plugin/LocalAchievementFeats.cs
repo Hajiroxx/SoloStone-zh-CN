@@ -311,7 +311,7 @@ internal sealed class LocalAchievementFeats
         CardId = id, DbfId = Definition(id)?.AssetId ?? 0, Premium = premium, Copies = copies
     };
     private static string CardText(LocalFeatCard card) => (card.Premium == 0 ? "" : new[] { "", "金色 ", "钻石 ", "异画 " }[card.Premium])
-        + (Definition(card.CardId)?.Name ?? LocalClassRewards.Rewards.FirstOrDefault(row => row.CardId == card.CardId)?.Name ?? card.CardId) + (card.Copies > 1 ? " x" + card.Copies : "");
+        + ZhCardNames.Get(card.CardId, Definition(card.CardId)?.Name ?? LocalClassRewards.Rewards.FirstOrDefault(row => row.CardId == card.CardId)?.Name ?? card.CardId) + (card.Copies > 1 ? " x" + card.Copies : "");
     private static LocalFeat Track(int id, string key, string name, string condition, int progress, int quota, bool earned,
         IEnumerable<LocalFeatCard> cards = null, LocalAchievementReward reward = null, long date = 0)
     {
@@ -421,7 +421,7 @@ internal sealed class LocalAchievementFeats
                 bool earned = next == null;
                 next = next ?? tiers.Last();
                 var feat = Track(checked(MasteryIdBase + card.AssetId * 4 + next.Premium), "mastery:" + id,
-                    card.Name + " — " + new[] { "", "金色", "钻石", "异画" }[next.Premium],
+                    ZhCardNames.Get(id, card.Name) + " — " + new[] { "", "金色", "钻石", "异画" }[next.Premium],
                     "用这张卡在你的个人排位或休闲卡组中获胜（至少四个回合；不得认输）。",
                     next.Wins, next.RequiredWins, earned, new[] { Card(id, next.Premium, LocalCrafting.Playset(id)) },
                     date: dates.TryGetValue(id, out long date) ? date : 0);

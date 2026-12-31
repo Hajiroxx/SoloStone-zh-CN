@@ -2508,7 +2508,7 @@ public sealed partial class LocalProfile : IDisposable
     internal string ProgressionSummary(LocalMatchRecord match)
     {
         if (match == null || !data.Matches.Any(saved => saved.Id == match.Id)) return "";
-        if (match.DeckHero == null) return "\n\nClass XP +0 (historical class unavailable)";
+        if (match.DeckHero == null) return "\n\n职业经验 +0（历史对局无职业记录）";
         int gained = LocalProfile.MatchClassXp(match);
         var after = XpMap(data);
         // The pending presentation is the latest settlement; acknowledgements never change XP.
@@ -2516,23 +2516,23 @@ public sealed partial class LocalProfile : IDisposable
         before[match.DeckHero] -= gained;
         int oldLevel = LocalCoreProgression.Level(before[match.DeckHero]);
         int newLevel = LocalCoreProgression.Level(after[match.DeckHero]);
-        string text = "\n\n" + LocalCoreProgression.ClassName(match.DeckHero) + " XP +" + gained;
-        if (newLevel > oldLevel) text += "\nLevel up: " + oldLevel + " to " + newLevel;
+        string text = "\n\n" + ZhCardNames.Hero(match.DeckHero) + "经验 +" + gained;
+        if (newLevel > oldLevel) text += "\n职业升级：" + oldLevel + " → " + newLevel;
         var oldCards = LocalCoreProgression.Owned(before);
         string[] unlocked = LocalCoreProgression.Owned(after).Keys.Where(id => !oldCards.ContainsKey(id))
             .Select(id => LocalCoreProgression.ById[id])
-            .Select(card => card.Name + " x" + card.Copies).ToArray();
-        if (unlocked.Length != 0) text += "\nCore unlocked: " + string.Join(", ", unlocked);
-        if (match.ClassRewardGrants?.Count > 0) text += "\nClass rewards: " + string.Join(", ", match.ClassRewardGrants.OrderBy(row => row.Level).Select(row =>
-            row.Dust > 0 ? row.Dust + " dust" : new[] { "", "Golden ", "Diamond ", "Signature " }[Math.Max(0, Math.Min(3, row.Premium))]
+            .Select(card => card.Name + " ×" + card.Copies).ToArray();
+        if (unlocked.Length != 0) text += "\n解锁核心卡牌：" + string.Join("、", unlocked);
+        if (match.ClassRewardGrants?.Count > 0) text += "\n职业奖励：" + string.Join("、", match.ClassRewardGrants.OrderBy(row => row.Level).Select(row =>
+            row.Dust > 0 ? row.Dust + " 点奥术之尘" : new[] { "", "金色", "钻石", "异画" }[Math.Max(0, Math.Min(3, row.Premium))]
             + (LocalClassRewards.Rewards.FirstOrDefault(reward => reward.Hero == row.Hero && reward.CardId == row.CardId)?.Name ?? SummaryCardName(row.CardId))
-            + (row.Copies > 1 ? " x" + row.Copies : "")));
-        if (match.PortraitGrants?.Count > 0) text += "\nPortraits unlocked: " + string.Join(", ", match.PortraitGrants.Select(row =>
-            (row.Kind == "golden" ? "Golden " : "Honored ") + SummaryCardName(row.CardId)));
+            + (row.Copies > 1 ? " ×" + row.Copies : "")));
+        if (match.PortraitGrants?.Count > 0) text += "\n解锁头像：" + string.Join("、", match.PortraitGrants.Select(row =>
+            (row.Kind == "golden" ? "金色" : "荣誉") + SummaryCardName(row.CardId)));
         return text;
     }
 
-    private static string SummaryCardName(string id) => id == null ? "" : (LocalDecks.HiddenClassicCard(id) ? id : SabberStoneCore.Model.Cards.FromId(id)?.Name ?? id);
+    private static string SummaryCardName(string id) => id == null ? "" : ZhCardNames.Get(id, LocalDecks.HiddenClassicCard(id) ? id : SabberStoneCore.Model.Cards.FromId(id)?.Name);
 
     private static void AddCurrentBasic(Dictionary<string, int> collection)
     {
